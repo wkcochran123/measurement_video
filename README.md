@@ -10,4 +10,16 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/opening.mp4` with a silent 10-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/counting.mp4` with a silent 31-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+
+## Three ways to reach three
+
+After the opening the pair moves apart. The next orb always arrives in the center.
+
+| Seconds | Action |
+| --- | --- |
+| 12–18.5 | The left orb supplies the new orb. The motion reverses to reset the pair. |
+| 18.5–25 | The right orb does the same. |
+| 25–31 | Both contribute complementary samples. Hold on three. |
+
+Episode 1 distinguishes iteration from decomposition (402–416) and counting wholes from counting parts (780–785). The three choices of source are a film interpretation. They exhaust the nonempty subsets of two positions when each source can participate once and order is ignored. The Lean code does not define those choices as three successor operations. The resets replay alternatives, outside the serial accumulation described at lines 80–83.
