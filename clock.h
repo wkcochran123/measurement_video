@@ -138,9 +138,7 @@ static void slowClock(float time,float cy,float releaseY,float pitch,float radiu
 }
 
 #include "comparison.h"
-#include "accelerate.h"
 static void clockShot(float t){
-    if(t>=63){accelerate(t-63);return;}
     if(t<3){reveal(1.85f*(1-t/3));return;}
     if(t<7){
         // Reverse the widening of the rails, then retreat from the gap.

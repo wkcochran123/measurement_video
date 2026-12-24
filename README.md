@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/two-clocks.mp4` with a silent 200-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/measurement.mp4` with a silent 182-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -48,10 +48,6 @@ A ruler fades in beside the falling orbs. Zero marks the release height. One uni
 
 Both clocks drop one pearl per second from the same height. The first releases at its turning points. The right clock runs at half speed and swings farther. It releases at each outward and inward crossing of the same angle, half a second before and after each turning point. The pearls fall in aligned rows. Both streams use smaller pearls during the comparison so neighboring pearls remain distinct.
 
-## Horizontal distances, 170–183 seconds
+## Horizontal distances, 170–182 seconds
 
 The frame holds on two complete pairs. Both release widths are 180 pixels, or 1.90 ruler units. The horizontal distance between pendulum turning points is 1.90 units for the first clock and approximately 2.60 for the second. The question about the Lorentz transform is a visual analogy.
-
-## Counting pairs, 183–200 seconds
-
-Both clocks stay in frame at a common scale. The left continues at normal speed. On the right, consecutive pearls from the same side merge as the clock accelerates from half speed to three times normal. The upper brackets compare full horizontal swing widths. The lower brackets measure the separation between the two columns under each clock.
