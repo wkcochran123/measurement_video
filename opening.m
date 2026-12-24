@@ -97,6 +97,7 @@ static void counting(float t){
 static void orbAt(float cx,float cy,float radius,float alpha){
     int reach=ceilf(radius+1);
     for(int j=-reach;j<=reach;j++){
+        if(roundf(cy)+j<0 || roundf(cy)+j>=H)continue;
         for(int i=fmaxf(0,floorf(cx)-reach);i<=cx+reach && i<W;i++){
             float x=(i-cx)/radius,y=j/radius,r=hypotf(x,y);
             float cover=fminf(1,.5f+radius*(1-r));
@@ -170,10 +171,12 @@ static void lineShot(float t){
 }
 #include "curves.h"
 #include "spectrum.h"
+#include "clock.h"
 static unsigned char channel(float x){return fminf(255,x);}
 static void frame(float t,CVPixelBufferRef buf){
     memset(pixels,0,sizeof pixels);
-    if(t>=96)spectrumShot(t-96);
+    if(t>=120)clockShot(t-120);
+    else if(t>=96)spectrumShot(t-96);
     else if(t>=72)thirds(t-72);
     else if(t>=52)bending(t-52);
     else if(t>=31)lineShot(t-31);
@@ -203,7 +206,7 @@ int main(void){ @autoreleasepool {
         double phase=a+4*y+0.6*sin(6*y);
         group[k]=2*(int)floor(3*(phase/(2*M_PI)-floor(phase/(2*M_PI))))+k%2;
     }
-    NSURL *url=[NSURL fileURLWithPath:@"renders/spectrum.mp4"];
+    NSURL *url=[NSURL fileURLWithPath:@"renders/clock.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];
@@ -217,7 +220,7 @@ int main(void){ @autoreleasepool {
     [writer addInput:input];
     if(![writer startWriting]){NSLog(@"%@",writer.error);return 1;}
     [writer startSessionAtSourceTime:kCMTimeZero];
-    for(int i=0;i<120*FPS;i++) @autoreleasepool {
+    for(int i=0;i<151*FPS;i++) @autoreleasepool {
         while(!input.readyForMoreMediaData){
             if(writer.error){NSLog(@"%@",writer.error);return 1;}
             [NSThread sleepForTimeInterval:.005];
