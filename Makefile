@@ -1,7 +1,7 @@
 preview: renders/opening
 	./renders/opening
 
-renders/opening: opening.m curves.h spectrum.h clock.h comparison.h study.h groups.h surface.h passage.h frinka.h waves.h rotation.h planes.h field.h rounding.h tube.h enclosure.h rite.h sphereRite.h foucault.h
+renders/opening: opening.m curves.h spectrum.h clock.h comparison.h study.h groups.h surface.h passage.h frinka.h waves.h rotation.h planes.h field.h rounding.h tube.h enclosure.h rite.h sphereRite.h foucault.h shells.h
 	mkdir -p renders
 	clang -O3 -fobjc-arc -framework CoreText -framework CoreGraphics -framework Foundation -framework AVFoundation -framework CoreVideo -framework CoreMedia opening.m -o $@
 
@@ -52,3 +52,18 @@ foucault: renders/opening
 
 episode4: renders/opening
 	./renders/opening --episode4
+
+renders/join: join.m
+	mkdir -p renders
+	clang -O2 -fobjc-arc -framework Foundation -framework AVFoundation -framework CoreMedia join.m -o $@
+
+renders/gauss.mp4: renders/opening
+	./renders/opening --gauss
+
+renders/episode4.mp4: renders/opening
+	./renders/opening --episode4
+
+.PHONY: complete
+complete: renders/film-shell.mp4 renders/episode4.mp4 renders/gauss.mp4 renders/join
+	./renders/join
+	python3 master.py --complete

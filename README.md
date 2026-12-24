@@ -8,7 +8,11 @@ Hold black for one second. A single pearl appears. Its surface resolves into six
 
 This is a visual analogy for Banach–Tarski. The finite samples model the surface only. Each half-sample resolves into a smooth shaded sphere at the end. The animation makes no claim that a finite set doubles in cardinality or that ordinary solid pieces double in volume.
 
-## Combined master
+## All four episodes
+
+Run `make complete` for the 16:38 film in `renders/Measurement.mp4`. The three continuous sections join at 13:02 and 15:38 without re-encoding. The file has 13 chapter markers. The last minute brings back Top, Bottom and the Bracket as concentric spherical layers. For a fixed outer radius r and relative thickness h = Δr/r, the volume of the last layer divided by Δr is A(r)(1 − h + h²/3). Its limit is the surface area. The paired arrows show opposing outward normals on the same shared surface. Flux contributions cancel across every internal interface.
+
+## Episodes 1–3 master
 
 Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-shell.mp4` with a front-loaded playback index and five Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
 

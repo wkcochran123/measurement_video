@@ -1,10 +1,22 @@
 """Package the renderer's single-track MP4 with a front index and Nero chapters."""
 from pathlib import Path
 import struct
+import sys
 
 CHAPTERS = [(0, 'Counting'), (140, 'Time'), (266, 'From nested groups to the torus'), (415, 'The Frinkahedron'), (736, 'Return to counting')]
 SOURCE = Path('renders/film-shell.mp4')
 DEST = Path('renders/Measurement-shell.mp4')
+
+
+if '--complete' in sys.argv:
+    SOURCE = Path('renders/combined.mp4')
+    DEST = Path('renders/Measurement.mp4')
+    CHAPTERS.extend([
+        (782, 'Doing the rite'), (828, 'The spherical triangle'),
+        (866, 'Parallel transport'), (892, 'Foucault’s pendulum'),
+        (938, 'Top, bottom and thickness'), (951, 'Accumulation'),
+        (963, 'The last layer'), (976, 'Gauss’s theorem'),
+    ])
 
 
 def atom(kind, data):
