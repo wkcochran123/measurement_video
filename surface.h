@@ -73,7 +73,7 @@ static void thread3(Vec a,Vec b,Vec color,float width){
         }
     }
 }
-static void bead(Vertex v,Vec color,float brightness){
+static void bead(Vertex v,Vec color,float brightness,float tint){
     Vec a=v.screen;
     if(!a.z)return;
     float r=v.radius;
@@ -84,7 +84,7 @@ static void bead(Vertex v,Vec color,float brightness){
         float cover=fminf(1,.5f+r*(1-sqrtf(q)));
         if(cover<=0)continue;
         float z=sqrtf(fmaxf(0,1-q));
-        Vec c=mix3(pearl(x,y,z),color,.48f);
+        Vec c=mix3(pearl(x,y,z),color,.48f*tint);
         pixels[j][i]=mix3(pixels[j][i],times(c,brightness),cover);
     }
 }
@@ -130,11 +130,12 @@ static void surfaceCamera(float t){
         camera(mix3(pos,outside,back),times(target,1-back));
     }
 }
+#include "passage.h"
 static void surface(float t){
-    float reveal=ramp(t,.15f,3),roll=ramp(t,11.5f,19),bend=ramp(t,43,53);
+    float roll=ramp(t,11.5f,19),bend=ramp(t,43,53);
     float seam=ramp(t,9,12)*(1-ramp(t,19,22));
     float rims=ramp(t,18,21)*(1-ramp(t,53,56));
-    float lattice=ramp(t,2.4f,5);
+    float lattice=ramp(t,0,3.5f);
     float flight=ramp(t,24,28)*(1-ramp(t,36,41));
     surfaceCamera(t);
     memset(depth,0,sizeof depth);
@@ -153,7 +154,7 @@ static void surface(float t){
         float pulse=.5f+.5f*cosf(2.2f*p.x-3*t);
         Vec col=times(tint,lattice*light);
         add(&col,(Vec){12,43,72},flight*pulse*.45f);
-        float radius=fmaxf(1.1f,s.z*focal*(.042f-.024f*lattice));
+        float radius=fmaxf(1.1f,s.z*focal*(.04945f-.03145f*ramp(t,0,5)));
         grid[i][j]=(Vertex){s,col,radius};
     }
     for(int i=0;i<NX;i++)for(int j=0;j<NY;j++){
@@ -182,17 +183,17 @@ static void surface(float t){
         float bright=rim?rims:0;
         a.radius*=1+.7f*fmaxf(gold,bright);
         Vec color=mix3(i<NX/2?(Vec){255,210,146}:silver,sea,bright);
-        bead(a,mix3(color,honey,gold),1-.28f*lattice+.47f*gold+.42f*bright);
+        if(t<=0)solidPoint(a.screen.x,a.screen.y,a.radius);
+        else bead(a,mix3(color,honey,gold),1-.28f*lattice+.47f*gold+.42f*bright,lattice);
     }
-    if(reveal<1){
-        static Vec temp[H][W];
-        memcpy(temp,pixels,sizeof pixels);
-        memset(pixels,0,sizeof pixels);
-        dive(t,0);
-        for(int j=0;j<H;j++)for(int i=0;i<W;i++){
-            float d=hypotf(i-640,j-360)/760;
-            float a=ramp(t,.2f+1.1f*d,1.8f+1.1f*d);
-            pixels[j][i]=mix3(pixels[j][i],temp[j][i],a);
+    if(t<3){
+        clearOverlay();
+        for(int k=0;k<=14;k++){
+            int i=startColumn+(k<9?k:9),j=k>9?k-9:0;
+            Vertex a=grid[i][j];
+            ring(a.screen.x,a.screen.y,a.radius+1.5f,2,k<=9?amber:ice);
         }
+        paintOverlay();
+        counter(5);
     }
 }

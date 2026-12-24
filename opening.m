@@ -187,7 +187,7 @@ static void frame(float t,CVPixelBufferRef buf,BOOL loop){
     memset(pixels,0,sizeof pixels);
     if(loop)dive(t,0);
     else if(t>=355)surface(t-355);
-    else if(t>=315)inside(t-315);
+    else if(t>=315)passage(t-315);
     else if(t>=293)again(t-293);
     else if(t>=266)groups(t-266);
     else if(t>=218)observation(t-218);
@@ -222,7 +222,8 @@ int main(int argc,char **argv){ @autoreleasepool {
         group[k]=2*(int)floor(3*(phase/(2*M_PI)-floor(phase/(2*M_PI))))+k%2;
     }
     BOOL study=argc==2 && strcmp(argv[1],"--surface")==0;
-    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":@"renders/torus.mp4"];
+    BOOL track=argc==2 && strcmp(argv[1],"--track")==0;
+    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/track.mp4":@"renders/fabric.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];
@@ -236,14 +237,14 @@ int main(int argc,char **argv){ @autoreleasepool {
     [writer addInput:input];
     if(![writer startWriting]){NSLog(@"%@",writer.error);return 1;}
     [writer startSessionAtSourceTime:kCMTimeZero];
-    for(int i=0;i<(loop?10:study?60:415)*FPS;i++) @autoreleasepool {
+    for(int i=0;i<(loop?10:study?60:track?46:415)*FPS;i++) @autoreleasepool {
         while(!input.readyForMoreMediaData){
             if(writer.error){NSLog(@"%@",writer.error);return 1;}
             [NSThread sleepForTimeInterval:.005];
         }
         CVPixelBufferRef buf=NULL;
         if(CVPixelBufferPoolCreatePixelBuffer(NULL,adapter.pixelBufferPool,&buf))return 1;
-        frame((float)i/FPS+(study?355:0),buf,loop);
+        frame((float)i/FPS+(study?355:track?315:0),buf,loop);
         BOOL ok=[adapter appendPixelBuffer:buf withPresentationTime:CMTimeMake(i,FPS)];
         CVPixelBufferRelease(buf);
         if(!ok){NSLog(@"%@",writer.error);return 1;}

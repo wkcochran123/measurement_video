@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/torus.mp4` with a silent 415-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/fabric.mp4` with a silent 415-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -79,14 +79,14 @@ The sixteen recorded points return to pearls in their original positions. Each s
 
 The outer sphere becomes opaque and recedes to the size of the original pearl. The opening transformation plays again. Each successive pair supplies a new pearl to its right.
 
-## Inside the last pearl, 315–355 seconds
+## Moving through the fabric, 315–355 seconds
 
-The count stops at ten. The camera centers on the rightmost pearl and moves in until its surface reveals the two groups of eight. The camera follows the same inner pearl at every scale. After the initial approach each ten seconds of motion repeats the geometry at a new depth.
+The ten pearls along X form a row of the same mesh used for the torus. The camera centers on the rightmost pearl, then travels along its column in positive Y. Each time the camera passes the center of a pearl, the lower-left counter advances. After five crossings the camera lifts and tilts to show the fabric. Gold marks the initial row and blue marks the forward path.
 
-Run `make loop` for the separate ten-second cycle at `renders/dive-loop.mp4`. Enable repeat in the player for continuous playback.
+Run `make track` for a 46-second excerpt in `renders/track.mp4`. The earlier abstract nested loop is available separately with `make loop`.
 
 ## From a plane to a torus, 355–415 seconds
 
-The nested pearls dissolve into a rectangular array. The camera tilts, the surface ripples and the opposite gold edges roll together. After the camera flies through the cylinder, the two blue rims meet. A final orbit shows the hole through the torus.
+The camera continues around the grid. The surface ripples and the opposite gold edges roll together. After the camera flies through the cylinder, the two blue rims meet. A final orbit shows the hole through the torus.
 
 Run `make surface` to render this minute alone as `renders/surface.mp4`. The 96 × 40 quadrilateral mesh uses one pair of angular coordinates throughout. The first roll preserves the width along the surface. The final bend preserves centerline length and stretches the outside of the bend relative to the inside. The renderer projects each frame from a moving perspective camera and tests visibility against a depth buffer.
