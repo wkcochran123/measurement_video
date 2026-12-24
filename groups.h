@@ -69,3 +69,43 @@ static void groups(float t){
     }
     shell(640,360,296,(Vec){174,194,227},ease((t-22.9f)/1.7f));
 }
+
+// The whole collection now plays the role of the single opening pearl.
+static void again(float t){
+    if(t<4){
+        float solid=ease(t/2.25f);
+        if(solid<1){
+            groups(27+t);
+            for(int j=0;j<H;j++)for(int i=0;i<W;i++){
+                Vec *v=&pixels[j][i];
+                v->x*=1-solid;v->y*=1-solid;v->z*=1-solid;
+            }
+        }
+        orbAt(W/2,H/2,lerpPos(296,R,ease((t-1.75f)/2.25f)),solid);
+        return;
+    }
+    if(t<10){
+        openingTransform(t-1);
+        return;
+    }
+    // Follow the leading pair. Every new center is one spacing to its right.
+    float elapsed=t-10;
+    float steps=.25f*elapsed+5*elapsed*elapsed/144;
+    int n=2+(int)steps;
+    float phase=steps-floorf(steps);
+    float pitch=532/(1+.40f*steps+.54f*ease(elapsed/2.6f));
+    float radius=pitch*R/532;
+    float first=374-245*ease(elapsed/3.4f);
+    float grain=ease(phase/.19f)*(1-ease((phase-.74f)/.2f));
+    for(int i=0;i<n;i++){
+        float strength=i>=n-2?1-.38f*grain:1;
+        orbAt(first+i*pitch,H/2,radius,strength);
+    }
+    float target=first+n*pitch;
+    if(grain>0){
+        float u=ease((phase-.12f)/.69f);
+        for(int side=-1;side<=1;side+=2)
+            flight(side,target-(side<0?2:1)*pitch,target,radius,u,grain,H/2,H/2,1);
+    }
+    if(phase>.74f)orbAt(target,H/2,radius,1-grain);
+}

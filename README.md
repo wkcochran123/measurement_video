@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/groups.mp4` with a silent 293-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/again.mp4` with a silent 315-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -74,3 +74,7 @@ Eight observations give seven intervals. The diagrams join adjacent samples and 
 ## Groupings of groupings, 266–293 seconds
 
 The sixteen recorded points return to pearls in their original positions. Each stream keeps its event order as the pearls settle into a line. Adjacent arrivals pair up. Translucent shells preserve the pairs as they assemble into fours and eights. A final shell holds both records together as one object.
+
+## One again, 293–315 seconds
+
+The outer sphere becomes opaque and recedes to the size of the original pearl. The opening transformation plays again. Each successive pair supplies a new pearl to its right.

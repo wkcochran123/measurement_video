@@ -173,11 +173,19 @@ static void lineShot(float t){
 #include "spectrum.h"
 #include "clock.h"
 #include "study.h"
+static void openingTransform(float t){
+    float appear=ease((t-1)/1.4),grain=ease((t-3.4)/.85)*(1-ease((t-7.25)/.95));
+    float u=ease((t-3.95)/3.65);
+    if(grain>0)scatter(u,grain);
+    if(t<5)sphere(W/2,appear*(1-grain));
+    else for(int side=-1;side<=1;side+=2)sphere(W/2+side*266,1-grain);
+}
 #include "groups.h"
 static unsigned char channel(float x){return fminf(255,x);}
 static void frame(float t,CVPixelBufferRef buf){
     memset(pixels,0,sizeof pixels);
-    if(t>=266)groups(t-266);
+    if(t>=293)again(t-293);
+    else if(t>=266)groups(t-266);
     else if(t>=218)observation(t-218);
     else if(t>=187)clockShot(t-156);
     else if(t>=171)complement(t-171);
@@ -189,13 +197,7 @@ static void frame(float t,CVPixelBufferRef buf){
     else if(t>=45)lineShot(t-45);
     else if(t>=31)units(t-31);
     else if(t>=10)counting(t-10);
-    else {
-        float appear=ease((t-1)/1.4),grain=ease((t-3.4)/.85)*(1-ease((t-7.25)/.95));
-        float u=ease((t-3.95)/3.65);
-        if(grain>0)scatter(u,grain);
-        if(t<5)sphere(W/2,appear*(1-grain));
-        else for(int side=-1;side<=1;side+=2)sphere(W/2+side*266,1-grain);
-    }
+    else openingTransform(t);
     CVPixelBufferLockBaseAddress(buf,0);
     for(int j=0;j<H;j++){
         unsigned char *row=CVPixelBufferGetBaseAddress(buf)+j*CVPixelBufferGetBytesPerRow(buf);
@@ -214,7 +216,7 @@ int main(void){ @autoreleasepool {
         double phase=a+4*y+0.6*sin(6*y);
         group[k]=2*(int)floor(3*(phase/(2*M_PI)-floor(phase/(2*M_PI))))+k%2;
     }
-    NSURL *url=[NSURL fileURLWithPath:@"renders/groups.mp4"];
+    NSURL *url=[NSURL fileURLWithPath:@"renders/again.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];
@@ -228,7 +230,7 @@ int main(void){ @autoreleasepool {
     [writer addInput:input];
     if(![writer startWriting]){NSLog(@"%@",writer.error);return 1;}
     [writer startSessionAtSourceTime:kCMTimeZero];
-    for(int i=0;i<293*FPS;i++) @autoreleasepool {
+    for(int i=0;i<315*FPS;i++) @autoreleasepool {
         while(!input.readyForMoreMediaData){
             if(writer.error){NSLog(@"%@",writer.error);return 1;}
             [NSThread sleepForTimeInterval:.005];
