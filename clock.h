@@ -40,7 +40,34 @@ static void numeral(int n,float x,float y){
     CTLineDraw(l,dial);
     CGContextRestoreGState(dial);CFRelease(l);CFRelease(font);
 }
-static void regulator(float cy,float time){
+static void distanceScale(float origin,float unit,float time){
+    if(time<=0)return;
+    CGContextSaveGState(dial);
+    CGContextSetAlpha(dial,ease(time/1.45f));
+    float x=W/2-235;
+    rod(x,origin,x,H,1.5,0xc2a778);
+    for(int i=0;origin+i*unit/10<H;i++){
+        float y=origin+i*unit/10;
+        int major=i%10==0;
+        rod(x,y,x+(major?42:i%5==0?27:13),y,major?2:1,major?0xffdeaa:0xb79c75);
+        if(major)numeral(i/10,x-24,y);
+    }
+    CTFontRef font=CTFontCreateWithName(CFSTR("HelveticaNeue-Light"),34,NULL);
+    NSDictionary *attrs=@{(__bridge id)kCTFontAttributeName:(__bridge id)font,
+        (__bridge id)kCTKernAttributeName:@2,
+        (__bridge id)kCTForegroundColorFromContextAttributeName:@YES};
+    NSAttributedString *s=[[NSAttributedString alloc] initWithString:@"Distance" attributes:attrs];
+    CTLineRef title=CTLineCreateWithAttributedString((__bridge CFAttributedStringRef)s);
+    ink(0xd7e0ef);
+    CGContextTranslateCTM(dial,x-17,origin-43);
+    CGContextScaleCTM(dial,1,-1);
+    CGContextSetTextMatrix(dial,CGAffineTransformIdentity);
+    CGContextSetTextPosition(dial,-CTLineGetTypographicBounds(title,NULL,NULL,NULL)/2,0);
+    CTLineDraw(title,dial);
+    CFRelease(title);CFRelease(font);
+    CGContextRestoreGState(dial);
+}
+static void regulator(float cy,float time,float releaseY,float pitch){
     static unsigned char rgba[H][W][4];
     if(!dial){
         CGColorSpaceRef rgb=CGColorSpaceCreateDeviceRGB();
@@ -78,7 +105,8 @@ static void regulator(float cy,float time){
     }
     brass(0,0,7);disk(0,0,2.5,0x26190e);
     CGContextRestoreGState(dial);
-    for(int j=0;j<H;j++)for(int i=W/2-145;i<W/2+145;i++){
+    distanceScale(releaseY,2*pitch,time-9);
+    for(int j=0;j<H;j++)for(int i=time>9?W/2-370:W/2-145;i<W/2+145;i++){
         unsigned char *p=rgba[j][i];
         if(!p[3])continue;
         Vec pixel={p[0],p[1],p[2]};
@@ -119,7 +147,7 @@ static void clockShot(float t){
         float theta=asinf(90.f/213)*cosf(M_PI*time);
         float y=cy+117+213*cosf(theta);
         orbAt(W/2+213*sinf(theta),y,30,ease((phase-.36f)/.46f));
-        regulator(cy,time);
+        regulator(cy,time,releaseY,pitch);
     }
     // Each half swing releases one pearl. Match the velocity of the column
     // after a short free fall and catch at its head.

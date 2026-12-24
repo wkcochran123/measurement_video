@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/clock.mp4` with a silent 151-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/distance.mp4` with a silent 157-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -39,3 +39,7 @@ The rows recede into parallel lines. The camera rolls clockwise through 90 degre
 ## Time, 120–151 seconds
 
 The camera returns to the absorption line, pulls away from the gap and resolves two vertical columns of pearls. The upward pan follows them to a brass pendulum clock. Each half swing takes a second. At the turning point the pendulum releases one pearl into the column below it. The second hand and the pearl releases share a time base.
+
+## Distance, 151–157 seconds
+
+A ruler fades in beside the falling orbs. Zero marks the release height. One unit is the center-to-center distance between neighboring orbs in a single settled column.
