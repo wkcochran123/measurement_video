@@ -13,3 +13,11 @@ surface: renders/opening
 
 track: renders/opening
 	./renders/opening --track
+
+master: renders/Measurement-master.mp4
+
+renders/fabric-v3.mp4: renders/opening
+	./renders/opening
+
+renders/Measurement-master.mp4: renders/fabric-v3.mp4 master.py
+	python3 master.py

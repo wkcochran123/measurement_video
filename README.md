@@ -8,6 +8,16 @@ Hold black for one second. A single pearl appears. Its surface resolves into six
 
 This is a visual analogy for Banach–Tarski. The finite samples model the surface only. Each half-sample resolves into a smooth shaded sphere at the end. The animation makes no claim that a finite set doubles in cardinality or that ordinary solid pieces double in volume.
 
+## Combined master
+
+Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-master.mp4` with a front-loaded playback index and three Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
+
+| Start | Chapter |
+| --- | --- |
+| 0:00 | Counting |
+| 2:20 | Time |
+| 4:26 | From nested groups to the torus |
+
 ## Render
 
 On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/fabric-v3.mp4` with a silent 415-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
