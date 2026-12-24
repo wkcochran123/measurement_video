@@ -14,12 +14,12 @@ surface: renders/opening
 track: renders/opening
 	./renders/opening --track
 
-master: renders/Measurement-waves.mp4
+master: renders/Measurement-interference.mp4
 
-renders/film-waves.mp4: renders/opening
+renders/film-interference.mp4: renders/opening
 	./renders/opening
 
-renders/Measurement-waves.mp4: renders/film-waves.mp4 master.py
+renders/Measurement-interference.mp4: renders/film-interference.mp4 master.py
 	python3 master.py
 
 frinka: renders/opening
