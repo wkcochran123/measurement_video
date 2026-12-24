@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/line.mp4` with a silent 52-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/thirds.mp4` with a silent 96-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -27,3 +27,7 @@ Episode 1 distinguishes iteration from decomposition (402–416) and counting wh
 ## Counting on a line, 31–52 seconds
 
 The two rightmost orbs each supply complementary samples of the next orb. The new center lies one fixed spacing farther right. The active pair advances by one. As the camera pulls back the count speeds up. At small screen spacings the renderer blends the discrete row into a stroke and holds the line for two seconds.
+
+## From halves to thirds, 52–96 seconds
+
+The divider traces Chebyshev polynomials of degrees 2, 3, 4 and 5 and returns through the same degrees to a flat line. Top and Bottom fade away. At 72 seconds an upper orb supplies a lower one to its right. The last two then supply the next upper orb. Continuing this alternation during the pullback produces two staggered rows. The original divider fades out. The interval between the rows is labeled Bracket as a visual interpretation.

@@ -94,21 +94,21 @@ static void counting(float t){
     third(fminf(local,(6-local)*2),route);
 }
 // World coordinates are in orb spacings. The camera tracks the growing row.
-static void smallSphere(float cx,float radius,float alpha){
+static void orbAt(float cx,float cy,float radius,float alpha){
     int reach=ceilf(radius+1);
     for(int j=-reach;j<=reach;j++){
         for(int i=fmaxf(0,floorf(cx)-reach);i<=cx+reach && i<W;i++){
             float x=(i-cx)/radius,y=j/radius,r=hypotf(x,y);
             float cover=fminf(1,.5f+radius*(1-r));
             if(cover<=0)continue;
-            add(&pixels[H/2+j][i],pearl(x,y,sqrtf(fmaxf(0,1-r*r))),alpha*cover);
+            add(&pixels[(int)roundf(cy)+j][i],pearl(x,y,sqrtf(fmaxf(0,1-r*r))),alpha*cover);
         }
     }
 }
 
 // Send alternating points of each winding band from each parent.
 // The two paths pass on opposite sides of the row.
-static void transfer(int side,float from,float to,float radius,float u,float alpha){
+static void flight(int side,float from,float to,float radius,float u,float alpha,float startY,float endY,float bend){
     float arc=sinf(M_PI*u);
     float center=from+(to-from)*u;
     for(int g=1;g<6;g+=2){
@@ -119,7 +119,7 @@ static void transfer(int side,float from,float to,float radius,float u,float alp
             if(group[k]!=g)continue;
             Vec p=points[k];
             float x=p.x*c-p.z*s,z=p.x*s+p.z*c;
-            float X=center+radius*x,Y=H/2+lift+radius*p.y;
+            float X=center+radius*x,Y=startY+(endY-startY)*u+bend*lift+radius*p.y;
             int i=floorf(X),j=floorf(Y);
             if(i<0||i>=W-1||j<0||j>=H-1)continue;
             Vec col=pearl(x,p.y,fabsf(z));
@@ -149,15 +149,15 @@ static void lineShot(float t){
         float grain=ease(phase/.19f)*(1-ease((phase-.74f)/.20f));
         for(int i=0;i<n;i++){
             float strength=i>=n-2?1-.38f*grain:1;
-            smallSphere(first+i*pitch,radius,strength*(1-line));
+            orbAt(first+i*pitch,H/2,radius,strength*(1-line));
         }
         float target=first+n*pitch;
         if(grain>0){
             float u=ease((phase-.12f)/.69f);
             for(int side=-1;side<=1;side+=2)
-                transfer(side,target-(side<0?2:1)*pitch,target,radius,u,grain*(1-line));
+                flight(side,target-(side<0?2:1)*pitch,target,radius,u,grain*(1-line),H/2,H/2,1);
         }
-        if(phase>.74f)smallSphere(target,radius,(1-grain)*(1-line));
+        if(phase>.74f)orbAt(target,H/2,radius,(1-grain)*(1-line));
     }
     if(line>0){
         float margin=first*(1-ease((t-17)/2));
@@ -168,10 +168,13 @@ static void lineShot(float t){
         }
     }
 }
+#include "curves.h"
 static unsigned char channel(float x){return fminf(255,x);}
 static void frame(float t,CVPixelBufferRef buf){
     memset(pixels,0,sizeof pixels);
-    if(t>=31)lineShot(t-31);
+    if(t>=72)thirds(t-72);
+    else if(t>=52)bending(t-52);
+    else if(t>=31)lineShot(t-31);
     else if(t>=10)counting(t-10);
     else {
         float appear=ease((t-1)/1.4),grain=ease((t-3.4)/.85)*(1-ease((t-7.25)/.95));
@@ -198,7 +201,7 @@ int main(void){ @autoreleasepool {
         double phase=a+4*y+0.6*sin(6*y);
         group[k]=2*(int)floor(3*(phase/(2*M_PI)-floor(phase/(2*M_PI))))+k%2;
     }
-    NSURL *url=[NSURL fileURLWithPath:@"renders/line.mp4"];
+    NSURL *url=[NSURL fileURLWithPath:@"renders/thirds.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];
@@ -212,7 +215,7 @@ int main(void){ @autoreleasepool {
     [writer addInput:input];
     if(![writer startWriting]){NSLog(@"%@",writer.error);return 1;}
     [writer startSessionAtSourceTime:kCMTimeZero];
-    for(int i=0;i<52*FPS;i++) @autoreleasepool {
+    for(int i=0;i<96*FPS;i++) @autoreleasepool {
         while(!input.readyForMoreMediaData){
             if(writer.error){NSLog(@"%@",writer.error);return 1;}
             [NSThread sleepForTimeInterval:.005];
