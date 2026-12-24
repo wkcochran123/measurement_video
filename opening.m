@@ -223,7 +223,7 @@ int main(int argc,char **argv){ @autoreleasepool {
     }
     BOOL study=argc==2 && strcmp(argv[1],"--surface")==0;
     BOOL track=argc==2 && strcmp(argv[1],"--track")==0;
-    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/quartet.mp4":@"renders/fabric-v2.mp4"];
+    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/two-pairs.mp4":@"renders/fabric-v3.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];

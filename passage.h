@@ -23,16 +23,20 @@ static void solidPoint(float cx,float cy,float r){
         if(cover>0)pixels[j][i]=mix3(pixels[j][i],pearl(x,y,sqrtf(fmaxf(0,1-q))),cover);
     }
 }
-// Reveal four children by changing transmission over the entire front surface.
+// Each sphere contains two shells, each of which holds two pearls.
+static const float childScale=.165f;
 // The child centers stay fixed relative to the parent throughout the approach.
 static void quartet(float cx,float cy,float r,float steer){
-    float glass=ramp(r,238,407);
+    float glass=ramp(r,238,357);
     if(glass<=0){solidPoint(cx,cy,r);return;}
-    float off=.475f*r;
-    cx-=off*steer; cy+=off*steer;
-    for(int col=-1;col<=1;col+=2)for(int row=-1;row<=1;row+=2){
-        float x=cx+off*col,y=cy+off*row;
-        solidPoint(x,y,r*.24f);
+    float dx=.43f*r,dy=.222f*r;
+    cx-=dx*steer; cy+=dy*steer;
+    for(int col=-1;col<=1;col+=2){
+        float x=cx+dx*col;
+        Vec tint=col<0?(Vec){250,169,71}:(Vec){83,185,255};
+        for(int row=-1;row<=1;row+=2)
+            solidPoint(x,cy+dy*row,r*childScale);
+        shell(x,cy,.405f*r,tint,1-ramp(r,805,1390));
     }
     if(glass<1){
         for(int y=fmaxf(0,cy-r-1);y<=cy+r+1&&y<H;y++)
@@ -60,8 +64,10 @@ static void passage(float t){
         float fraction=steps-index;
         float zoom,steer;
         if(index<5){
-            zoom=powf(1/.24f,fraction);
-            steer=ramp(fraction,.29f,.98f);
+            // Slow the push just as both shells become legible.
+            float progress=.60f*fraction+.40f*ramp(fraction,.42f,1);
+            zoom=powf(1/childScale,progress);
+            steer=ramp(fraction,.43f,.94f);
         }else{
             float u=(t-27)/3;
             zoom=expf(logf(2)*(1-powf(1-u,2)));

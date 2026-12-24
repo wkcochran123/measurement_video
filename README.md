@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/fabric-v2.mp4` with a silent 415-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/fabric-v3.mp4` with a silent 415-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -81,9 +81,9 @@ The outer sphere becomes opaque and recedes to the size of the original pearl. T
 
 ## Moving through the fabric, 315–355 seconds
 
-The ten pearls along X form a row of the same mesh used for the torus. The camera centers on the rightmost pearl, then travels along its column in positive Y. The entire surface of each pearl turns translucent, revealing four inner pearls. The camera follows the upper-right pearl. Each match in size and position advances the lower-left Y counter by one. After five crossings the camera lifts and tilts to show the fabric. Gold marks the initial row and blue marks the forward path.
+The ten pearls along X form a row of the same mesh used for the torus. The camera centers on the rightmost pearl, then travels along its column in positive Y. The entire surface of each pearl turns translucent, revealing a gold shell and a blue shell with two pearls each. The camera follows the upper pearl of the blue pair. Each match in size and position advances the lower-left Y counter by one. After five crossings the camera lifts and tilts to show the fabric. Gold marks the initial row and blue marks the forward path.
 
-Run `make track` for a 46-second excerpt in `renders/quartet.mp4`. The earlier abstract nested loop is available separately with `make loop`.
+Run `make track` for a 46-second excerpt in `renders/two-pairs.mp4`. The earlier abstract nested loop is available separately with `make loop`.
 
 ## From a plane to a torus, 355–415 seconds
 
