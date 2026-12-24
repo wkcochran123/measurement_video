@@ -1,7 +1,7 @@
 preview: renders/opening
 	./renders/opening
 
-renders/opening: opening.m curves.h spectrum.h clock.h comparison.h study.h groups.h surface.h passage.h frinka.h waves.h rotation.h planes.h field.h rounding.h tube.h
+renders/opening: opening.m curves.h spectrum.h clock.h comparison.h study.h groups.h surface.h passage.h frinka.h waves.h rotation.h planes.h field.h rounding.h tube.h enclosure.h
 	mkdir -p renders
 	clang -O3 -fobjc-arc -framework CoreText -framework CoreGraphics -framework Foundation -framework AVFoundation -framework CoreVideo -framework CoreMedia opening.m -o $@
 
@@ -14,12 +14,12 @@ surface: renders/opening
 track: renders/opening
 	./renders/opening --track
 
-master: renders/Measurement-tube.mp4
+master: renders/Measurement-boundary.mp4
 
-renders/film-tube.mp4: renders/opening
+renders/film-boundary.mp4: renders/opening
 	./renders/opening
 
-renders/Measurement-tube.mp4: renders/film-tube.mp4 master.py
+renders/Measurement-boundary.mp4: renders/film-boundary.mp4 master.py
 	python3 master.py
 
 frinka: renders/opening
@@ -36,3 +36,6 @@ field: renders/opening
 
 tube: renders/opening
 	./renders/opening --tube
+
+boundary: renders/opening
+	./renders/opening --boundary

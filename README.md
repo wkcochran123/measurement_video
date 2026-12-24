@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Combined master
 
-Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-tube.mp4` with a front-loaded playback index and five Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
+Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-boundary.mp4` with a front-loaded playback index and five Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
 
 | Start | Chapter |
 | --- | --- |
@@ -18,11 +18,11 @@ Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It wr
 | 2:20 | Time |
 | 4:26 | From nested groups to the torus |
 | 6:55 | The Frinkahedron |
-| 12:00 | Return to counting |
+| 12:16 | Return to counting |
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/film-tube.mp4` with a silent 766-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/film-boundary.mp4` with a silent 782-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -103,38 +103,44 @@ The camera continues around the grid. The surface ripples and the opposite gold 
 
 Run `make surface` to render this minute alone as `renders/surface.mp4`. The 96 × 40 quadrilateral mesh uses one pair of angular coordinates throughout. The first roll preserves the width along the surface. The final bend preserves centerline length and stretches the outside of the bend relative to the inside. The renderer projects each frame from a moving perspective camera and tests visibility against a depth buffer.
 
-## The Frinkahedron, 415–720 seconds
+## The Frinkahedron, 415–736 seconds
 
-Run `make frinka` for the 305-second chapter at `renders/frinkahedron-tube.mp4`. The camera aims between four pearls on the near wall of the tube. The near wall stays opaque and fills the frame with its blue color, concealing the opposite wall. The illustrated galaxy begins to fade in only once the camera crosses the torus surface. The solid cube opens into a projection of a tesseract. The first rotation takes place in four dimensions while the camera stays fixed. The camera then orbits the three-dimensional projection. The nested-cube visual follows the sketch in `Measurement/Episode03.lean`, lines 985–1016.
+Run `make frinka` for the 321-second chapter at `renders/frinkahedron-boundary.mp4`. The camera aims between four pearls on the near wall of the tube. The near wall stays opaque and fills the frame with its blue color, concealing the opposite wall. The illustrated galaxy begins to fade in only once the camera crosses the torus surface.
 
-At 7:50 the orange cube tries to swing about a vertical axis through the middle of the rear outer wall. Its front edge meets each side wall and rebounds. The first impact holds for eight seconds as the camera zooms into the contact. Two tangent pearls mark one center-to-center spacing, chosen as one unit of distance. The pivot is an illustrative constraint on this motion. The smaller cube still has room to rotate about its own center.
+Run `make boundary` for `renders/boundary.mp4`. The camera begins the pullback at (0, 0, 0.36, 0), inside the filling K = P₆ × P₆ and inside its central w = 0 section. The galaxy remains at the origin. At 7:16 the camera crosses z = √3/2. The first hexagon coordinate is interior, the second is on an edge. This is a point of one prism facet, away from the torus seam. The near hexagonal wall recedes to show the section. The fourth coordinates expand to display the projected Frinkahedron before the hexagons return to squares.
+
+Card 1, §§2.1–2.3 distinguishes the filled product from its boundary. Episode03.lean lines 985–1016 and Episode05.lean lines 203–207 locate the hidden center. Episode08.lean lines 85–90 connect volume, surface and normal motion. Episode12.lean lines 6658–6660 and 6692–6697 distinguish the interior, individual boundary pieces and their intersection. The cut uses the crossing to visualize the interval between now and later in Episode04.lean lines 1203–1208. This timing is a film interpretation.
+
+The solid cube opens into a projection of a tesseract. The first rotation takes place in four dimensions while the camera stays fixed. The camera then orbits the three-dimensional projection. The nested-cube visual follows the sketch in `Measurement/Episode03.lean`, lines 985–1016.
+
+At 8:06 the orange cube tries to swing about a vertical axis through the middle of the rear outer wall. Its front edge meets each side wall and rebounds. The first impact holds for eight seconds as the camera zooms into the contact. Two tangent pearls mark one center-to-center spacing, chosen as one unit of distance. The pivot is an illustrative constraint on this motion. The smaller cube still has room to rotate about its own center.
 
 Card 1 of `measurement/INSTRUCTIONS.pdf`, Definition 2.1 and Proposition 2.2 (PDF pages 41–42), defines the frinkahedron as the boundary of the product of two regular hexagons. To move from the square product to the hexagon product, two additional vertices on each square's boundary move out with the other four to form a regular hexagon. The projected graph now has 36 vertices and 72 edges. Blue and gold distinguish the two edge families. Each family supplies six hexagonal-prism facets.
 
 The highlighted plane is one of the 36 square faces of the shared torus. Its projection looks trapezoidal. It retracts before the camera moves to a corner.
 
-## Midpoints, pearl and tube, 490–560 seconds
+## Midpoints, pearl and tube, 506–576 seconds
 
 Run `make tube` for `renders/corner-tube.mp4`. The 98-second excerpt includes the first P and S waves. The first marked family adds eight blue midpoints to the original sixteen corners. The second adds twelve points, including four where both coordinates are new. These are midpoints in the square factors before perspective projection. The new vertices move outward as the camera pulls back. Each projected edge is sampled along its length and bent onto a sphere. Rounding the wireframe is a visual transition to the opening pearl.
 
 Counting resumes with the opening split. The ten pearls become part of a row of thirteen. The rows above and below form a sheet. The two gold boundaries join to make a tube with 24 intervals around the circumference.
 
-## Waves on the tube, 560–632 seconds
+## Waves on the tube, 576–648 seconds
 
 Run `make waves` for `renders/waves-tube.mp4`, including six seconds of the roll. The ring follows a single pearl. It moves axially for compression and rarefaction, then tangentially around the rim for shear. The grid lines follow their endpoints. The pulses are prescribed displacements with illustrative speeds and amplitudes. The camera returns to a flat patch for the Fourier analysis.
 
-At 9:48 two opposing P packets overlap, followed at 10:00 by two opposing S packets. At 10:16 a rightward P packet crosses a leftward S packet. The model uses linear superposition. Matching components can reinforce or cancel. Perpendicular components move the pearl in two directions at once. Colors and arrows track the individual packets as they pass through each other.
+At 10:04 two opposing P packets overlap, followed at 10:16 by two opposing S packets. At 10:32 a rightward P packet crosses a leftward S packet. The model uses linear superposition. Matching components can reinforce or cancel. Perpendicular components move the pearl in two directions at once. Colors and arrows track the individual packets as they pass through each other.
 
-## Fourier rotation, 632–688 seconds
+## Fourier rotation, 648–704 seconds
 
 A new periodic drive replaces the isolated packets. The selected pearl moves horizontally with a four-second period. A transverse component builds at the same frequency with a quarter-cycle phase offset at that site. A discrete Fourier transform of 120 samples of one cycle at each amplitude setting gives the +1 and −1 harmonics of x + iy. The film adds these rotating vectors tip to tail. Equal radii produce a line, unequal radii an ellipse, and a single surviving component a circle. The transform describes the motion. The imposed phase and amplitude relation produces it.
 
 The gold counterclockwise orbit moves left. The same central Fourier construction reverses the sign of the vertical component to produce a blue clockwise orbit, which moves right. Both keep turning as the center returns to the equal-weight double circle. The reference circles show the two pure directions at full radius. The central radii are their weights in the reconstructed motion.
 
-## Orthogonal planes, 688–720 seconds
+## Orthogonal planes, 704–736 seconds
 
 Run `make circles` for `renders/planes.mp4` including four seconds of the previous shot. The camera rises overhead. The blue plane pivots clockwise about its vertical diameter by 90 degrees. The gold plane remains fixed. The central Fourier construction stays in screen space. The pointer reads the phase of the gold mode times the complex conjugate of the blue mode in their local bases. For phases ±φ this is 2φ. A normalized pair of these amplitudes can represent a spinor under a rotation about one axis. Orthogonality of the displayed planes alone does not imply that transformation law.
 
-## Return to counting, 720–766 seconds
+## Return to counting, 736–782 seconds
 
 Run `make field` to see the last 50 seconds in `renders/linked.mp4`. The central diagram dissolves as the two perpendicular orbits move to a common center. A single arc follows the gold and blue pearls, then its previous positions trace out the shell. This is an illustrative field, with no specific force law assumed. The camera pulls back until the outer lines resolve into a single orange pearl. The opening split and the two-parent counting rule resume, ending on ten pearls.

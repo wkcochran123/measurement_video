@@ -60,14 +60,10 @@ static void universe(float t){
     }
     skyMap();
     float scale=.54f+.46f*ramp(t,3,11);
-    float leave=ramp(t,16,22);
-    float side=lerpPos(1150,222,leave);
     float turn=.16f*(1-ramp(t,3,12)),c=cosf(turn),s=sinf(turn);
-    float size=scale*side/1150;
-    if(t<16)size=scale;
+    float size=scale;
     for(int j=0;j<H;j++)for(int i=0;i<W;i++){
         float x=i-640,y=j-360;
-        if(fabsf(x)>side||fabsf(y)>side)continue;
         float rad=hypotf(x,y);
         int X=640+(x*c+y*s)/size,Y=360+(y*c-x*s)/size;
         Vec col=(X>=0&&X<W&&Y>=0&&Y<H)?cosmos[Y][X]:(Vec){1,3,8};
@@ -238,7 +234,11 @@ static void contactSpacing(float lens,float elapsed,Vec contact){
     words(@"1 pearl diameter",640,582,24,ice,alpha);
     paintOverlay();
 }
+#include "enclosure.h"
 static void frinka(float t){
+    if(t<16){universe(t);return;}
+    if(t<38){enclosure(t);return;}
+    t-=16;
     float elapsed=t-56.6f;
     float lens=windowed(elapsed,0,8,2.65f);
     t-=fminf(8,fmaxf(0,elapsed));
@@ -257,8 +257,7 @@ static void frinka(float t){
     }
     if(t>=130)t-=40;
 
-    if(t<22)universe(t);
-    if(t<19)return;
+
     float pose=windowed(t,22,30,3);
     float orbit=ramp(t,39,55);
     float zoom=ramp(t,73,88);
