@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/measurement.mp4` with a silent 182-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/observer.mp4` with a silent 266-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -24,30 +24,49 @@ After the opening the pair moves apart. The next orb always arrives in the cente
 
 Episode 1 distinguishes iteration from decomposition (402–416) and counting wholes from counting parts (780–785). The three choices of source are a film interpretation. They exhaust the nonempty subsets of two positions when each source can participate once and order is ignored. The Lean code does not define those choices as three successor operations. The resets replay alternatives, outside the serial accumulation described at lines 80–83.
 
-## Counting on a line, 31–52 seconds
+## Breaking the unit, 31–45 seconds
 
-The two rightmost orbs each supply complementary samples of the next orb. The new center lies one fixed spacing farther right. The active pair advances by one. As the camera pulls back the count speeds up. At small screen spacings the renderer blends the discrete row into a stroke and holds the line for two seconds.
+Hold the endpoints fixed. Each refinement halves the unit, from ½ to 1/16. The pearls are boundaries, so 16 parts have 17 boundary points.
 
-## From halves to thirds, 52–96 seconds
+## Counting on a line, 45–72 seconds
+
+The two rightmost orbs each supply complementary samples of the next orb. The new center lies one fixed spacing farther right. The active pair advances by one. As the camera pulls back the count speeds up. At small screen spacings the renderer blends the discrete row into a stroke and holds the line. A brief return to the pearls reveals the finite construction behind the apparent continuum.
+
+## From halves to thirds, 72–116 seconds
 
 The divider traces Chebyshev polynomials of degrees 2, 3, 4 and 5 and returns through the same degrees to a flat line. Top and Bottom fade away. At 72 seconds an upper orb supplies a lower one to its right. The last two then supply the next upper orb. Continuing this alternation during the pullback produces two staggered rows. The original divider fades out. The interval between the rows is labeled Bracket as a visual interpretation.
 
-## What if? 96–120 seconds
+## What if? 116–140 seconds
 
 The rows recede into parallel lines. The camera rolls clockwise through 90 degrees and moves into the bracket. The question appears inside that gap. A fast pullback reveals the same dark interval as a stellar absorption line. The colors and absorption features are illustrative, with no wavelength calibration or particular observed star implied.
 
-## Time, 120–151 seconds
+## Time, 140–171 seconds
 
 The camera returns to the absorption line, pulls away from the gap and resolves two vertical columns of pearls. The upward pan follows them to a brass pendulum clock. Each half swing takes a second. At the turning point the pendulum releases one pearl into the column below it. The second hand and the pearl releases share a time base.
 
-## Distance, 151–157 seconds
+## Clock and complement, 171–187 seconds
+
+Compare the sides occupied at successive beats. First the clocks agree. Shift the second pendulum by half a cycle and sample again. The periods agree while the sides differ. See Episode 1, lines 1229–1244.
+
+## Distance, 187–193 seconds
 
 A ruler fades in beside the falling orbs. Zero marks the release height. One unit is the center-to-center distance between neighboring orbs in a single settled column.
 
-## Two clocks, 157–170 seconds
+## Two clocks, 193–206 seconds
 
 Both clocks drop one pearl per second from the same height. The first releases at its turning points. The right clock runs at half speed and swings farther. It releases at each outward and inward crossing of the same angle, half a second before and after each turning point. The pearls fall in aligned rows. Both streams use smaller pearls during the comparison so neighboring pearls remain distinct.
 
-## Horizontal distances, 170–182 seconds
+## Horizontal distances, 206–218 seconds
 
 The frame holds on two complete pairs. Both release widths are 180 pixels, or 1.90 ruler units. The horizontal distance between pendulum turning points is 1.90 units for the first clock and approximately 2.60 for the second. The question about the Lorentz transform is a visual analogy.
+
+## The observer, 218–266 seconds
+
+Hide the mechanisms. Each sensor records eight arrivals, then runs another eight-event trial at the same starting phase with a memory of left and right. The first release indices are 40 and 52. The gates sit 1.5 seconds below the release point in the steady part of the fall. The detector readings use the same side functions as the moving pearls.
+
+| Stream | Ordered record | Changes between consecutive events |
+| --- | --- | --- |
+| Gold | R L R L R L R L | 7 |
+| Blue | R R L L R R L L | 3 |
+
+Eight observations give seven intervals. The diagrams join adjacent samples and shade one strip per interval. This is an illustration of accumulating a record, with the side plotted vertically and time horizontally. The interpolation and shaded area are visual choices. See Episode 1, lines 1251–1301 and 1542–1550, and Episode 2, lines 63–74, 834–850 and 1108–1117.

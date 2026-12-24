@@ -104,8 +104,9 @@ static void regulator(float cy,float time,float releaseY,float pitch,int cx,int 
     brass(0,0,7);disk(0,0,2.5,0x26190e);
     CGContextRestoreGState(dial);
     if(!slow)distanceScale(releaseY,2*pitch,time-9);
+    unsigned char *layer=CGBitmapContextGetData(dial);
     for(int j=0;j<H;j++)for(int i=cx-(!slow && time>9?370:175);i<cx+175;i++){
-        unsigned char *p=rgba[j][i];
+        unsigned char *p=layer+4*(j*W+i);
         if(!p[3])continue;
         Vec pixel={opacity*p[0],opacity*p[1],opacity*p[2]};
         add(&pixel,pixels[j][i],1-opacity*p[3]/255.f);

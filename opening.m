@@ -172,14 +172,20 @@ static void lineShot(float t){
 #include "curves.h"
 #include "spectrum.h"
 #include "clock.h"
+#include "study.h"
 static unsigned char channel(float x){return fminf(255,x);}
 static void frame(float t,CVPixelBufferRef buf){
     memset(pixels,0,sizeof pixels);
-    if(t>=120)clockShot(t-120);
-    else if(t>=96)spectrumShot(t-96);
-    else if(t>=72)thirds(t-72);
-    else if(t>=52)bending(t-52);
-    else if(t>=31)lineShot(t-31);
+    if(t>=218)observation(t-218);
+    else if(t>=187)clockShot(t-156);
+    else if(t>=171)complement(t-171);
+    else if(t>=140)clockShot(t-140);
+    else if(t>=116)spectrumShot(t-116);
+    else if(t>=92)thirds(t-92);
+    else if(t>=72)bending(t-72);
+    else if(t>=66)lineShot(20-8*powf(sinf(M_PI*(t-66)/6),2));
+    else if(t>=45)lineShot(t-45);
+    else if(t>=31)units(t-31);
     else if(t>=10)counting(t-10);
     else {
         float appear=ease((t-1)/1.4),grain=ease((t-3.4)/.85)*(1-ease((t-7.25)/.95));
@@ -206,7 +212,7 @@ int main(void){ @autoreleasepool {
         double phase=a+4*y+0.6*sin(6*y);
         group[k]=2*(int)floor(3*(phase/(2*M_PI)-floor(phase/(2*M_PI))))+k%2;
     }
-    NSURL *url=[NSURL fileURLWithPath:@"renders/measurement.mp4"];
+    NSURL *url=[NSURL fileURLWithPath:@"renders/observer.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];
@@ -220,7 +226,7 @@ int main(void){ @autoreleasepool {
     [writer addInput:input];
     if(![writer startWriting]){NSLog(@"%@",writer.error);return 1;}
     [writer startSessionAtSourceTime:kCMTimeZero];
-    for(int i=0;i<182*FPS;i++) @autoreleasepool {
+    for(int i=0;i<266*FPS;i++) @autoreleasepool {
         while(!input.readyForMoreMediaData){
             if(writer.error){NSLog(@"%@",writer.error);return 1;}
             [NSThread sleepForTimeInterval:.005];
