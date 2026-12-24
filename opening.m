@@ -188,7 +188,7 @@ static unsigned char channel(float x){return fminf(255,x);}
 static void frame(float t,CVPixelBufferRef buf,BOOL loop){
     memset(pixels,0,sizeof pixels);
     if(loop)dive(t,0);
-    else if(t>=680)returnToCounting(t-680);
+    else if(t>=720)returnToCounting(t-720);
     else if(t>=415)frinka(t-415);
     else if(t>=355)surface(t-355);
     else if(t>=315)passage(t-315);
@@ -231,7 +231,8 @@ int main(int argc,char **argv){ @autoreleasepool {
     BOOL wavesOnly=argc==2 && strcmp(argv[1],"--waves")==0;
     BOOL circlesOnly=argc==2 && strcmp(argv[1],"--circles")==0;
     BOOL fieldOnly=argc==2 && strcmp(argv[1],"--field")==0;
-    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/two-pairs.mp4":fieldOnly?@"renders/linked.mp4":circlesOnly?@"renders/planes.mp4":wavesOnly?@"renders/waves-planes.mp4":last?@"renders/frinkahedron-planes.mp4":@"renders/film-linked.mp4"];
+    BOOL tubeOnly=argc==2 && strcmp(argv[1],"--tube")==0;
+    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/two-pairs.mp4":tubeOnly?@"renders/corner-tube.mp4":fieldOnly?@"renders/linked.mp4":circlesOnly?@"renders/planes.mp4":wavesOnly?@"renders/waves-tube.mp4":last?@"renders/frinkahedron-tube.mp4":@"renders/film-tube.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];
@@ -245,14 +246,14 @@ int main(int argc,char **argv){ @autoreleasepool {
     [writer addInput:input];
     if(![writer startWriting]){NSLog(@"%@",writer.error);return 1;}
     [writer startSessionAtSourceTime:kCMTimeZero];
-    for(int i=0;i<(loop?10:study?60:track?46:fieldOnly?50:circlesOnly?36:wavesOnly?166:last?265:726)*FPS;i++) @autoreleasepool {
+    for(int i=0;i<(loop?10:study?60:track?46:tubeOnly?98:fieldOnly?50:circlesOnly?36:wavesOnly?166:last?305:766)*FPS;i++) @autoreleasepool {
         while(!input.readyForMoreMediaData){
             if(writer.error){NSLog(@"%@",writer.error);return 1;}
             [NSThread sleepForTimeInterval:.005];
         }
         CVPixelBufferRef buf=NULL;
         if(CVPixelBufferPoolCreatePixelBuffer(NULL,adapter.pixelBufferPool,&buf))return 1;
-        frame((float)i/FPS+(study?355:track?315:fieldOnly?676:circlesOnly?644:wavesOnly?514:last?415:0),buf,loop);
+        frame((float)i/FPS+(study?355:track?315:tubeOnly?490:fieldOnly?716:circlesOnly?684:wavesOnly?554:last?415:0),buf,loop);
         BOOL ok=[adapter appendPixelBuffer:buf withPresentationTime:CMTimeMake(i,FPS)];
         CVPixelBufferRelease(buf);
         if(!ok){NSLog(@"%@",writer.error);return 1;}

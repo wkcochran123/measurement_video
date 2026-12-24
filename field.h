@@ -83,7 +83,7 @@ static void fieldLines(float t){
         static Vec orbits[H][W];
         memcpy(orbits,pixels,sizeof pixels);
         memset(pixels,0,sizeof pixels);
-        frinka(265);
+        frinka(305);
         for(int y=0;y<H;y++)for(int x=0;x<W;x++)
             pixels[y][x]=mix3(pixels[y][x],orbits[y][x],dissolve);
     }

@@ -156,10 +156,12 @@ static Vec seamPoint(float a,float b){
     Vec hi=mix3(coords[2][3],coords[3][3],a);
     return mix3(lo,hi,b);
 }
+#include "tube.h"
 #include "waves.h"
+#include "rounding.h"
 static void seamFace(float t){
     if(t>=90){waves(t-90);return;}
-    float reveal=ramp(t,56,61),macro=ramp(t,73,86);
+    float reveal=ramp(t,56,61)*(1-ramp(t,61,64)),macro=ramp(t,73,86);
     if(reveal<=0)return;
     Vec a=project(seamPoint(0,0)),b=project(seamPoint(1,0));
     Vec c=project(seamPoint(1,reveal)),d=project(seamPoint(0,reveal));
@@ -242,6 +244,19 @@ static void frinka(float t){
     t-=fminf(8,fmaxf(0,elapsed));
     float s=t-55,angle=swingAngle(s);
     t-=fminf(7,fmaxf(0,s));
+    // This clock excludes the two earlier impact holds. Return to the
+    // original local patch coordinates when the tube reaches the waves.
+    if(t>=64 && t<130){
+        if(t<94)cornerStudy(t-64);
+        else if(t<112){
+            float u=t-94;
+            if(u>16){float v=(u-16)*.5f;u=16+2*v*(1+v-v*v);}
+            again(4+u);
+        }else tubeBuild(t-112);
+        return;
+    }
+    if(t>=130)t-=40;
+
     if(t<22)universe(t);
     if(t<19)return;
     float pose=windowed(t,22,30,3);
@@ -250,7 +265,7 @@ static void frinka(float t){
     float yaw=.61f*pose+orbit*(2*M_PI-.38f)-.4054f*zoom;
     float elevation=.43f*pose+.46f*sinf(orbit*M_PI*2)+.18f*orbit*(1-zoom);
     float dist=4.6036f+1.12f*pose+1.8f*windowed(t,27,40,3)+.91f*windowed(t,39,55,3);
-    dist-=1.36f*ramp(t,62,69);
+    if(t>=64)dist-=1.36f*ramp(t,62,69);
     dist*=expf(-3.26f*zoom)*(1+.43f*ramp(t,90,92));
     Vec aim=times((Vec){.541266f,0,.541266f},ramp(t,73,81));
     Vec contact=swingPoint((Vec){coreRadius,0,coreRadius},swingAngle(1.6f));
@@ -260,11 +275,11 @@ static void frinka(float t){
     focal=800*expf(2.93f*lens);
     Vec dir={sinf(yaw)*cosf(elevation),sinf(elevation),cosf(yaw)*cosf(elevation)};
     camera(plus(aim,times(dir,dist)),aim);
-    productPoints(t,angle);
+    productPoints(t<64?fminf(t,62):t,angle);
     memset(depth,0,sizeof depth);
     float build=ramp(t,19,22);
     float outer=(1-.94f*ramp(t,25,28)+.94f*windowed(t,42,51,2.5f))*(1-ramp(t,59,62));
-    float split=ramp(t,62,68);
+    float split=t<64?0:ramp(t,62,68);
     float wire=(1-ramp(t,76,81))*(1-ramp(lens,.4f,.87f));
     if(build>=1&&wire>0){
         for(int i=0;i<6;i++)for(int j=0;j<6;j++){
