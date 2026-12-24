@@ -109,3 +109,63 @@ static void again(float t){
     }
     if(phase>.74f)orbAt(target,H/2,radius,1-grain);
 }
+
+// At each scale a pearl contains the same two groups of eight. Only descend
+// into children large enough to resolve, and discard branches outside the shot.
+static void nested(float cx,float cy,float r,float opacity){
+    if(cx+r<0||cx-r>=W||cy+r<0||cy-r>=H||opacity<=0)return;
+    float open=ease((r-39)/102);
+    if(open<1)orbAt(cx,cy,r,opacity*(1-open));
+    if(open<=0)return;
+    float a=opacity*open, unit=r*(.52f/296);
+    for(int side=-1;side<=1;side+=2){
+        float eight=cx+side*280*unit;
+        if(eight+257*unit<0||eight-257*unit>=W)continue;
+        Vec tint=side>0?(Vec){83,185,255}:(Vec){250,169,71};
+        for(int col=-1;col<=1;col+=2){
+            float four=eight+col*125*unit;
+            if(four+119*unit<0||four-119*unit>=W)continue;
+            for(int row=-1;row<=1;row+=2){
+                float y=cy+row*61*unit;
+                for(int bead=-1;bead<=1;bead+=2)
+                    nested(four+bead*24.5f*unit,y,20*unit,a);
+                shell(four,y,51*unit,tint,a*(1-ease((51*unit-360)/420)));
+            }
+            shell(four,cy,119*unit,tint,a*(1-ease((119*unit-360)/420)));
+        }
+        shell(eight,cy,257*unit,tint,a*(1-ease((257*unit-360)/420)));
+    }
+    shell(cx,cy,r,(Vec){174,194,227},a*(1-ease((r-360)/420)));
+}
+
+// Follow the upper inner pair in the blue half. Zoom about its fixed point
+// so a full turn in log scale returns to the same composition and velocity.
+static void dive(float seconds, int isolated){
+    const float ratio=296.f/(20*.52f);
+    float scale=powf(ratio,fmodf(seconds,10)/10);
+    float dx=(280-125+24.5f)*.52f/(1-1/ratio);
+    float dy=-61*.52f/(1-1/ratio);
+    // Include one generation of surroundings at the seam.
+    float parent=isolated ? scale : scale*ratio;
+    nested(W/2+dx*(1-parent),H/2+dy*(1-parent),296*parent,1);
+}
+
+static void inside(float t){
+    if(t<9){
+        float pitch=532/4.74f;
+        float end=lerpPos(129+9*pitch,W/2,ease((t-.7f)/2.8f));
+        float startR=158/4.74f;
+        float radius=startR*powf(296/startR,ease((t-3.55f)/3.35f));
+        float reveal=ease((t-6.5f)/2.35f);
+        for(int i=9;i>=0;i--){
+            float x=end-i*pitch*radius/startR;
+            if(x+radius<0)continue;
+            orbAt(x,H/2,radius,1-reveal);
+        }
+        if(reveal>0)nested(end,H/2,radius,reveal);
+        return;
+    }
+    float u=t-9;
+    float seconds=u<2?u*u*.25f:u-1;
+    dive(seconds,seconds<10);
+}

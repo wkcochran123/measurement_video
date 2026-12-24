@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/again.mp4` with a silent 315-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/inside.mp4` with a silent 355-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -78,3 +78,9 @@ The sixteen recorded points return to pearls in their original positions. Each s
 ## One again, 293–315 seconds
 
 The outer sphere becomes opaque and recedes to the size of the original pearl. The opening transformation plays again. Each successive pair supplies a new pearl to its right.
+
+## Inside the last pearl, 315–355 seconds
+
+The count stops at ten. The camera centers on the rightmost pearl and moves in until its surface reveals the two groups of eight. The camera follows the same inner pearl at every scale. After the initial approach each ten seconds of motion repeats the geometry at a new depth.
+
+Run `make loop` for the separate ten-second cycle at `renders/dive-loop.mp4`. Enable repeat in the player for continuous playback.
