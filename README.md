@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/accelerate.mp4` with a silent 200-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/two-clocks.mp4` with a silent 200-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -54,4 +54,4 @@ The frame holds on two complete pairs. Both release widths are 180 pixels, or 1.
 
 ## Counting pairs, 183–200 seconds
 
-The right clock moves to center. Consecutive pearls from the same side merge at their midpoint. Releases continue on the outward and return crossings. As the camera pulls back, the clock accelerates smoothly from half speed to three times the original reference rate.
+Both clocks stay in frame at a common scale. The left continues at normal speed. On the right, consecutive pearls from the same side merge as the clock accelerates from half speed to three times normal. The upper brackets compare full horizontal swing widths. The lower brackets measure the separation between the two columns under each clock.

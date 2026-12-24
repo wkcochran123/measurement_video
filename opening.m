@@ -206,7 +206,7 @@ int main(void){ @autoreleasepool {
         double phase=a+4*y+0.6*sin(6*y);
         group[k]=2*(int)floor(3*(phase/(2*M_PI)-floor(phase/(2*M_PI))))+k%2;
     }
-    NSURL *url=[NSURL fileURLWithPath:@"renders/accelerate.mp4"];
+    NSURL *url=[NSURL fileURLWithPath:@"renders/two-clocks.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];
