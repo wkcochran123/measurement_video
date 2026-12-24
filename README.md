@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Combined master
 
-Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-planes.mp4` with a front-loaded playback index and four Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
+Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-field.mp4` with a front-loaded playback index and five Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
 
 | Start | Chapter |
 | --- | --- |
@@ -18,10 +18,11 @@ Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It wr
 | 2:20 | Time |
 | 4:26 | From nested groups to the torus |
 | 6:55 | The Frinkahedron |
+| 11:20 | Return to counting |
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/film-planes.mp4` with a silent 680-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/film-field.mp4` with a silent 726-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -129,3 +130,7 @@ The gold counterclockwise orbit moves left. The same central Fourier constructio
 ## Orthogonal planes, 648–680 seconds
 
 Run `make circles` for `renders/planes.mp4` including four seconds of the previous shot. The camera rises overhead. The blue plane pivots clockwise about its vertical diameter by 90 degrees. The gold plane remains fixed. The central Fourier construction stays in screen space. The pointer reads the phase of the gold mode times the complex conjugate of the blue mode in their local bases. For phases ±φ this is 2φ. A normalized pair of these amplitudes can represent a spinor under a rotation about one axis. Orthogonality of the displayed planes alone does not imply that transformation law.
+
+## Return to counting, 680–726 seconds
+
+Run `make field` to see the last 50 seconds in `renders/field.mp4`. The surrounding diagrams dissolve. The central pair of touching circles repeats at different radii and angles. Their common point opens into two poles and the moving highlights follow the resulting field lines. This is an illustrative field, with no specific force law assumed. The camera pulls back until the outer lines resolve into a single orange pearl. The opening split and the two-parent counting rule resume, ending on ten pearls.
