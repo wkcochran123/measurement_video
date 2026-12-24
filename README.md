@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/paired.mp4` with a silent 170-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/crossings.mp4` with a silent 170-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -46,4 +46,4 @@ A ruler fades in beside the falling orbs. Zero marks the release height. One uni
 
 ## Two clocks, 157–170 seconds
 
-The right clock runs at half speed. Its double socket releases two pearls side by side every two seconds. The original clock releases one each second. Both streams cover the same distance per second after release.
+Both clocks drop one pearl per second from the same height. The first releases at its turning points. The right clock runs at half speed and swings farther. It releases at each outward and inward crossing of the same angle, half a second before and after each turning point. The pearls fall in aligned rows. Both streams use smaller pearls during the comparison so neighboring pearls remain distinct.
