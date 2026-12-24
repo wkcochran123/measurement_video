@@ -31,6 +31,7 @@ static Vec sideOrbit(float x,float y,float radius,float phase,int sign,float spl
     }
     return (Vec){x+v.x,y-v.y,1};
 }
+#include "planes.h"
 static void rotationStudy(float t){
     float strength=ramp(t,0,2);
     float close=ramp(t,2,6);
@@ -39,7 +40,13 @@ static void rotationStudy(float t){
     // Sweep through equal weights to the opposite handedness, then
     // restore the original equal-radius double circle in the middle.
     float shear=ramp(t,12,20)-2*ramp(t,27,37)+ramp(t,45,50);
+    float viewTime=t-56;
     float phase=M_PI_2*t;
+    // Slow both by the same amount before comparing their phase.
+    if(viewTime>=12){
+        float u=fminf(1,(viewTime-12)/4);
+        phase=2*M_PI*(17+u+u*u-u*u*u)+M_PI*(ramp(viewTime,16,21)+ramp(viewTime,23,28));
+    }
     float reveal=ramp(t,5,6.6f);
     Vec center=project(seamPoint(.5f,.5f));
     float pitch=project(seamPoint(.5f,7.f/12)).x-center.x;
@@ -78,8 +85,9 @@ static void rotationStudy(float t){
         pixels[y][x]=mix3(pixels[y][x],bg,clear);
     }
     clearOverlay();
-    Vec gold=sideOrbit(center.x-420*left,center.y,radius,phase,1,left);
-    Vec blue=sideOrbit(center.x+420*right,center.y,radius,phase,-1,right);
+    Vec posMode=harmonic(1,1,phase),negMode=harmonic(-1,-1,phase);
+    Vec gold=viewTime>=0?inclinedOrbit(viewTime,1,radius,posMode):sideOrbit(center.x-420*left,center.y,radius,phase,1,left);
+    Vec blue=viewTime>=0?inclinedOrbit(viewTime,-1,radius,negMode):sideOrbit(center.x+420*right,center.y,radius,phase,-1,right);
     float path=ramp(t,2,5);
     // Mark the locus of the same material point at each site.
     for(int i=0;i<=24;i++)for(int j=0;j<=12;j++){
@@ -108,12 +116,18 @@ static void rotationStudy(float t){
     disk(x,y,5,ivory);
     if(hypotf(a.x,a.y)>1)disk(X,Y,7,amber);
     words(@"Fourier transform",640,72,35,ivory,reveal);
-    words(@"Counterclockwise",265-45*clear,632-59*clear,24,amber,reveal);
-    words(@"Clockwise",1015+45*clear,632-59*clear,24,ice,reveal*fmaxf(1-ramp(t,12,20),right));
+    words(@"Counterclockwise",265-45*clear,632-59*clear,24,amber,reveal*(1-ramp(viewTime,0,2)));
+    words(@"Clockwise",1015+45*clear,632-59*clear,24,ice,reveal*fmaxf(1-ramp(t,12,20),right)*(1-ramp(viewTime,0,2)));
     words(@"P + S   ·   ¼ cycle apart",640,632,24,ivory,windowed(t,12,24,1.2f));
+    if(viewTime>=0){
+        float top=windowed(viewTime,3,11.5f,1);
+        words([NSString stringWithFormat:@"%.0f° clockwise",90*ramp(viewTime,4,9)],1048,609,25,ice,top);
+        words(@"View from above",640,609,25,ivory,top);
+        phasePointer(viewTime,posMode,negMode);
+    }
     paintOverlay();
-    if(left>0)bead((Vertex){gold,{0},22},honey,1,1.25f);
-    if(right>0)bead((Vertex){blue,{0},22},sea,1,1.25f);
+    if(left>0)bead((Vertex){gold,{0},22*gold.z},honey,1,1.25f);
+    if(right>0)bead((Vertex){blue,{0},22*blue.z},sea,1,1.25f);
     for(int i=0;i<=24;i++)for(int j=0;j<=12;j++){
         Vec p=gridPoints[i][j];
         bool track=i==12&&j==6;
