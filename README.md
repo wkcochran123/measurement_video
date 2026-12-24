@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/inside.mp4` with a silent 355-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/torus.mp4` with a silent 415-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -84,3 +84,9 @@ The outer sphere becomes opaque and recedes to the size of the original pearl. T
 The count stops at ten. The camera centers on the rightmost pearl and moves in until its surface reveals the two groups of eight. The camera follows the same inner pearl at every scale. After the initial approach each ten seconds of motion repeats the geometry at a new depth.
 
 Run `make loop` for the separate ten-second cycle at `renders/dive-loop.mp4`. Enable repeat in the player for continuous playback.
+
+## From a plane to a torus, 355–415 seconds
+
+The nested pearls dissolve into a rectangular array. The camera tilts, the surface ripples and the opposite gold edges roll together. After the camera flies through the cylinder, the two blue rims meet. A final orbit shows the hole through the torus.
+
+Run `make surface` to render this minute alone as `renders/surface.mp4`. The 96 × 40 quadrilateral mesh uses one pair of angular coordinates throughout. The first roll preserves the width along the surface. The final bend preserves centerline length and stretches the outside of the bend relative to the inside. The renderer projects each frame from a moving perspective camera and tests visibility against a depth buffer.
