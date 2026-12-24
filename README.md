@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/thirds.mp4` with a silent 96-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/spectrum.mp4` with a silent 120-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -31,3 +31,7 @@ The two rightmost orbs each supply complementary samples of the next orb. The ne
 ## From halves to thirds, 52–96 seconds
 
 The divider traces Chebyshev polynomials of degrees 2, 3, 4 and 5 and returns through the same degrees to a flat line. Top and Bottom fade away. At 72 seconds an upper orb supplies a lower one to its right. The last two then supply the next upper orb. Continuing this alternation during the pullback produces two staggered rows. The original divider fades out. The interval between the rows is labeled Bracket as a visual interpretation.
+
+## What if? 96–120 seconds
+
+The rows recede into parallel lines. The camera rolls clockwise through 90 degrees and moves into the bracket. The question appears inside that gap. A fast pullback reveals the same dark interval as a stellar absorption line. The colors and absorption features are illustrative, with no wavelength calibration or particular observed star implied.

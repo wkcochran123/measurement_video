@@ -169,10 +169,12 @@ static void lineShot(float t){
     }
 }
 #include "curves.h"
+#include "spectrum.h"
 static unsigned char channel(float x){return fminf(255,x);}
 static void frame(float t,CVPixelBufferRef buf){
     memset(pixels,0,sizeof pixels);
-    if(t>=72)thirds(t-72);
+    if(t>=96)spectrumShot(t-96);
+    else if(t>=72)thirds(t-72);
     else if(t>=52)bending(t-52);
     else if(t>=31)lineShot(t-31);
     else if(t>=10)counting(t-10);
@@ -201,7 +203,7 @@ int main(void){ @autoreleasepool {
         double phase=a+4*y+0.6*sin(6*y);
         group[k]=2*(int)floor(3*(phase/(2*M_PI)-floor(phase/(2*M_PI))))+k%2;
     }
-    NSURL *url=[NSURL fileURLWithPath:@"renders/thirds.mp4"];
+    NSURL *url=[NSURL fileURLWithPath:@"renders/spectrum.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];
@@ -215,7 +217,7 @@ int main(void){ @autoreleasepool {
     [writer addInput:input];
     if(![writer startWriting]){NSLog(@"%@",writer.error);return 1;}
     [writer startSessionAtSourceTime:kCMTimeZero];
-    for(int i=0;i<96*FPS;i++) @autoreleasepool {
+    for(int i=0;i<120*FPS;i++) @autoreleasepool {
         while(!input.readyForMoreMediaData){
             if(writer.error){NSLog(@"%@",writer.error);return 1;}
             [NSThread sleepForTimeInterval:.005];

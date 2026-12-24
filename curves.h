@@ -7,7 +7,7 @@ static void caption(CFStringRef title,int y,float opacity){
     unsigned char mask[width*height]={0};
     CGColorSpaceRef gray=CGColorSpaceCreateDeviceGray();
     CGContextRef ctx=CGBitmapContextCreate(mask,width,height,8,width,gray,(CGBitmapInfo)kCGImageAlphaNone);
-    CTFontRef font=CTFontCreateWithName(CFSTR("HelveticaNeue-Light"),34,NULL);
+    CTFontRef font=CTFontCreateWithName(CFSTR("HelveticaNeue-Light"),CFEqual(title,CFSTR("What if?"))?54:34,NULL);
     NSDictionary *style=@{(__bridge id)kCTFontAttributeName:(__bridge id)font,
                           (__bridge id)kCTKernAttributeName:@2,
                           (__bridge id)kCTForegroundColorFromContextAttributeName:@YES};
