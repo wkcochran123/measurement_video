@@ -233,7 +233,7 @@ int main(int argc,char **argv){ @autoreleasepool {
     BOOL fieldOnly=argc==2 && strcmp(argv[1],"--field")==0;
     BOOL tubeOnly=argc==2 && strcmp(argv[1],"--tube")==0;
     BOOL boundaryOnly=argc==2 && strcmp(argv[1],"--boundary")==0;
-    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/two-pairs.mp4":boundaryOnly?@"renders/boundary.mp4":tubeOnly?@"renders/corner-tube.mp4":fieldOnly?@"renders/linked.mp4":circlesOnly?@"renders/planes.mp4":wavesOnly?@"renders/waves-tube.mp4":last?@"renders/frinkahedron-boundary.mp4":@"renders/film-boundary.mp4"];
+    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/two-pairs.mp4":boundaryOnly?@"renders/boundary.mp4":tubeOnly?@"renders/corner-shell.mp4":fieldOnly?@"renders/linked.mp4":circlesOnly?@"renders/planes.mp4":wavesOnly?@"renders/waves-tube.mp4":last?@"renders/frinkahedron-shell.mp4":@"renders/film-shell.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];

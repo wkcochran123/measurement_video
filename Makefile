@@ -14,12 +14,12 @@ surface: renders/opening
 track: renders/opening
 	./renders/opening --track
 
-master: renders/Measurement-boundary.mp4
+master: renders/Measurement-shell.mp4
 
-renders/film-boundary.mp4: renders/opening
+renders/film-shell.mp4: renders/opening
 	./renders/opening
 
-renders/Measurement-boundary.mp4: renders/film-boundary.mp4 master.py
+renders/Measurement-shell.mp4: renders/film-shell.mp4 master.py
 	python3 master.py
 
 frinka: renders/opening

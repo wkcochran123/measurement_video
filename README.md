@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Combined master
 
-Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-boundary.mp4` with a front-loaded playback index and five Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
+Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-shell.mp4` with a front-loaded playback index and five Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
 
 | Start | Chapter |
 | --- | --- |
@@ -22,7 +22,7 @@ Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It wr
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/film-boundary.mp4` with a silent 782-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/film-shell.mp4` with a silent 782-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -105,7 +105,7 @@ Run `make surface` to render this minute alone as `renders/surface.mp4`. The 96 
 
 ## The Frinkahedron, 415–736 seconds
 
-Run `make frinka` for the 321-second chapter at `renders/frinkahedron-boundary.mp4`. The camera aims between four pearls on the near wall of the tube. The near wall stays opaque and fills the frame with its blue color, concealing the opposite wall. The illustrated galaxy begins to fade in only once the camera crosses the torus surface.
+Run `make frinka` for the 321-second chapter at `renders/frinkahedron-shell.mp4`. The camera aims between four pearls on the near wall of the tube. The near wall stays opaque and fills the frame with its blue color, concealing the opposite wall. The illustrated galaxy begins to fade in only once the camera crosses the torus surface.
 
 Run `make boundary` for `renders/boundary.mp4`. The camera begins the pullback at (0, 0, 0.36, 0), inside the filling K = P₆ × P₆ and inside its central w = 0 section. The galaxy remains at the origin. At 7:16 the camera crosses z = √3/2. The first hexagon coordinate is interior, the second is on an edge. This is a point of one prism facet, away from the torus seam. The near hexagonal wall recedes to show the section. The fourth coordinates expand to display the projected Frinkahedron before the hexagons return to squares.
 
@@ -121,7 +121,7 @@ The highlighted plane is one of the 36 square faces of the shared torus. Its pro
 
 ## Midpoints, pearl and tube, 506–576 seconds
 
-Run `make tube` for `renders/corner-tube.mp4`. The 98-second excerpt includes the first P and S waves. The first marked family adds eight blue midpoints to the original sixteen corners. The second adds twelve points, including four where both coordinates are new. These are midpoints in the square factors before perspective projection. The new vertices move outward as the camera pulls back. Each projected edge is sampled along its length and bent onto a sphere. Rounding the wireframe is a visual transition to the opening pearl.
+Run `make tube` for `renders/corner-shell.mp4`. The 98-second excerpt includes the first P and S waves. The first marked family adds eight blue midpoints to the original sixteen corners. The second adds twelve points, including four where both coordinates are new. These are midpoints in the square factors before perspective projection. The new vertices move outward as the camera pulls back. Only the outer edges bend onto the sphere. The inner surface holds its size until the pearl hides it. The edges between the surfaces stay attached at both ends. Rounding the wireframe is a visual transition to the opening pearl.
 
 Counting resumes with the opening split. The ten pearls become part of a row of thirteen. The rows above and below form a sheet. The two gold boundaries join to make a tube with 24 intervals around the circumference.
 

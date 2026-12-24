@@ -1,7 +1,10 @@
 // Move the two selected edge midpoints in each square factor only after
 // the viewer has seen them on the original edges.
-static Vec roundNode(Vec p,float curvature){
-    return project(mix3(p,times(unit3(p),1.12f),curvature));
+// After the hexagons form, j=0..2 have negative w and belong to the
+// interior. Keep their world coordinates unchanged throughout rounding.
+static Vec roundNode(Vec p,int j,float curvature){
+    if(j<3 || curvature==0)return p;
+    return mix3(p,times(unit3(p),1.12f),curvature);
 }
 static void cornerStudy(float t){
     float close=windowed(t,0,18,5),bend=ramp(t,13,19);
@@ -31,10 +34,13 @@ static void cornerStudy(float t){
             float dim=1-close*(near?0:.72f);
             Vec base=(!k&&(j==0||j==2))?honey:silver;
             color=mix3(base,color,ramp(t,0,4)*(selected?1:bend));
-            Vec previous=roundNode(a,arc);
-            int samples=arc>0?36:1;
+            int endJ=k?(j+1)%6:j;
+            Vec previous=project(roundNode(a,j,arc));
+            // The connecting edges join the stationary core to the moving shell.
+            int samples=arc>0 && j>=3 && endJ>=3 ? 36 : 1;
             for(int n=1;n<=samples;n++){
-                Vec p=mix3(a,b,(float)n/samples),q=roundNode(p,arc);
+                Vec p=mix3(a,b,(float)n/samples);
+                Vec q=project(roundNode(p,endJ,arc));
                 float front=1-arc*.81f*ramp(dot3(unit3(p),dir)*-1,-.24f,.2f);
                 thread3(previous,q,times(color,vis*dim*front),1.1f+highlight*2.4f+arc*.45f);
                 previous=q;
@@ -48,7 +54,7 @@ static void cornerStudy(float t){
         bool focus=(i==3||i==4)&&(j==3||j==4);
         float light=1.3f-close*(focus?0:.85f);
         float rad=vis*(5+close*(focus?9:3));
-        Vec p=coords[i][j],q=roundNode(p,arc);
+        Vec p=coords[i][j],q=project(roundNode(p,j,arc));
         float front=1-arc*.8f*ramp(-dot3(unit3(p),dir),-.24f,.2f);
         bead((Vertex){q,{0},rad},mi&&mj?silver:mi?sea:mj?honey:silver,light*front,mi||mj?1.6f:.35f);
     }
