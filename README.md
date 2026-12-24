@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Combined master
 
-Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-contact.mp4` with a front-loaded playback index and four Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
+Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-waves.mp4` with a front-loaded playback index and four Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
 
 | Start | Chapter |
 | --- | --- |
@@ -21,7 +21,7 @@ Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It wr
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/film-contact.mp4` with a silent 520-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/film-waves.mp4` with a silent 548-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -102,12 +102,17 @@ The camera continues around the grid. The surface ripples and the opposite gold 
 
 Run `make surface` to render this minute alone as `renders/surface.mp4`. The 96 × 40 quadrilateral mesh uses one pair of angular coordinates throughout. The first roll preserves the width along the surface. The final bend preserves centerline length and stretches the outside of the bend relative to the inside. The renderer projects each frame from a moving perspective camera and tests visibility against a depth buffer.
 
-## The Frinkahedron, 415–520 seconds
+## The Frinkahedron, 415–548 seconds
 
-Run `make frinka` for the 105-second chapter at `renders/frinkahedron-contact.mp4`. The camera aims between four pearls on the near wall of the tube. The near wall stays opaque and fills the frame with its blue color, concealing the opposite wall. The illustrated galaxy begins to fade in only once the camera crosses the torus surface. The solid cube opens into a projection of a tesseract. The first rotation takes place in four dimensions while the camera stays fixed. The camera then orbits the three-dimensional projection. The nested-cube visual follows the sketch in `Measurement/Episode03.lean`, lines 985–1016.
+Run `make frinka` for the 133-second chapter at `renders/frinkahedron-waves.mp4`. The camera aims between four pearls on the near wall of the tube. The near wall stays opaque and fills the frame with its blue color, concealing the opposite wall. The illustrated galaxy begins to fade in only once the camera crosses the torus surface. The solid cube opens into a projection of a tesseract. The first rotation takes place in four dimensions while the camera stays fixed. The camera then orbits the three-dimensional projection. The nested-cube visual follows the sketch in `Measurement/Episode03.lean`, lines 985–1016.
 
 At 7:50 the orange cube tries to swing about a vertical axis through the middle of the rear outer wall. Its front edge meets each side wall and rebounds. The first impact holds for eight seconds as the camera zooms into the contact. Two tangent pearls mark one center-to-center spacing, chosen as one unit of distance. The pivot is an illustrative constraint on this motion. The smaller cube still has room to rotate about its own center.
 
 Card 1 of `measurement/INSTRUCTIONS.pdf`, Definition 2.1 and Proposition 2.2 (PDF pages 41–42), defines the frinkahedron as the boundary of the product of two regular hexagons. To move from the square product to the hexagon product, two additional vertices on each square's boundary move out with the other four to form a regular hexagon. The projected graph now has 36 vertices and 72 edges. Blue and gold distinguish the two edge families. Each family supplies six hexagonal-prism facets.
 
 The highlighted plane is one of the 36 square faces of the shared torus, the product of edge 2 from each factor. Its projection looks trapezoidal. The last camera move centers that face and reveals the pearl lattice. The lattice subdivisions illustrate the return to counting and are separate from the 36 vertices of the frinkahedron.
+
+
+## Waves on the seam, 520–548 seconds
+
+Run `make waves` for `renders/waves.mp4`, including six seconds of the approach. Both pulses travel to the right on the existing seam. The ring follows the same central pearl. It moves along the row for compression and rarefaction, then across the row for shear. The grid lines follow their endpoints. The pulses are prescribed displacements with illustrative speeds and amplitudes.

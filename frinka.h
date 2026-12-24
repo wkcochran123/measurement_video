@@ -156,7 +156,9 @@ static Vec seamPoint(float a,float b){
     Vec hi=mix3(coords[2][3],coords[3][3],a);
     return mix3(lo,hi,b);
 }
+#include "waves.h"
 static void seamFace(float t){
+    if(t>=90){waves(t-90);return;}
     float reveal=ramp(t,56,61),macro=ramp(t,73,86);
     if(reveal<=0)return;
     Vec a=project(seamPoint(0,0)),b=project(seamPoint(1,0));
@@ -249,7 +251,7 @@ static void frinka(float t){
     float elevation=.43f*pose+.46f*sinf(orbit*M_PI*2)+.18f*orbit*(1-zoom);
     float dist=4.6036f+1.12f*pose+1.8f*windowed(t,27,40,3)+.91f*windowed(t,39,55,3);
     dist-=1.36f*ramp(t,62,69);
-    dist*=expf(-3.26f*zoom);
+    dist*=expf(-3.26f*zoom)*(1+.43f*ramp(t,90,92));
     Vec aim=times((Vec){.541266f,0,.541266f},ramp(t,73,81));
     Vec contact=swingPoint((Vec){coreRadius,0,coreRadius},swingAngle(1.6f));
     aim=mix3(aim,contact,lens);
