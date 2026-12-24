@@ -67,7 +67,7 @@ static void distanceScale(float origin,float unit,float time){
     CFRelease(title);CFRelease(font);
     CGContextRestoreGState(dial);
 }
-static void regulator(float cy,float time,float releaseY,float pitch){
+static void regulator(float cy,float time,float releaseY,float pitch,int cx,int paired,float opacity){
     static unsigned char rgba[H][W][4];
     if(!dial){
         CGColorSpaceRef rgb=CGColorSpaceCreateDeviceRGB();
@@ -76,7 +76,7 @@ static void regulator(float cy,float time,float releaseY,float pitch){
         CGContextTranslateCTM(dial,0,H);CGContextScaleCTM(dial,1,-1);
     }
     CGContextClearRect(dial,CGRectMake(0,0,W,H));
-    CGContextSaveGState(dial);CGContextTranslateCTM(dial,W/2,cy);
+    CGContextSaveGState(dial);CGContextTranslateCTM(dial,cx,cy);
     float theta=asinf(90.f/213)*cosf(M_PI*time);
     float x=213*sinf(theta),y=117+213*cosf(theta);
     // Pivot, polished suspension and the socket that carries the next pearl.
@@ -84,10 +84,16 @@ static void regulator(float cy,float time,float releaseY,float pitch){
     rod(0,117,x,y,10,0x76502a);rod(-1,117,x-1,y,5,0xf1cb83);
     rod(-2,117,x-2,y,1,0xffefd1);
     brass(0,118,8);
-    brass(x,y,40);disk(x,y,34,0x100f11);ring(x,y,32,1,0xf7dca4);
-    // Cut out the center so the pearl remains visible as it leaves the socket.
-    CGContextSaveGState(dial);CGContextSetBlendMode(dial,kCGBlendModeClear);
-    CGContextFillEllipseInRect(dial,circle(x,y,31));CGContextRestoreGState(dial);
+    if(paired){
+        rod(x-39,y,x+39,y,12,0xc59148);
+        brass(x,y,8);
+    }
+    for(int i=-paired;i<=paired;i+=2){
+        float socket=x+i*39;
+        brass(socket,y,40);disk(socket,y,34,0x100f11);ring(socket,y,32,1,0xf7dca4);
+        CGContextSaveGState(dial);CGContextSetBlendMode(dial,kCGBlendModeClear);
+        CGContextFillEllipseInRect(dial,circle(socket,y,31));CGContextRestoreGState(dial);
+    }
     brass(0,0,116);ring(0,0,112,1.6,0x69411c);
     disk(0,0,105,0x101822);ring(0,0,104,1,0xffe1a2);
     ring(0,0,87,.7,0x967445);ring(0,0,58,.7,0x967445);
@@ -105,13 +111,36 @@ static void regulator(float cy,float time,float releaseY,float pitch){
     }
     brass(0,0,7);disk(0,0,2.5,0x26190e);
     CGContextRestoreGState(dial);
-    distanceScale(releaseY,2*pitch,time-9);
-    for(int j=0;j<H;j++)for(int i=time>9?W/2-370:W/2-145;i<W/2+145;i++){
+    if(!paired)distanceScale(releaseY,2*pitch,time-9);
+    for(int j=0;j<H;j++)for(int i=cx-(!paired && time>9?370:175);i<cx+175;i++){
         unsigned char *p=rgba[j][i];
         if(!p[3])continue;
-        Vec pixel={p[0],p[1],p[2]};
-        add(&pixel,pixels[j][i],1-p[3]/255.f);
+        Vec pixel={opacity*p[0],opacity*p[1],opacity*p[2]};
+        add(&pixel,pixels[j][i],1-opacity*p[3]/255.f);
         pixels[j][i]=pixel;
+    }
+}
+
+static float fallDistance(float age){
+    return age<.44f?1.99f*powf(age/.44f,2):age+1.55f;
+}
+
+static void slowClock(float time,float cy,float releaseY,float pitch){
+    const int cx=1030;
+    float opacity=ease((time-15)/1.45f);
+    float ticks=time/2, phase=ticks-floorf(ticks);
+    float angle=asinf(90.f/213)*cosf(M_PI*ticks);
+    for(int side=-1;side<=1;side+=2)
+        orbAt(cx+213*sinf(angle)+39*side,cy+117+213*cosf(angle),30,
+              opacity*ease((phase-.36f)/.46f));
+    regulator(cy,ticks,releaseY,pitch,cx,1,opacity);
+    // The clock is slower, but released pearls follow the same fall in real seconds.
+    for(int k=(int)floorf(ticks);k>=0;k--){
+        float age=time-2*k;
+        float y=releaseY+pitch*fallDistance(age);
+        if(y>H+32)break;
+        for(int side=-1;side<=1;side+=2)
+            orbAt(cx+(k%2?-90:90)+39*side,y,30,opacity);
     }
 }
 
@@ -147,7 +176,7 @@ static void clockShot(float t){
         float theta=asinf(90.f/213)*cosf(M_PI*time);
         float y=cy+117+213*cosf(theta);
         orbAt(W/2+213*sinf(theta),y,30,ease((phase-.36f)/.46f));
-        regulator(cy,time,releaseY,pitch);
+        regulator(cy,time,releaseY,pitch,W/2,0,1);
     }
     // Each half swing releases one pearl. Match the velocity of the column
     // after a short free fall and catch at its head.
@@ -156,10 +185,11 @@ static void clockShot(float t){
     if(t<14)first+=ceilf((H/2+radius)/pitch)+2;
     for(int k=first;;k--){
         float age=time-k;
-        float travel=t>=14 && age<.44f?(.44f+1.55f)*powf(age/.44f,2):age+1.55f;
+        float travel=t>=14?fallDistance(age):age+1.55f;
         float y=H/2+(releaseY-H/2)*scale+pitch*travel;
         if(y>H+radius+2)break;
         if(y>=-radius-2)orbAt(W/2+(k%2?-gap:gap),y,radius,1-lines);
     }
 
+    if(time>15)slowClock(time,cy,releaseY,pitch);
 }
