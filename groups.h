@@ -1,0 +1,71 @@
+// A thin translucent shell keeps every previous level visible.
+// Project the normal of a spherical surface for the grazing reflection and softbox.
+static void shell(float cx,float cy,float r,Vec tint,float alpha){
+    if(alpha<=0)return;
+    for(int j=fmaxf(0,cy-r-1);j<=cy+r+1 && j<H;j++)
+    for(int i=fmaxf(0,cx-r-1);i<=cx+r+1 && i<W;i++){
+        float x=(i-cx)/r,y=(j-cy)/r,q=x*x+y*y;
+        if(q>=1)continue;
+        float z=sqrtf(1-q);
+        float edge=1-z;
+        float rim=edge*edge*edge;
+        float u=.8f*x+.6f*y, v=.6f*x-.8f*y;
+        float a=(u+.80f)*14,b=(v-.12f)*3.2f;
+        float shine=.48f*expf(-a*a-b*b);
+        float glint=fmaxf(0,.52f*x+.78f*y+.348f*z);
+        glint*=glint;glint*=glint;glint*=glint;
+        float cover=alpha*fminf(1,(1-q)*r*.65f);
+        Vec *p=&pixels[j][i];
+        float film=cover*(.028f+.16f*edge*edge+.74f*rim+.11f*glint);
+        add(p,tint,film);
+        add(p,(Vec){235,245,255},cover*(shine+.4f*rim));
+    }
+}
+static float lerpPos(float a,float b,float u){return a+(b-a)*u;}
+static void groups(float t){
+    float dissolve=ease(t/1.6f);
+    if(dissolve<1){
+        observation(47.9f);
+        for(int j=0;j<H;j++)for(int i=0;i<W;i++){
+            Vec *p=&pixels[j][i];
+            p->x*=1-dissolve;p->y*=1-dissolve;p->z*=1-dissolve;
+        }
+    }
+    float settle=ease((t-1.7f)/2.8f);
+    float pair=ease((t-5)/2.6f);
+    float stack=ease((t-9)/3.5f);
+    float unite=ease((t-14)/3.2f);
+    float pull=ease((t-19.4f)/4.2f);
+    float zoom=1-.48f*pull;
+    for(int j=0;j<2;j++){
+        float center=640+(j?280:-280)*zoom;
+        Vec tint=j?(Vec){83,185,255}:(Vec){250,169,71};
+        for(int g=0;g<4;g++){
+            int side=g<2?-1:1, row=g%2?1:-1;
+            float x0=(g-1.5f)*126;
+            float dx=lerpPos(63,49,pair);
+            float spread=lerpPos(126,137,pair);
+            float px=lerpPos((g-1.5f)*spread,side*147,ease((t-10)/2.6f));
+            px=lerpPos(px,side*125,unite);
+            float py=row*61*stack;
+            // A small change of viewing angle shows the two beads as one moving group.
+            float angle=.23f*pair*sinf((t-5)*1.28f+row*.6f);
+            for(int m=0;m<2;m++){
+                int k=52+g*2+m;
+                float sign=m?1:-1;
+                float startX=x0+sign*31.5f;
+                float startY=-85*sideAt(j,k);
+                float x=lerpPos(startX,px+sign*dx*.5f*cosf(angle),settle);
+                float y=lerpPos(startY,py+sign*dx*.5f*sinf(angle),settle);
+                float radius=lerpPos(7,20,ease((t-.25f)/1.9f));
+                orbAt(center+zoom*x,360+zoom*y,zoom*radius,dissolve);
+            }
+            shell(center+zoom*px,360+zoom*py,51*zoom,tint,ease((t-6.35f)/1.55f));
+        }
+        float offset=lerpPos(147,125,unite);
+        for(int side=-1;side<=1;side+=2)
+            shell(center+side*zoom*offset,360,119*zoom,tint,ease((t-11.9f)/1.6f));
+        shell(center,360,257*zoom,tint,ease((t-16)/1.8f));
+    }
+    shell(640,360,296,(Vec){174,194,227},ease((t-22.9f)/1.7f));
+}

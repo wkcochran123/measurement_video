@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/observer.mp4` with a silent 266-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/groups.mp4` with a silent 293-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -70,3 +70,7 @@ Hide the mechanisms. Each sensor records eight arrivals, then runs another eight
 | Blue | R R L L R R L L | 3 |
 
 Eight observations give seven intervals. The diagrams join adjacent samples and shade one strip per interval. This is an illustration of accumulating a record, with the side plotted vertically and time horizontally. The interpolation and shaded area are visual choices. See Episode 1, lines 1251–1301 and 1542–1550, and Episode 2, lines 63–74, 834–850 and 1108–1117.
+
+## Groupings of groupings, 266–293 seconds
+
+The sixteen recorded points return to pearls in their original positions. Each stream keeps its event order as the pearls settle into a line. Adjacent arrivals pair up. Translucent shells preserve the pairs as they assemble into fours and eights. A final shell holds both records together as one object.
