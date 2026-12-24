@@ -15,8 +15,6 @@ static void counter(int count){
     paintOverlay();
 }
 
-// The front of a bead has a circular window. Its near lip projects faster
-// than its equator. Once the eye passes the lip there is no front cap.
 static void solidPoint(float cx,float cy,float r){
     for(int j=fmaxf(0,cy-r-1);j<=cy+r+1&&j<H;j++)
     for(int i=fmaxf(0,cx-r-1);i<=cx+r+1&&i<W;i++){
@@ -25,55 +23,56 @@ static void solidPoint(float cx,float cy,float r){
         if(cover>0)pixels[j][i]=mix3(pixels[j][i],pearl(x,y,sqrtf(fmaxf(0,1-q))),cover);
     }
 }
-static void throughBead(float cx,float cy,float r,float window){
-    if(cx+r<0||cx-r>=W||cy+r<0||cy-r>=H||r<.2f)return;
-    if(r<12||window<=0){solidPoint(cx,cy,r);return;}
-    float near=1-r/focal;
-    float aperture=near>0?window*r*.30f/near:1e6f;
-    // The interior is a physical cross-section with a clear path down its middle.
-    if(r<15000){
-        float unit=r*.52f/296;
-        for(int side=-1;side<=1;side+=2){
-            float x=cx+side*280*unit;
-            Vec tint=side>0?(Vec){83,185,255}:(Vec){250,169,71};
-            for(int col=-1;col<=1;col+=2){
-                float four=x+col*125*unit;
-                for(int row=-1;row<=1;row+=2){
-                    float y=cy+row*61*unit;
-                    for(int m=-1;m<=1;m+=2)solidPoint(four+24.5f*m*unit,y,20*unit);
-                    shell(four,y,51*unit,tint,1);
-                }
-                shell(four,cy,119*unit,tint,1);
-            }
-            shell(x,cy,257*unit,tint,1);
+// Reveal four children by changing transmission over the entire front surface.
+// The child centers stay fixed relative to the parent throughout the approach.
+static void quartet(float cx,float cy,float r,float steer){
+    float glass=ramp(r,238,407);
+    if(glass<=0){solidPoint(cx,cy,r);return;}
+    float off=.475f*r;
+    cx-=off*steer; cy+=off*steer;
+    for(int col=-1;col<=1;col+=2)for(int row=-1;row<=1;row+=2){
+        float x=cx+off*col,y=cy+off*row;
+        solidPoint(x,y,r*.24f);
+    }
+    if(glass<1){
+        for(int y=fmaxf(0,cy-r-1);y<=cy+r+1&&y<H;y++)
+        for(int x=fmaxf(0,cx-r-1);x<=cx+r+1&&x<W;x++){
+            float dx=(x-cx)/r,dy=(y-cy)/r,q=dx*dx+dy*dy;
+            if(q>1)continue;
+            Vec lit=pearl(dx,dy,sqrtf(1-q));
+            pixels[y][x]=mix3(pixels[y][x],lit,1-glass);
         }
     }
-    if(near<=0)return;
-    for(int j=fmaxf(0,cy-r-1);j<=cy+r+1&&j<H;j++)
-    for(int i=fmaxf(0,cx-r-1);i<=cx+r+1&&i<W;i++){
-        float x=(i-cx)/r,y=(j-cy)/r,rho=sqrtf(x*x+y*y);
-        float edge=(1-rho)*r;
-        if(edge<-.5f)continue;
-        float lip=rho*r-aperture;
-        float a=fminf(1,edge+.5f)*fminf(1,fmaxf(0,lip+.5f));
-        Vec lit=pearl(x,y,sqrtf(fmaxf(0,1-rho*rho)));
-        pixels[j][i]=mix3(pixels[j][i],lit,a);
-    }
-    if(aperture<r) shell(cx,cy,aperture,(Vec){144,206,255},1);
-    shell(cx,cy,r,(Vec){155,184,215},fminf(1,r/focal));
+    shell(cx,cy,r,(Vec){155,195,245},glass*(1-ramp(r,535,860)));
 }
 
 static void passage(float t){
     float step=spacing(), start=532/4.74f, radius=step*R/532;
     float first=lerpPos(129+9*start,640,ramp(t,.7f,3.5f));
-    float advance=fmaxf(0,t-7);
-    // Ease in from the original end-of-row framing, then cross one center
-    // every four seconds before coming to rest in the space between beads.
-    float travel=advance<21?advance*.25f:5.25f+.25f*(advance-21)-.0625f*(advance-21)*(advance-21);
-    if(advance>=23)travel=5.5f;
+    // Each step along the column is framed through the upper-right child.
+    // At a handoff its center and apparent radius match the next shot exactly.
     float d=focal/start;
     float h=fmaxf(0,fminf(1,(t-3.5f)/3.5f));
-    float pos=-d+(d-1)*h*h*(3-2*h)+.875f*h*h*(1-h)+travel;
+    float pos=-d+(d-1)*h*h*(3-2*h)+1.25f*h*h*(1-h);
+    if(t>=7 && t<30){
+        float steps=(t-7)/4;
+        int index=(int)steps;
+        float fraction=steps-index;
+        float zoom,steer;
+        if(index<5){
+            zoom=powf(1/.24f,fraction);
+            steer=ramp(fraction,.29f,.98f);
+        }else{
+            float u=(t-27)/3;
+            zoom=expf(logf(2)*(1-powf(1-u,2)));
+            steer=0;
+        }
+        if(index==0 && zoom<1.2f)solidPoint(640-focal*zoom,360,focal*radius/step*zoom);
+        quartet(640,360,focal*radius/step*zoom,steer);
+        counter(index);
+        return;
+    }
+    if(t>=30)pos=4.5f;
     float rise=ramp(t,30,40);
     Vec base=pointOnSheet(column,0);
     Vec target=plus(base,(Vec){0,5*step,0});
@@ -117,9 +116,9 @@ static void passage(float t){
     for(int j=NY;j>=0;j--)for(int i=NX;i>=0;i--){
         Vertex a=grid[i][j];
         if(a.radius<=0)continue;
-        if(t<3.5f && j>0)continue;
+        if(t<7 && j>0)continue;
         if(i==column&&j<=5){
-            throughBead(a.screen.x,a.screen.y,a.radius,ramp(t,3.6f,6));
+            quartet(a.screen.x,a.screen.y,a.radius,0);
         }else if(a.radius<800){
             solidPoint(a.screen.x,a.screen.y,a.radius);
         }
