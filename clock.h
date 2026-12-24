@@ -137,6 +137,7 @@ static void slowClock(float time,float cy,float releaseY,float pitch,float radiu
     }
 }
 
+#include "comparison.h"
 static void clockShot(float t){
     if(t<3){reveal(1.85f*(1-t/3));return;}
     if(t<7){
@@ -163,7 +164,7 @@ static void clockShot(float t){
     }
     if(lines>=1)return;
     float cy=-1015+1160*ease((t-14)/8);
-    float time=t-22, phase=time-floorf(time);
+    float time=fminf(t-22,30.5f), phase=time-floorf(time);
     radius*=1-.30f*ease((time-15)/1.45f);
     float releaseY=cy+117+sqrtf(213*213-90*90);
     if(cy>-390){
@@ -186,4 +187,5 @@ static void clockShot(float t){
     }
 
     if(time>15)slowClock(time,cy,releaseY,pitch,radius);
+    if(t>50)comparison(t-50,time,releaseY,pitch);
 }
