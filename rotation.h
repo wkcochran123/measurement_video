@@ -15,7 +15,11 @@ static Vec harmonic(float shear,int k,float phase){
     rotatePair(&coefficient.x,&coefficient.y,k*phase);
     return coefficient;
 }
+#include "spinor.h"
 static void rotationStudy(float t){
+    float elapsed=t;
+    float enter=ramp(t,32,36);
+    if(t>32)t=32+fminf(2,t-32)-.25f*powf(fminf(2,t-32),2);
     float strength=ramp(t,0,2);
     float close=windowed(t,2,29,4);
     float shear=ramp(t,12,20);
@@ -45,11 +49,26 @@ static void rotationStudy(float t){
         float d=hypotf(x-640,y-360);
         pixels[y][x]=mix3((Vec){16,54,77},times((Vec){9,32,52},1-.82f*ramp(d,50,585)),strength);
     }
+    if(enter>=1){spinStudy(elapsed-36);return;}
+    Vec target=gridPoints[12][6];
+    float magnify=1+enter*(110/(target.z*focal*.0077f*.64f)-1);
+    for(int i=0;i<=24;i++)for(int j=0;j<=12;j++){
+        Vec *p=&gridPoints[i][j];
+        p->x=640+(p->x-lerpPos(640,target.x,enter))*magnify;
+        p->y=360+(p->y-lerpPos(360,target.y,enter))*magnify;
+    }
     for(int i=0;i<=24;i++)for(int j=0;j<=12;j++){
         Vec p=gridPoints[i][j];
-        float dim=1-.94f*close;
+        float dim=(1-.94f*close)*(1-enter);
         if(i<24)thread3(p,gridPoints[i+1][j],times(honey,.45f*dim),.6f);
         if(j<12)thread3(p,gridPoints[i][j+1],times(sea,.32f*dim),.6f);
+    }
+    if(enter>0){
+        float dim=ramp(enter,.4f,.99f);
+        for(int j=0;j<H;j++)for(int i=0;i<W;i++){
+            Vec bg=times((Vec){9,32,52},1-.82f*ramp(hypotf(i-640,j-360),50,585));
+            pixels[j][i]=mix3(pixels[j][i],bg,dim);
+        }
     }
     clearOverlay();
     float path=ramp(t,2,5);
@@ -59,7 +78,7 @@ static void rotationStudy(float t){
         bool tracked=i==12&&j==6;
         float alpha=tracked?path*.65f:ramp(t,26,29)*.35f;
         if(alpha<=0)continue;
-        opacity(alpha);
+        opacity(alpha*(1-ramp(enter,0,.14f)));
         ink(ice);
         CGContextSetLineWidth(dial,tracked?2:1.5);
         for(int n=0;n<=72;n++){
@@ -87,8 +106,8 @@ static void rotationStudy(float t){
     for(int i=0;i<=24;i++)for(int j=0;j<=12;j++){
         Vec p=gridPoints[i][j];
         bool track=i==12&&j==6;
-        float size=p.z*focal*.0077f*(1-.36f*strength);
-        float light=track?1:1-.9f*close;
+        float size=magnify*p.z*focal*.0077f*(1-.36f*strength);
+        float light=track?1:(1-.9f*close)*(1-enter);
         bead((Vertex){p,{0},size},honey,light,track?1.25f*strength:0);
     }
 }

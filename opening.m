@@ -227,7 +227,8 @@ int main(int argc,char **argv){ @autoreleasepool {
     BOOL track=argc==2 && strcmp(argv[1],"--track")==0;
     BOOL last=argc==2 && strcmp(argv[1],"--frinka")==0;
     BOOL wavesOnly=argc==2 && strcmp(argv[1],"--waves")==0;
-    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/two-pairs.mp4":wavesOnly?@"renders/waves-rotation.mp4":last?@"renders/frinkahedron-rotation.mp4":@"renders/film-rotation.mp4"];
+    BOOL spinOnly=argc==2 && strcmp(argv[1],"--spinor")==0;
+    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/two-pairs.mp4":spinOnly?@"renders/spinor.mp4":wavesOnly?@"renders/waves-spinor.mp4":last?@"renders/frinkahedron-spinor.mp4":@"renders/film-spinor.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];
@@ -241,14 +242,14 @@ int main(int argc,char **argv){ @autoreleasepool {
     [writer addInput:input];
     if(![writer startWriting]){NSLog(@"%@",writer.error);return 1;}
     [writer startSessionAtSourceTime:kCMTimeZero];
-    for(int i=0;i<(loop?10:study?60:track?46:wavesOnly?110:last?209:624)*FPS;i++) @autoreleasepool {
+    for(int i=0;i<(loop?10:study?60:track?46:spinOnly?36:wavesOnly?142:last?241:656)*FPS;i++) @autoreleasepool {
         while(!input.readyForMoreMediaData){
             if(writer.error){NSLog(@"%@",writer.error);return 1;}
             [NSThread sleepForTimeInterval:.005];
         }
         CVPixelBufferRef buf=NULL;
         if(CVPixelBufferPoolCreatePixelBuffer(NULL,adapter.pixelBufferPool,&buf))return 1;
-        frame((float)i/FPS+(study?355:track?315:wavesOnly?514:last?415:0),buf,loop);
+        frame((float)i/FPS+(study?355:track?315:spinOnly?620:wavesOnly?514:last?415:0),buf,loop);
         BOOL ok=[adapter appendPixelBuffer:buf withPresentationTime:CMTimeMake(i,FPS)];
         CVPixelBufferRelease(buf);
         if(!ok){NSLog(@"%@",writer.error);return 1;}
