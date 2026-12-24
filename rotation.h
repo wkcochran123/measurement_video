@@ -15,20 +15,36 @@ static Vec harmonic(float shear,int k,float phase){
     rotatePair(&coefficient.x,&coefficient.y,k*phase);
     return coefficient;
 }
-#include "spinor.h"
+// Copy each pure mode from the same moving construction. A short arc
+// trails each pearl so its direction is visible even in a still frame.
+static Vec sideOrbit(float x,float y,float radius,float phase,int sign,float split){
+    Vec v=times(harmonic(sign,sign,phase),radius);
+    unsigned col=sign>0?amber:ice;
+    opacity(split*.64f);
+    ring(x,y,radius,2,col);
+    rod(x,y,x+v.x,y-v.y,2,col);
+    disk(x,y,4,col);
+    for(int n=0;n<48;n++){
+        float a=sign*(phase-.03f*n),b=a-.03f*sign;
+        opacity(split*(1-n/48.f));
+        rod(x+radius*cosf(a),y-radius*sinf(a),x+radius*cosf(b),y-radius*sinf(b),5,col);
+    }
+    return (Vec){x+v.x,y-v.y,1};
+}
 static void rotationStudy(float t){
-    float elapsed=t;
-    float enter=ramp(t,32,36);
-    if(t>32)t=32+fminf(2,t-32)-.25f*powf(fminf(2,t-32),2);
     float strength=ramp(t,0,2);
-    float close=windowed(t,2,29,4);
-    float shear=ramp(t,12,20);
+    float close=ramp(t,2,6);
+    float clear=ramp(t,20,23);
+    float left=ramp(t,22,26),right=ramp(t,40,44);
+    // Sweep through equal weights to the opposite handedness, then
+    // restore the original equal-radius double circle in the middle.
+    float shear=ramp(t,12,20)-2*ramp(t,27,37)+ramp(t,45,50);
     float phase=M_PI_2*t;
-    float reveal=windowed(t,5,25,1.6f);
+    float reveal=ramp(t,5,6.6f);
     Vec center=project(seamPoint(.5f,.5f));
     float pitch=project(seamPoint(.5f,7.f/12)).x-center.x;
     float scale=1+3.4f*close;
-    float radius=.4f*pitch*scale*strength;
+    float radius=.4f*pitch*scale*strength*(1-.21f*clear);
     Vec a=times(harmonic(shear,1,phase),radius);
     Vec b=times(harmonic(shear,-1,phase),radius);
     Vec gridPoints[25][13];
@@ -49,36 +65,29 @@ static void rotationStudy(float t){
         float d=hypotf(x-640,y-360);
         pixels[y][x]=mix3((Vec){16,54,77},times((Vec){9,32,52},1-.82f*ramp(d,50,585)),strength);
     }
-    if(enter>=1){spinStudy(elapsed-36);return;}
-    Vec target=gridPoints[12][6];
-    float magnify=1+enter*(110/(target.z*focal*.0077f*.64f)-1);
-    for(int i=0;i<=24;i++)for(int j=0;j<=12;j++){
-        Vec *p=&gridPoints[i][j];
-        p->x=640+(p->x-lerpPos(640,target.x,enter))*magnify;
-        p->y=360+(p->y-lerpPos(360,target.y,enter))*magnify;
-    }
     for(int i=0;i<=24;i++)for(int j=0;j<=12;j++){
         Vec p=gridPoints[i][j];
-        float dim=(1-.94f*close)*(1-enter);
+        if(clear>=1)continue;
+        float dim=1-.94f*close;
         if(i<24)thread3(p,gridPoints[i+1][j],times(honey,.45f*dim),.6f);
         if(j<12)thread3(p,gridPoints[i][j+1],times(sea,.32f*dim),.6f);
     }
-    if(enter>0){
-        float dim=ramp(enter,.4f,.99f);
-        for(int j=0;j<H;j++)for(int i=0;i<W;i++){
-            Vec bg=times((Vec){9,32,52},1-.82f*ramp(hypotf(i-640,j-360),50,585));
-            pixels[j][i]=mix3(pixels[j][i],bg,dim);
-        }
+    if(clear>0)for(int y=0;y<H;y++)for(int x=0;x<W;x++){
+        float d=hypotf((x-640)*.52f,y-360);
+        Vec bg=times((Vec){9,32,52},1-.82f*ramp(d,50,585));
+        pixels[y][x]=mix3(pixels[y][x],bg,clear);
     }
     clearOverlay();
+    Vec gold=sideOrbit(center.x-420*left,center.y,radius,phase,1,left);
+    Vec blue=sideOrbit(center.x+420*right,center.y,radius,phase,-1,right);
     float path=ramp(t,2,5);
     // Mark the locus of the same material point at each site.
     for(int i=0;i<=24;i++)for(int j=0;j<=12;j++){
         Vec rest=project(seamPoint(i/24.f,j/12.f));
         bool tracked=i==12&&j==6;
-        float alpha=tracked?path*.65f:ramp(t,26,29)*.35f;
+        float alpha=tracked?path*.65f:0;
         if(alpha<=0)continue;
-        opacity(alpha*(1-ramp(enter,0,.14f)));
+        opacity(alpha);
         ink(ice);
         CGContextSetLineWidth(dial,tracked?2:1.5);
         for(int n=0;n<=72;n++){
@@ -92,22 +101,26 @@ static void rotationStudy(float t){
     }
     float x=center.x,y=center.y,X=x+a.x,Y=y-a.y;
     opacity(reveal);
-    ring(x,y,hypotf(a.x,a.y),1.4,amber);
+    if(hypotf(a.x,a.y)>1)ring(x,y,hypotf(a.x,a.y),1.4,amber);
     if(hypotf(b.x,b.y)>1)ring(X,Y,hypotf(b.x,b.y),1.4,ice);
     rod(x,y,X,Y,4,amber);
     rod(X,Y,X+b.x,Y-b.y,4,ice);
     disk(x,y,5,ivory);
-    disk(X,Y,7,amber);
+    if(hypotf(a.x,a.y)>1)disk(X,Y,7,amber);
     words(@"Fourier transform",640,72,35,ivory,reveal);
-    words(@"Counterclockwise",265,632,24,amber,reveal);
-    words(@"Clockwise",1015,632,24,ice,reveal*(1-shear));
+    words(@"Counterclockwise",265-45*clear,632-59*clear,24,amber,reveal);
+    words(@"Clockwise",1015+45*clear,632-59*clear,24,ice,reveal*fmaxf(1-ramp(t,12,20),right));
     words(@"P + S   ·   ¼ cycle apart",640,632,24,ivory,windowed(t,12,24,1.2f));
     paintOverlay();
+    if(left>0)bead((Vertex){gold,{0},22},honey,1,1.25f);
+    if(right>0)bead((Vertex){blue,{0},22},sea,1,1.25f);
     for(int i=0;i<=24;i++)for(int j=0;j<=12;j++){
         Vec p=gridPoints[i][j];
         bool track=i==12&&j==6;
-        float size=magnify*p.z*focal*.0077f*(1-.36f*strength);
-        float light=track?1:(1-.9f*close)*(1-enter);
-        bead((Vertex){p,{0},size},honey,light,track?1.25f*strength:0);
+        if(!track&&clear>=1)continue;
+        float size=p.z*focal*.0077f*(1-.36f*strength);
+        float light=track?1:1-.9f*close;
+        Vec tint=mix3(honey,sea,.5f*(1-shear)*clear);
+        bead((Vertex){p,{0},size},tint,light,track?1.25f*strength*(1-clear*(1-fabsf(shear))):0);
     }
 }

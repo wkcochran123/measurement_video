@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Combined master
 
-Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-spinor.mp4` with a front-loaded playback index and four Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
+Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-circles.mp4` with a front-loaded playback index and four Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
 
 | Start | Chapter |
 | --- | --- |
@@ -21,7 +21,7 @@ Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It wr
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/film-spinor.mp4` with a silent 656-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/film-circles.mp4` with a silent 648-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -102,9 +102,9 @@ The camera continues around the grid. The surface ripples and the opposite gold 
 
 Run `make surface` to render this minute alone as `renders/surface.mp4`. The 96 × 40 quadrilateral mesh uses one pair of angular coordinates throughout. The first roll preserves the width along the surface. The final bend preserves centerline length and stretches the outside of the bend relative to the inside. The renderer projects each frame from a moving perspective camera and tests visibility against a depth buffer.
 
-## The Frinkahedron, 415–656 seconds
+## The Frinkahedron, 415–648 seconds
 
-Run `make frinka` for the 241-second chapter at `renders/frinkahedron-spinor.mp4`. The camera aims between four pearls on the near wall of the tube. The near wall stays opaque and fills the frame with its blue color, concealing the opposite wall. The illustrated galaxy begins to fade in only once the camera crosses the torus surface. The solid cube opens into a projection of a tesseract. The first rotation takes place in four dimensions while the camera stays fixed. The camera then orbits the three-dimensional projection. The nested-cube visual follows the sketch in `Measurement/Episode03.lean`, lines 985–1016.
+Run `make frinka` for the 233-second chapter at `renders/frinkahedron-circles.mp4`. The camera aims between four pearls on the near wall of the tube. The near wall stays opaque and fills the frame with its blue color, concealing the opposite wall. The illustrated galaxy begins to fade in only once the camera crosses the torus surface. The solid cube opens into a projection of a tesseract. The first rotation takes place in four dimensions while the camera stays fixed. The camera then orbits the three-dimensional projection. The nested-cube visual follows the sketch in `Measurement/Episode03.lean`, lines 985–1016.
 
 At 7:50 the orange cube tries to swing about a vertical axis through the middle of the rear outer wall. Its front edge meets each side wall and rebounds. The first impact holds for eight seconds as the camera zooms into the contact. Two tangent pearls mark one center-to-center spacing, chosen as one unit of distance. The pivot is an illustrative constraint on this motion. The smaller cube still has room to rotate about its own center.
 
@@ -115,15 +115,13 @@ The highlighted plane is one of the 36 square faces of the shared torus, the pro
 
 ## Waves on the seam, 520–592 seconds
 
-Run `make waves` for `renders/waves-spinor.mp4`, including six seconds of the approach. Both pulses travel to the right on the existing seam. The ring follows the same central pearl. It moves along the row for compression and rarefaction, then across the row for shear. The grid lines follow their endpoints. The pulses are prescribed displacements with illustrative speeds and amplitudes.
+Run `make waves` for `renders/waves-circles.mp4`, including six seconds of the approach. Both pulses travel to the right on the existing seam. The ring follows the same central pearl. It moves along the row for compression and rarefaction, then across the row for shear. The grid lines follow their endpoints. The pulses are prescribed displacements with illustrative speeds and amplitudes.
 
 
 At 9:08 two opposing P packets overlap, followed at 9:20 by two opposing S packets. At 9:36 a rightward P packet crosses a leftward S packet. The model uses linear superposition. Matching components can reinforce or cancel. Perpendicular components move the pearl in two directions at once. Colors and arrows track the individual packets as they pass through each other.
 
-## Fourier rotation, 592–624 seconds
+## Fourier rotation, 592–648 seconds
 
-A new periodic drive replaces the isolated packets. The selected pearl moves horizontally with a four-second period. A transverse component builds at the same frequency with a quarter-cycle phase offset at that site. A discrete Fourier transform of 120 samples of one cycle at each amplitude setting gives the +1 and −1 harmonics of x + iy. The film adds these rotating vectors tip to tail. Equal radii produce a line, unequal radii an ellipse, and a single surviving component a circle. The transform describes the motion. The imposed phase and amplitude relation produces it. Different wavelengths give different local orbits across the grid.
+A new periodic drive replaces the isolated packets. The selected pearl moves horizontally with a four-second period. A transverse component builds at the same frequency with a quarter-cycle phase offset at that site. A discrete Fourier transform of 120 samples of one cycle at each amplitude setting gives the +1 and −1 harmonics of x + iy. The film adds these rotating vectors tip to tail. Equal radii produce a line, unequal radii an ellipse, and a single surviving component a circle. The transform describes the motion. The imposed phase and amplitude relation produces it.
 
-## Spinor, 624–656 seconds
-
-Run `make spinor` for `renders/spinor.mp4`, starting four seconds before the zoom. The gold pearl splits into two complex components. Two 1024-point inverse FFTs synthesize opposite modes over a 720° domain, giving (exp(−iθ/2), exp(iθ/2))/√2. This choice supplies the spinor transformation law. The center arrow tracks twice the conjugate of the first component times the second. At 360° the arrow returns and both components reverse sign relative to their starting marks. At 720° the components return too. This illustrates the two turns in Episode08.lean, lines 1270–1276.
+Run `make circles` for the last 40 seconds in `renders/circles.mp4`. The gold counterclockwise orbit moves left. The same central Fourier construction reverses the sign of the vertical component to produce a blue clockwise orbit, which moves right. Both keep turning as the center returns to the equal-weight double circle. The reference circles show the two pure directions at full radius. The central radii are their weights in the reconstructed motion.

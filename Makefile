@@ -1,7 +1,7 @@
 preview: renders/opening
 	./renders/opening
 
-renders/opening: opening.m curves.h spectrum.h clock.h comparison.h study.h groups.h surface.h passage.h frinka.h waves.h rotation.h spinor.h
+renders/opening: opening.m curves.h spectrum.h clock.h comparison.h study.h groups.h surface.h passage.h frinka.h waves.h rotation.h
 	mkdir -p renders
 	clang -O3 -fobjc-arc -framework CoreText -framework CoreGraphics -framework Foundation -framework AVFoundation -framework CoreVideo -framework CoreMedia opening.m -o $@
 
@@ -14,12 +14,12 @@ surface: renders/opening
 track: renders/opening
 	./renders/opening --track
 
-master: renders/Measurement-spinor.mp4
+master: renders/Measurement-circles.mp4
 
-renders/film-spinor.mp4: renders/opening
+renders/film-circles.mp4: renders/opening
 	./renders/opening
 
-renders/Measurement-spinor.mp4: renders/film-spinor.mp4 master.py
+renders/Measurement-circles.mp4: renders/film-circles.mp4 master.py
 	python3 master.py
 
 frinka: renders/opening
@@ -28,5 +28,5 @@ frinka: renders/opening
 waves: renders/opening
 	./renders/opening --waves
 
-spinor: renders/opening
-	./renders/opening --spinor
+circles: renders/opening
+	./renders/opening --circles
