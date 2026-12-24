@@ -8,7 +8,9 @@ static void travelArrow(float x,float y,float sign,unsigned color){
     rod(x+51*sign,y-10,x+68*sign,y,2,color);
     rod(x+51*sign,y+10,x+68*sign,y,2,color);
 }
+#include "rotation.h"
 static void waves(float t){
+    if(t>=72){rotationStudy(t-72);return;}
     int scene=t<12.5f?0:t<28?1:t<40?2:t<56?3:4;
     const float starts[]={2,13,29,41,57},ends[]={12,27,39,55,71};
     float start=starts[scene],finish=ends[scene];
@@ -62,9 +64,9 @@ static void waves(float t){
     ring(p.x,p.y,p.z*focal*.0077f+7,2.2f,accent);
     opacity(title);
     if(pair){
-        travelArrow(640+front*94,42,1,shear?ice:amber);
-        travelArrow(640+other*94,84,-1,(shear||mixed)?ice:amber);
-        words(mixed?@"P + S":shear?@"S + S":@"P + P",108,116,30,accent,title);
+        travelArrow(730+front*77,42,1,shear?ice:amber);
+        travelArrow(730+other*77,84,-1,(shear||mixed)?ice:amber);
+        words(mixed?@"P + S":shear?@"S + S":@"P + P",108,54,30,accent,title);
     }else{
         travelArrow(1100,54,1,accent);
         words(shear?@"S wave":@"P wave",114,53,32,accent,title);
