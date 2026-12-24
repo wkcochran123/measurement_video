@@ -10,17 +10,18 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Combined master
 
-Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-master.mp4` with a front-loaded playback index and three Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
+Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-frinkahedron.mp4` with a front-loaded playback index and four Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
 
 | Start | Chapter |
 | --- | --- |
 | 0:00 | Counting |
 | 2:20 | Time |
 | 4:26 | From nested groups to the torus |
+| 6:55 | The Frinkahedron |
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/fabric-v3.mp4` with a silent 415-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/film.mp4` with a silent 505-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -100,3 +101,11 @@ Run `make track` for a 46-second excerpt in `renders/two-pairs.mp4`. The earlier
 The camera continues around the grid. The surface ripples and the opposite gold edges roll together. After the camera flies through the cylinder, the two blue rims meet. A final orbit shows the hole through the torus.
 
 Run `make surface` to render this minute alone as `renders/surface.mp4`. The 96 × 40 quadrilateral mesh uses one pair of angular coordinates throughout. The first roll preserves the width along the surface. The final bend preserves centerline length and stretches the outside of the bend relative to the inside. The renderer projects each frame from a moving perspective camera and tests visibility against a depth buffer.
+
+## The Frinkahedron, 415–505 seconds
+
+Run `make frinka` for the 90-second chapter at `renders/frinkahedron.mp4`. The camera passes through the torus toward a procedurally illustrated galaxy. The solid cube opens into a projection of a tesseract. The first rotation takes place in four dimensions while the camera stays fixed. The camera then orbits the three-dimensional projection. The nested-cube visual follows the sketch in `Measurement/Episode03.lean`, lines 985–1016.
+
+Card 1 of `measurement/INSTRUCTIONS.pdf`, Definition 2.1 and Proposition 2.2 (PDF pages 41–42), defines the frinkahedron as the boundary of the product of two regular hexagons. To move from the square product to the hexagon product, two additional vertices on each square's boundary move out with the other four to form a regular hexagon. The projected graph now has 36 vertices and 72 edges. Blue and gold distinguish the two edge families. Each family supplies six hexagonal-prism facets.
+
+The highlighted plane is one of the 36 square faces of the shared torus, the product of edge 2 from each factor. Its projection looks trapezoidal. The last camera move centers that face and reveals the pearl lattice. The lattice subdivisions illustrate the return to counting and are separate from the 36 vertices of the frinkahedron.

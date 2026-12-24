@@ -105,7 +105,13 @@ static Vec surfacePoint(float u,float v,float t,float roll,float bend){
     return (Vec){x,y,z};
 }
 static void surfaceCamera(float t){
-    if(t<24){
+    if(t>=60){
+        float turn=ramp(t,60,64.8f);
+        float a=-.57f*(1-turn),b=.62f*(1-turn);
+        float distance=10.8f-13.2f*ramp(t,61,70);
+        Vec direction={cosf(b)*sinf(a),-sinf(b),cosf(b)*cosf(a)};
+        camera(times(direction,distance),times(direction,distance-1));
+    }else if(t<24){
         float tilt=ramp(t,2.3f,8),enter=ramp(t,17,24);
         float yaw=-.39f*tilt-.44f*ramp(t,11,18);
         yaw=lerpPos(yaw,-M_PI_2,enter);
