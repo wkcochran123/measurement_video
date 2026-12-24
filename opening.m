@@ -186,10 +186,12 @@ static void openingTransform(float t){
 #include "field.h"
 #include "rite.h"
 #include "sphereRite.h"
+#include "foucault.h"
 static unsigned char channel(float x){return fminf(255,x);}
 static void frame(float t,CVPixelBufferRef buf,BOOL loop){
     memset(pixels,0,sizeof pixels);
-    if(t>=828)sphereRite(t-828);
+    if(t>=866)foucault(t-866);
+    else if(t>=828)sphereRite(t-828);
     else if(t>=782)rite(t-782);
     else if(loop)dive(t,0);
     else if(t>=736)returnToCounting(t-736);
@@ -238,8 +240,10 @@ int main(int argc,char **argv){ @autoreleasepool {
     BOOL tubeOnly=argc==2 && strcmp(argv[1],"--tube")==0;
     BOOL boundaryOnly=argc==2 && strcmp(argv[1],"--boundary")==0;
     BOOL riteOnly=argc==2 && strcmp(argv[1],"--rite")==0;
+    BOOL pendOnly=argc==2 && strcmp(argv[1],"--foucault")==0;
+    BOOL ep4=argc==2 && strcmp(argv[1],"--episode4")==0;
     BOOL sphereOnly=argc==2 && strcmp(argv[1],"--sphere-rite")==0;
-    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/two-pairs.mp4":sphereOnly?@"renders/sphere-rite.mp4":riteOnly?@"renders/rite-both.mp4":boundaryOnly?@"renders/boundary.mp4":tubeOnly?@"renders/corner-shell.mp4":fieldOnly?@"renders/linked.mp4":circlesOnly?@"renders/planes.mp4":wavesOnly?@"renders/waves-tube.mp4":last?@"renders/frinkahedron-shell.mp4":@"renders/film-shell.mp4"];
+    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/two-pairs.mp4":pendOnly?@"renders/foucault.mp4":ep4?@"renders/episode4.mp4":sphereOnly?@"renders/sphere-rite.mp4":riteOnly?@"renders/rite-both.mp4":boundaryOnly?@"renders/boundary.mp4":tubeOnly?@"renders/corner-shell.mp4":fieldOnly?@"renders/linked.mp4":circlesOnly?@"renders/planes.mp4":wavesOnly?@"renders/waves-tube.mp4":last?@"renders/frinkahedron-shell.mp4":@"renders/film-shell.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];
@@ -253,14 +257,14 @@ int main(int argc,char **argv){ @autoreleasepool {
     [writer addInput:input];
     if(![writer startWriting]){NSLog(@"%@",writer.error);return 1;}
     [writer startSessionAtSourceTime:kCMTimeZero];
-    for(int i=0;i<(loop?10:study?60:track?46:sphereOnly?40:riteOnly?84:boundaryOnly?44:tubeOnly?98:fieldOnly?50:circlesOnly?36:wavesOnly?166:last?321:782)*FPS;i++) @autoreleasepool {
+    for(int i=0;i<(loop?10:study?60:track?46:pendOnly?74:ep4?156:sphereOnly?40:riteOnly?84:boundaryOnly?44:tubeOnly?98:fieldOnly?50:circlesOnly?36:wavesOnly?166:last?321:782)*FPS;i++) @autoreleasepool {
         while(!input.readyForMoreMediaData){
             if(writer.error){NSLog(@"%@",writer.error);return 1;}
             [NSThread sleepForTimeInterval:.005];
         }
         CVPixelBufferRef buf=NULL;
         if(CVPixelBufferPoolCreatePixelBuffer(NULL,adapter.pixelBufferPool,&buf))return 1;
-        frame((float)i/FPS+(study?355:track?315:sphereOnly?826:riteOnly?782:boundaryOnly?415:tubeOnly?506:fieldOnly?732:circlesOnly?700:wavesOnly?570:last?415:0),buf,loop);
+        frame((float)i/FPS+(study?355:track?315:pendOnly?864:ep4?782:sphereOnly?826:riteOnly?782:boundaryOnly?415:tubeOnly?506:fieldOnly?732:circlesOnly?700:wavesOnly?570:last?415:0),buf,loop);
         BOOL ok=[adapter appendPixelBuffer:buf withPresentationTime:CMTimeMake(i,FPS)];
         CVPixelBufferRelease(buf);
         if(!ok){NSLog(@"%@",writer.error);return 1;}

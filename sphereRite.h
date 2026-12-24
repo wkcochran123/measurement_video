@@ -46,17 +46,7 @@ static void globeMetric(float y,NSString *name,unsigned color,float direct,float
     disk(x+direct*104,y+136,4,color);
     disk(x+via*104,y+150,4,color);
 }
-static void sphereRite(float t){
-    float lift=ramp(t,0,5),show=ramp(t,3,5);
-    float travel=windowed(t,6,32,6);
-    Globe g={lerpPos(640,380,lift),lerpPos(414,352,lift),lerpPos(260/sinf(M_PI/3),265,lift),
-        .21f*travel*cosf(.38f*t),.59f*lift+.18f*travel*sinf(.42f*t)};
-    // A and C are fixed. B can move on the sphere, including along the
-    // short equatorial arc between them.
-    float lat=.98f*windowed(t,5,22,4)-.55f*windowed(t,26,34,3);
-    float lon=.47f*windowed(t,21.5f,30,3);
-    Vec a=globePoint(-M_PI/3,0),b=globePoint(lon,lat),c=globePoint(M_PI/3,0);
-    Vec A=onGlobe(g,a),B=onGlobe(g,b),C=onGlobe(g,c);
+static void globeBackground(Globe g,float lift){
     for(int j=0;j<H;j++)for(int i=0;i<W;i++){
         float d=hypotf((i-640)*.75f,j-360);
         Vec bg=times((Vec){8,27,42},1-.87f*ramp(d,30,615));
@@ -82,6 +72,19 @@ static void sphereRite(float t){
             last=p;
         }
     }
+}
+static void sphereRite(float t){
+    float lift=ramp(t,0,5),show=ramp(t,3,5);
+    float travel=windowed(t,6,32,6);
+    Globe g={lerpPos(640,380,lift),lerpPos(414,352,lift),lerpPos(260/sinf(M_PI/3),265,lift),
+        .21f*travel*cosf(.38f*t),.59f*lift+.18f*travel*sinf(.42f*t)};
+    // A and C are fixed. B can move on the sphere, including along the
+    // short equatorial arc between them.
+    float lat=.98f*windowed(t,5,22,4)-.55f*windowed(t,26,34,3);
+    float lon=.47f*windowed(t,21.5f,30,3);
+    Vec a=globePoint(-M_PI/3,0),b=globePoint(lon,lat),c=globePoint(M_PI/3,0);
+    Vec A=onGlobe(g,a),B=onGlobe(g,b),C=onGlobe(g,c);
+    globeBackground(g,lift);
     globeSegment(g,a,c,false,true,1);
     globeSegment(g,a,b,false,false,lift);
     globeSegment(g,b,c,false,false,lift);

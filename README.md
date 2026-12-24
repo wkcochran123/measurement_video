@@ -154,3 +154,11 @@ A and C are two units apart. Raising the middle pearl by one unit gives a right 
 ### The same three pearls on a sphere
 
 Run `make sphere-rite` for `renders/sphere-rite.mp4` with two seconds of the planar ending. Blue measures straight chords in three dimensions. Gold measures shortest great-circle arcs along the unit sphere. The dashed lines join A directly to C. The solid paths visit B. Both inequalities use distances between pearl centers in the same units. The 120° separation of A and C gives a direct chord of √3 and a shortest arc of 2π/3. At the midpoint of the arc the two chords through B total 2, while the two arcs total 2π/3. Episode04.lean lines 1191–1195 discuss breaking a geodesic at an intermediate point.
+
+### Parallel transport and Foucault’s pendulum
+
+Run `make foucault` for a 74-second clip with two seconds of lead-in, or `make episode4` for the full 2:36 study in `renders/episode4.mp4`. The first three episodes remain a separate film.
+
+B moves to the north pole. The two equatorial corners are right angles and the angle at B is 120°. The arrow is parallel transported around A → B → C → A by rotating it about the normal to each great-circle leg. The dial compares its initial and final directions in the same tangent plane at A. The 120° clockwise change equals the spherical excess in magnitude.
+
+The dial then becomes a view of the local floor. Each trial compresses one sidereal day into ten seconds. The small-angle Foucault model gives a clockwise precession of 360° × sin(latitude) relative to that floor in one day. The north pole, 30° N and the equator give 360°, 180° and 0°. The gold dot tracks one end of the swing line. The bob oscillates on a separate illustrative timescale. The moves between latitudes reset the experiment and are excluded from the day count.
