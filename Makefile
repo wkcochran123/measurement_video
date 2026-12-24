@@ -14,12 +14,12 @@ surface: renders/opening
 track: renders/opening
 	./renders/opening --track
 
-master: renders/Measurement-opaque.mp4
+master: renders/Measurement-contact.mp4
 
-renders/film-opaque.mp4: renders/opening
+renders/film-contact.mp4: renders/opening
 	./renders/opening
 
-renders/Measurement-opaque.mp4: renders/film-opaque.mp4 master.py
+renders/Measurement-contact.mp4: renders/film-contact.mp4 master.py
 	python3 master.py
 
 frinka: renders/opening

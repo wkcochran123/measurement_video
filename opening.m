@@ -226,7 +226,7 @@ int main(int argc,char **argv){ @autoreleasepool {
     BOOL study=argc==2 && strcmp(argv[1],"--surface")==0;
     BOOL track=argc==2 && strcmp(argv[1],"--track")==0;
     BOOL last=argc==2 && strcmp(argv[1],"--frinka")==0;
-    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/two-pairs.mp4":last?@"renders/frinkahedron-opaque.mp4":@"renders/film-opaque.mp4"];
+    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/two-pairs.mp4":last?@"renders/frinkahedron-contact.mp4":@"renders/film-contact.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];
@@ -240,7 +240,7 @@ int main(int argc,char **argv){ @autoreleasepool {
     [writer addInput:input];
     if(![writer startWriting]){NSLog(@"%@",writer.error);return 1;}
     [writer startSessionAtSourceTime:kCMTimeZero];
-    for(int i=0;i<(loop?10:study?60:track?46:last?90:505)*FPS;i++) @autoreleasepool {
+    for(int i=0;i<(loop?10:study?60:track?46:last?105:520)*FPS;i++) @autoreleasepool {
         while(!input.readyForMoreMediaData){
             if(writer.error){NSLog(@"%@",writer.error);return 1;}
             [NSThread sleepForTimeInterval:.005];

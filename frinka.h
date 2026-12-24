@@ -88,7 +88,25 @@ static void rotatePair(float *x,float *y,float a){
     *x=old*cosf(a)-*y*sinf(a);
     *y=old*sinf(a)+*y*cosf(a);
 }
-static void productPoints(float t){
+static const float coreRadius=3.f/7;
+static Vec swingPoint(Vec p,float angle){
+    if(!angle)return p;
+    p.z+=1;
+    rotatePair(&p.z,&p.x,angle);
+    p.z-=1;
+    return p;
+}
+static float swingAngle(float s){
+    if(s<=0 || s>=7)return 0;
+    // First contact when r cos(a) + (1+r) sin(a) reaches the side x=1.
+    float r=coreRadius;
+    float limit=asinf(1/hypotf(r,1+r))-atan2f(r,1+r);
+    if(s<1.6f)return limit*(1-cosf(M_PI_2*s/1.6f));
+    if(s<3.6f)return limit*(1-(s-1.6f));
+    float u=s-3.6f;
+    return -limit*expf(-1.05f*u)*cosf(2.7f*u)*(1-ramp(u,2,3.4f));
+}
+static void productPoints(float t,float angle){
     float split=ramp(t,62,68);
     float turn=2*M_PI*ramp(t,27,39);
     float p[6][2]={{-1,-1},{0,-1},{1,-1},{1,1},{0,1},{-1,1}};
@@ -103,6 +121,7 @@ static void productPoints(float t){
         rotatePair(&y,&z,.58f*sinf(turn));
         rotatePair(&x,&y,turn);
         coords[i][j]=times((Vec){x,y,z},1.5f/(2.5f-w));
+        if(w<0 && angle)coords[i][j]=swingPoint(coords[i][j],angle);
         nodes[i][j]=project(coords[i][j]);
     }
 }
@@ -111,13 +130,13 @@ static void pane(Vec a,Vec b,Vec c,Vec d,Vec color){
     Vertex A=corner(a,color),B=corner(b,color),C=corner(c,color),D=corner(d,color);
     triangle(A,B,C);triangle(A,C,D);
 }
-static void block(float r,float opacity,Vec color){
+static void block(float r,float opacity,Vec color,float angle){
     if(opacity<=0)return;
     static Vec saved[H][W];
     memcpy(saved,pixels,sizeof pixels);
     memset(depth,0,sizeof depth);
     Vec q[8];
-    for(int i=0;i<8;i++)q[i]=project((Vec){(i&1)?r:-r,(i&2)?r:-r,(i&4)?r:-r});
+    for(int i=0;i<8;i++)q[i]=project(swingPoint((Vec){(i&1)?r:-r,(i&2)?r:-r,(i&4)?r:-r},angle));
     for(int k=0;k<3;k++)for(int b=0;b<2;b++){
         int a=b<<k,dx=1<<((k+1)%3),dy=1<<((k+2)%3);
         float shade=k==0?.43f:k==1?.94f:.71f;
@@ -160,7 +179,67 @@ static void seamFace(float t){
         bead((Vertex){p,{0},radius},silver,1,.42f*(1-macro));
     }
 }
+// Illuminate only the struck pane. Keep the orange edge visible through it.
+static void impact(float age,float side){
+    if(age<-.0001f || age>=.55f)return;
+    float r=coreRadius;
+    float z=sqrtf(r*r+(1+r)*(1+r)-1)-1;
+    float strength=1-ramp(age,0,.55f);
+    Vec a=project((Vec){side,-r,z}),b=project((Vec){side,r,z});
+    Vec q[4];
+    for(int k=0;k<4;k++)
+        q[k]=project((Vec){side,(k&1)?1:-1,(k&2)?1:-1});
+    static Vec saved[H][W];
+    memcpy(saved,pixels,sizeof pixels);
+    memset(depth,0,sizeof depth);
+    pane(q[0],q[1],q[3],q[2],times(honey,.32f));
+    for(int k=0;k<2;k++){
+        thread3(q[k],q[k+2],honey,1.8f);
+        thread3(q[2*k],q[2*k+1],honey,1.8f);
+    }
+    thread3(a,b,(Vec){255,239,177},4);
+    for(int j=0;j<H;j++)for(int i=0;i<W;i++){
+        Vec old=saved[j][i],lit=pixels[j][i];
+        if(depth[j][i])add(&lit,old,.85f);
+        pixels[j][i]=mix3(old,lit,strength);
+    }
+    memset(depth,0,sizeof depth);
+}
+static void contactSpacing(float lens,float elapsed,Vec contact){
+    if(lens<=.1f)return;
+    float radius=coreRadius/11;
+    float appear=ramp(lens,.1f,.44f);
+    Vec centers[2];
+    for(int row=-5;row<=5;row++)for(int side=0;side<2;side++){
+        Vec point=plus(contact,(Vec){(2*side-1)*radius,row*2*radius,0});
+        Vec p=project(point);
+        if(!row)centers[side]=p;
+        float light=row?1-.82f*ramp(lens,.5f,1):1;
+        bead((Vertex){p,{0},p.z*focal*radius*appear},side?sea:honey,light,.88f);
+    }
+    float alpha=windowed(elapsed,2.65f,5.35f,.5f);
+    if(alpha<=0)return;
+    clearOverlay();
+    opacity(alpha);
+    float x=centers[0].x,y=centers[0].y,X=centers[1].x;
+    float end=lerpPos(x,X,ramp(elapsed,2.65f,3.4f));
+    rod(x,y,end,y,7,0x0b1723);
+    rod(x,y,end,y,2,ivory);
+    for(int i=0;i<2;i++){
+        float u=i?end:x;
+        disk(u,y,8,0x0b1723);
+        disk(u,y,4,ivory);
+    }
+    words(@"Distance",640,540,32,ivory,alpha);
+    words(@"1 pearl diameter",640,582,24,ice,alpha);
+    paintOverlay();
+}
 static void frinka(float t){
+    float elapsed=t-56.6f;
+    float lens=windowed(elapsed,0,8,2.65f);
+    t-=fminf(8,fmaxf(0,elapsed));
+    float s=t-55,angle=swingAngle(s);
+    t-=fminf(7,fmaxf(0,s));
     if(t<22)universe(t);
     if(t<19)return;
     float pose=windowed(t,22,30,3);
@@ -172,14 +251,19 @@ static void frinka(float t){
     dist-=1.36f*ramp(t,62,69);
     dist*=expf(-3.26f*zoom);
     Vec aim=times((Vec){.541266f,0,.541266f},ramp(t,73,81));
+    Vec contact=swingPoint((Vec){coreRadius,0,coreRadius},swingAngle(1.6f));
+    aim=mix3(aim,contact,lens);
+    yaw=lerpPos(yaw,2*M_PI,lens);
+    elevation*=1-lens;
+    focal=800*expf(2.93f*lens);
     Vec dir={sinf(yaw)*cosf(elevation),sinf(elevation),cosf(yaw)*cosf(elevation)};
     camera(plus(aim,times(dir,dist)),aim);
-    productPoints(t);
+    productPoints(t,angle);
     memset(depth,0,sizeof depth);
     float build=ramp(t,19,22);
     float outer=(1-.94f*ramp(t,25,28)+.94f*windowed(t,42,51,2.5f))*(1-ramp(t,59,62));
     float split=ramp(t,62,68);
-    float wire=1-ramp(t,76,81);
+    float wire=(1-ramp(t,76,81))*(1-ramp(lens,.4f,.87f));
     if(build>=1&&wire>0){
         for(int i=0;i<6;i++)for(int j=0;j<6;j++){
             bool midI=i==1||i==4,midJ=j==1||j==4;
@@ -196,9 +280,13 @@ static void frinka(float t){
         }
     }
     float inner=ramp(t,52,55)*(1-ramp(t,61,64));
-    block(3.f/7,inner,(Vec){245,159,73});
-    block(1,build*outer*(1-windowed(t,27,39,1.25f)),(Vec){112,164,213});
+    block(coreRadius,inner*(1-.94f*ramp(lens,.4f,.95f)),(Vec){245,159,73},angle);
+    block(1,build*outer*(1-windowed(t,27,39,1.25f)),(Vec){112,164,213},0);
+    impact(s-1.6f+.55f*ramp(lens,0,.53f),1);
+    impact(s-3.6f,-1);
+    contactSpacing(lens,elapsed,contact);
     seamFace(t);
+    focal=800;
     if(t>67&&t<75){
         clearOverlay();
         words(@"The Frinkahedron",640,654,36,ivory,windowed(t,67,75,1.5f));

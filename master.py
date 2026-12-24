@@ -3,8 +3,8 @@ from pathlib import Path
 import struct
 
 CHAPTERS = [(0, 'Counting'), (140, 'Time'), (266, 'From nested groups to the torus'), (415, 'The Frinkahedron')]
-SOURCE = Path('renders/film-opaque.mp4')
-DEST = Path('renders/Measurement-opaque.mp4')
+SOURCE = Path('renders/film-contact.mp4')
+DEST = Path('renders/Measurement-contact.mp4')
 
 
 def atom(kind, data):

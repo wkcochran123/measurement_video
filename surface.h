@@ -16,7 +16,7 @@ static Vertex grid[NX+1][NY+1];
 static float depth[H][W];
 static Vec eye,forward,across,vertical;
 static const Vec sea={59,163,228},honey={255,181,83},silver={196,224,255};
-static const float focal=800;
+static float focal=800;
 static void camera(Vec pos,Vec target){
     eye=pos;forward=unit3(minus(target,pos));
     across=unit3(cross3(forward,(Vec){0,1,0}));
