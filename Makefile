@@ -14,12 +14,12 @@ surface: renders/opening
 track: renders/opening
 	./renders/opening --track
 
-master: renders/Measurement-frinkahedron.mp4
+master: renders/Measurement-interior.mp4
 
-renders/film.mp4: renders/opening
+renders/film-interior.mp4: renders/opening
 	./renders/opening
 
-renders/Measurement-frinkahedron.mp4: renders/film.mp4 master.py
+renders/Measurement-interior.mp4: renders/film-interior.mp4 master.py
 	python3 master.py
 
 frinka: renders/opening

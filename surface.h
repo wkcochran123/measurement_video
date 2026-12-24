@@ -108,9 +108,14 @@ static void surfaceCamera(float t){
     if(t>=60){
         float turn=ramp(t,60,64.8f);
         float a=-.57f*(1-turn),b=.62f*(1-turn);
-        float distance=10.8f-13.2f*ramp(t,61,70);
+        // Approach the middle of a lattice cell on the near side of the tube.
+        float u=-34.5f*2*M_PI/NX, radius=major+minor*sinf(M_PI/NY);
+        Vec aim=times((Vec){sinf(u),cosf(u),0},radius*turn);
+        float travel=ramp(t,60,71);
+        float distance=10.8f*expf(-2.1f*travel)-1.23f*travel;
         Vec direction={cosf(b)*sinf(a),-sinf(b),cosf(b)*cosf(a)};
-        camera(times(direction,distance),times(direction,distance-1));
+        Vec pos=plus(aim,times(direction,distance));
+        camera(pos,minus(pos,direction));
     }else if(t<24){
         float tilt=ramp(t,2.3f,8),enter=ramp(t,17,24);
         float yaw=-.39f*tilt-.44f*ramp(t,11,18);
@@ -137,7 +142,7 @@ static void surfaceCamera(float t){
     }
 }
 #include "passage.h"
-static void surface(float t){
+static void drawSurface(float t,bool farWall){
     float roll=ramp(t,11.5f,19),bend=ramp(t,43,53);
     float seam=ramp(t,9,12)*(1-ramp(t,19,22));
     float rims=ramp(t,18,21)*(1-ramp(t,53,56));
@@ -148,6 +153,10 @@ static void surface(float t){
     for(int i=0;i<=NX;i++)for(int j=0;j<=NY;j++){
         float u=M_PI*(2.f*i/NX-1),v=M_PI*(2.f*j/NY-1);
         Vec p=surfacePoint(u,v,t,roll,bend);
+        if(farWall && p.z>0){
+            grid[i][j]=(Vertex){0};
+            continue;
+        }
         Vec du=minus(surfacePoint(u+.002f,v,t,roll,bend),surfacePoint(u-.002f,v,t,roll,bend));
         Vec dv=minus(surfacePoint(u,v+.002f,t,roll,bend),surfacePoint(u,v-.002f,t,roll,bend));
         Vec n=unit3(cross3(du,dv)),view=unit3(minus(eye,p));
@@ -202,4 +211,22 @@ static void surface(float t){
         paintOverlay();
         counter(5);
     }
+}
+
+static float tubeDistance(void){
+    return hypotf(hypotf(eye.x,eye.y)-major,eye.z)-minor;
+}
+static void surface(float t){
+    if(t<60){drawSurface(t,false);return;}
+    surfaceCamera(t);
+    float opacity=ramp(tubeDistance(),.09f,.55f);
+    if(opacity>=1){drawSurface(t,false);return;}
+    // Let the far wall show through before the near mesh reaches the clip plane.
+    drawSurface(t,true);
+    if(opacity<=0)return;
+    static Vec interior[H][W];
+    memcpy(interior,pixels,sizeof pixels);
+    drawSurface(t,false);
+    for(int j=0;j<H;j++)for(int i=0;i<W;i++)
+        pixels[j][i]=mix3(interior[j][i],pixels[j][i],opacity);
 }

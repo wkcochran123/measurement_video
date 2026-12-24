@@ -52,9 +52,13 @@ static void skyMap(void){
     }
 }
 static void universe(float t){
+    float open=1;
+    if(t<11){
+        surface(60+t);
+        open=ramp(-tubeDistance(),0,.94f);
+        if(open<=0)return;
+    }
     skyMap();
-    float distance=10.8f-13.2f*ramp(t,1,10);
-    float open=ramp(t,2.6f,5);
     float scale=.54f+.46f*ramp(t,3,11);
     float leave=ramp(t,16,22);
     float side=lerpPos(1150,222,leave);
@@ -65,14 +69,12 @@ static void universe(float t){
         float x=i-640,y=j-360;
         if(fabsf(x)>side||fabsf(y)>side)continue;
         float rad=hypotf(x,y);
-        if(distance>0&&rad>focal*major/distance)continue;
         int X=640+(x*c+y*s)/size,Y=360+(y*c-x*s)/size;
         Vec col=(X>=0&&X<W&&Y>=0&&Y<H)?cosmos[Y][X]:(Vec){1,3,8};
         float vignette=1-.72f*ramp(hypotf(X-640,Y-360),240,365);
         float shade=1-.68f*windowed(t,10.6f,15.7f,1.3f)*expf(-rad*rad/44000);
-        pixels[j][i]=times(col,open*vignette*shade);
+        pixels[j][i]=mix3(pixels[j][i],times(col,vignette*shade),open);
     }
-    if(t<10)surface(60+t);
     if(t>=10&&t<16){
         clearOverlay();
         words(@"What if?",640,360,58,ivory,windowed(t,11,15.4f,1.2f));
