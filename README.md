@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Combined master
 
-Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-interior.mp4` with a front-loaded playback index and four Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
+Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-opaque.mp4` with a front-loaded playback index and four Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
 
 | Start | Chapter |
 | --- | --- |
@@ -21,7 +21,7 @@ Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It wr
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/film-interior.mp4` with a silent 505-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/film-opaque.mp4` with a silent 505-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -104,7 +104,7 @@ Run `make surface` to render this minute alone as `renders/surface.mp4`. The 96 
 
 ## The Frinkahedron, 415–505 seconds
 
-Run `make frinka` for the 90-second chapter at `renders/frinkahedron-interior.mp4`. The camera aims between four pearls on the near wall of the tube. The opposite wall becomes visible through the approaching membrane. The illustrated galaxy begins to fade in only once the camera crosses the torus surface. The solid cube opens into a projection of a tesseract. The first rotation takes place in four dimensions while the camera stays fixed. The camera then orbits the three-dimensional projection. The nested-cube visual follows the sketch in `Measurement/Episode03.lean`, lines 985–1016.
+Run `make frinka` for the 90-second chapter at `renders/frinkahedron-opaque.mp4`. The camera aims between four pearls on the near wall of the tube. The near wall stays opaque and fills the frame with its blue color, concealing the opposite wall. The illustrated galaxy begins to fade in only once the camera crosses the torus surface. The solid cube opens into a projection of a tesseract. The first rotation takes place in four dimensions while the camera stays fixed. The camera then orbits the three-dimensional projection. The nested-cube visual follows the sketch in `Measurement/Episode03.lean`, lines 985–1016.
 
 Card 1 of `measurement/INSTRUCTIONS.pdf`, Definition 2.1 and Proposition 2.2 (PDF pages 41–42), defines the frinkahedron as the boundary of the product of two regular hexagons. To move from the square product to the hexagon product, two additional vertices on each square's boundary move out with the other four to form a regular hexagon. The projected graph now has 36 vertices and 72 edges. Blue and gold distinguish the two edge families. Each family supplies six hexagonal-prism facets.
 

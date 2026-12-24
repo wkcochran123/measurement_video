@@ -142,21 +142,16 @@ static void surfaceCamera(float t){
     }
 }
 #include "passage.h"
-static void drawSurface(float t,bool farWall){
+static void drawSurface(float t){
     float roll=ramp(t,11.5f,19),bend=ramp(t,43,53);
     float seam=ramp(t,9,12)*(1-ramp(t,19,22));
     float rims=ramp(t,18,21)*(1-ramp(t,53,56));
     float lattice=ramp(t,0,3.5f);
     float flight=ramp(t,24,28)*(1-ramp(t,36,41));
-    surfaceCamera(t);
     memset(depth,0,sizeof depth);
     for(int i=0;i<=NX;i++)for(int j=0;j<=NY;j++){
         float u=M_PI*(2.f*i/NX-1),v=M_PI*(2.f*j/NY-1);
         Vec p=surfacePoint(u,v,t,roll,bend);
-        if(farWall && p.z>0){
-            grid[i][j]=(Vertex){0};
-            continue;
-        }
         Vec du=minus(surfacePoint(u+.002f,v,t,roll,bend),surfacePoint(u-.002f,v,t,roll,bend));
         Vec dv=minus(surfacePoint(u,v+.002f,t,roll,bend),surfacePoint(u,v-.002f,t,roll,bend));
         Vec n=unit3(cross3(du,dv)),view=unit3(minus(eye,p));
@@ -217,16 +212,14 @@ static float tubeDistance(void){
     return hypotf(hypotf(eye.x,eye.y)-major,eye.z)-minor;
 }
 static void surface(float t){
-    if(t<60){drawSurface(t,false);return;}
     surfaceCamera(t);
-    float opacity=ramp(tubeDistance(),.09f,.55f);
-    if(opacity>=1){drawSurface(t,false);return;}
-    // Let the far wall show through before the near mesh reaches the clip plane.
-    drawSurface(t,true);
-    if(opacity<=0)return;
-    static Vec interior[H][W];
-    memcpy(interior,pixels,sizeof pixels);
-    drawSurface(t,false);
+    if(t<60){drawSurface(t);return;}
+    // The near cell fills the lens. Keep its opaque blue beneath the
+    // galaxy even after the mesh passes behind the camera's clip plane.
+    float detail=ramp(tubeDistance(),.10f,.23f);
+    if(detail>0)drawSurface(t);
+    if(detail>=1)return;
+    const Vec pigment={10,34,59};
     for(int j=0;j<H;j++)for(int i=0;i<W;i++)
-        pixels[j][i]=mix3(interior[j][i],pixels[j][i],opacity);
+        pixels[j][i]=mix3(pigment,pixels[j][i],detail);
 }
