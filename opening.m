@@ -93,10 +93,86 @@ static void counting(float t){
     // Hold the result, then run the exact motion back to the pair.
     third(fminf(local,(6-local)*2),route);
 }
+// World coordinates are in orb spacings. The camera tracks the growing row.
+static void smallSphere(float cx,float radius,float alpha){
+    int reach=ceilf(radius+1);
+    for(int j=-reach;j<=reach;j++){
+        for(int i=fmaxf(0,floorf(cx)-reach);i<=cx+reach && i<W;i++){
+            float x=(i-cx)/radius,y=j/radius,r=hypotf(x,y);
+            float cover=fminf(1,.5f+radius*(1-r));
+            if(cover<=0)continue;
+            add(&pixels[H/2+j][i],pearl(x,y,sqrtf(fmaxf(0,1-r*r))),alpha*cover);
+        }
+    }
+}
+
+// Send alternating points of each winding band from each parent.
+// The two paths pass on opposite sides of the row.
+static void transfer(int side,float from,float to,float radius,float u,float alpha){
+    float arc=sinf(M_PI*u);
+    float center=from+(to-from)*u;
+    for(int g=1;g<6;g+=2){
+        float theta=side*(g/2+1)*2*M_PI*u;
+        float c=cosf(theta),s=sinf(theta);
+        float lift=side*arc*fminf(340-radius,radius*((side<0?1.97f:1.12f)+.38f*(g/2-1)));
+        for(int k=side<0?1:3;k<N;k+=4){
+            if(group[k]!=g)continue;
+            Vec p=points[k];
+            float x=p.x*c-p.z*s,z=p.x*s+p.z*c;
+            float X=center+radius*x,Y=H/2+lift+radius*p.y;
+            int i=floorf(X),j=floorf(Y);
+            if(i<0||i>=W-1||j<0||j>=H-1)continue;
+            Vec col=pearl(x,p.y,fabsf(z));
+            float weight=alpha*(z<0?.3f:3.8f)*(.4f+.6f*fabsf(z))*radius*radius/(R*R);
+            for(int b=0;b<2;b++)for(int l=0;l<2;l++)
+                add(&pixels[j+b][i+l],col,weight*(1-fabsf(X-i-l))*(1-fabsf(Y-j-b)));
+        }
+    }
+}
+static void lineShot(float t){
+    float clock=fminf(t,19);
+    if(clock<1)clock=clock*clock*(2-clock);
+    if(clock>17){
+        float v=(clock-17)/2;
+        clock=17+2*v*(1+v-v*v);
+    }
+    float steps=expm1f(.21f*clock+.009f*clock*clock);
+    int n=3+(int)steps;
+    float phase=steps-floorf(steps);
+    float span=2+steps;
+    float lead=.65f*ease(clock/1.85f);
+    float pitch=1144/(span+lead+316.f/414);
+    float first=(W-pitch*(span+lead))/2, radius=pitch*R/414;
+    // Below pixel resolution integrate the row into a continuous stroke.
+    float line=ease((10-pitch)/8);
+    if(line<1){
+        float grain=ease(phase/.19f)*(1-ease((phase-.74f)/.20f));
+        for(int i=0;i<n;i++){
+            float strength=i>=n-2?1-.38f*grain:1;
+            smallSphere(first+i*pitch,radius,strength*(1-line));
+        }
+        float target=first+n*pitch;
+        if(grain>0){
+            float u=ease((phase-.12f)/.69f);
+            for(int side=-1;side<=1;side+=2)
+                transfer(side,target-(side<0?2:1)*pitch,target,radius,u,grain*(1-line));
+        }
+        if(phase>.74f)smallSphere(target,radius,(1-grain)*(1-line));
+    }
+    if(line>0){
+        float margin=first*(1-ease((t-17)/2));
+        for(int i=0;i<W;i++){
+            float a=line*ease((fminf(i,W-1-i)+1-margin)/2);
+            for(int j=-2;j<=2;j++)
+                add(&pixels[H/2+j][i],(Vec){207,217,237},a*expf(-.54f*j*j));
+        }
+    }
+}
 static unsigned char channel(float x){return fminf(255,x);}
 static void frame(float t,CVPixelBufferRef buf){
     memset(pixels,0,sizeof pixels);
-    if(t>=10)counting(t-10);
+    if(t>=31)lineShot(t-31);
+    else if(t>=10)counting(t-10);
     else {
         float appear=ease((t-1)/1.4),grain=ease((t-3.4)/.85)*(1-ease((t-7.25)/.95));
         float u=ease((t-3.95)/3.65);
@@ -122,7 +198,7 @@ int main(void){ @autoreleasepool {
         double phase=a+4*y+0.6*sin(6*y);
         group[k]=2*(int)floor(3*(phase/(2*M_PI)-floor(phase/(2*M_PI))))+k%2;
     }
-    NSURL *url=[NSURL fileURLWithPath:@"renders/counting.mp4"];
+    NSURL *url=[NSURL fileURLWithPath:@"renders/line.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];
@@ -136,7 +212,7 @@ int main(void){ @autoreleasepool {
     [writer addInput:input];
     if(![writer startWriting]){NSLog(@"%@",writer.error);return 1;}
     [writer startSessionAtSourceTime:kCMTimeZero];
-    for(int i=0;i<31*FPS;i++) @autoreleasepool {
+    for(int i=0;i<52*FPS;i++) @autoreleasepool {
         while(!input.readyForMoreMediaData){
             if(writer.error){NSLog(@"%@",writer.error);return 1;}
             [NSThread sleepForTimeInterval:.005];
