@@ -147,6 +147,10 @@ Run `make field` to see the last 50 seconds in `renders/linked.mp4`. The central
 
 ## Episode 4 study — Doing the rite
 
-Run `make rite` for `renders/rite.mp4`. This standalone 46-second study picks up the ten pearls at the end of Episode 3. It follows Episode04.lean lines 351–355, 878–906, 932–959 and 1076–1078. The equal-speed comparison and the choice of a Euclidean plane are film interpretations.
+Run `make rite` for `renders/rite-both.mp4`. This standalone 84-second study picks up the ten pearls at the end of Episode 3. It follows Episode04.lean lines 351–355, 878–906, 932–959 and 1076–1078. The equal-speed comparison and the choice of a Euclidean plane are film interpretations.
 
 A and C are two units apart. Raising the middle pearl by one unit gives a right triangle with legs √2 and √2. Two travelers start together at A. One goes directly to C and one visits B. Moving B anywhere along the segment preserves equality. Moving B off the segment increases the length. For a perpendicular displacement h at the midpoint, the excess is 2(√(1 + h²) − 1). The last four excursions halve h each time. The excess approaches zero quadratically.
+
+### The same three pearls on a sphere
+
+Run `make sphere-rite` for `renders/sphere-rite.mp4` with two seconds of the planar ending. Blue measures straight chords in three dimensions. Gold measures shortest great-circle arcs along the unit sphere. The dashed lines join A directly to C. The solid paths visit B. Both inequalities use distances between pearl centers in the same units. The 120° separation of A and C gives a direct chord of √3 and a shortest arc of 2π/3. At the midpoint of the arc the two chords through B total 2, while the two arcs total 2π/3. Episode04.lean lines 1191–1195 discuss breaking a geodesic at an intermediate point.
