@@ -10,7 +10,7 @@ This is a visual analogy for Banach–Tarski. The finite samples model the surfa
 
 ## Combined master
 
-Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-field.mp4` with a front-loaded playback index and five Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
+Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It writes `renders/Measurement-linked.mp4` with a front-loaded playback index and five Nero chapter markers for compatible players. The encoded video is copied unchanged from the continuous render.
 
 | Start | Chapter |
 | --- | --- |
@@ -22,7 +22,7 @@ Run `make master` on macOS with Python 3 and the Xcode Command Line Tools. It wr
 
 ## Render
 
-On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/film-field.mp4` with a silent 726-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
+On macOS with Xcode Command Line Tools installed, run `make` from this directory. It builds the Objective-C renderer and replaces `renders/film-linked.mp4` with a silent 726-second H.264 preview at 1280 × 720, 30 fps. Generated files stay local.
 
 ## Three ways to reach three
 
@@ -133,4 +133,4 @@ Run `make circles` for `renders/planes.mp4` including four seconds of the previo
 
 ## Return to counting, 680–726 seconds
 
-Run `make field` to see the last 50 seconds in `renders/field.mp4`. The surrounding diagrams dissolve. The central pair of touching circles repeats at different radii and angles. Their common point opens into two poles and the moving highlights follow the resulting field lines. This is an illustrative field, with no specific force law assumed. The camera pulls back until the outer lines resolve into a single orange pearl. The opening split and the two-parent counting rule resume, ending on ten pearls.
+Run `make field` to see the last 50 seconds in `renders/linked.mp4`. The central diagram dissolves as the two perpendicular orbits move to a common center. A single arc follows the gold and blue pearls, then its previous positions trace out the shell. This is an illustrative field, with no specific force law assumed. The camera pulls back until the outer lines resolve into a single orange pearl. The opening split and the two-parent counting rule resume, ending on ten pearls.

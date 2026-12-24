@@ -231,7 +231,7 @@ int main(int argc,char **argv){ @autoreleasepool {
     BOOL wavesOnly=argc==2 && strcmp(argv[1],"--waves")==0;
     BOOL circlesOnly=argc==2 && strcmp(argv[1],"--circles")==0;
     BOOL fieldOnly=argc==2 && strcmp(argv[1],"--field")==0;
-    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/two-pairs.mp4":fieldOnly?@"renders/field.mp4":circlesOnly?@"renders/planes.mp4":wavesOnly?@"renders/waves-planes.mp4":last?@"renders/frinkahedron-planes.mp4":@"renders/film-field.mp4"];
+    NSURL *url=[NSURL fileURLWithPath:loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/two-pairs.mp4":fieldOnly?@"renders/linked.mp4":circlesOnly?@"renders/planes.mp4":wavesOnly?@"renders/waves-planes.mp4":last?@"renders/frinkahedron-planes.mp4":@"renders/film-linked.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];

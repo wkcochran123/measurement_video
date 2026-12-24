@@ -7,21 +7,26 @@ static Vec orbitScreen(OrbitView view,Vec p){
 static Vec orbitPoint(OrbitView view,Vec origin,Vec axis,float x,float y){
     return orbitScreen(view,plus(plus(origin,times(axis,x)),(Vec){0,y,0}));
 }
-static Vec inclinedOrbit(float t,int sign,float radius,Vec mode){
+static OrbitView orbitView(float t){
     float lift=ramp(t,0,4),oblique=ramp(t,10,16);
     float tilt=M_PI_2*lift-(M_PI_2-.36f)*oblique;
-    float yaw=-M_PI_4*oblique;
+    float yaw=-M_PI_4*oblique+.34f*ramp(t,34,40);
     OrbitView view={{cosf(yaw),0,-sinf(yaw)},
         {-sinf(yaw)*sinf(tilt),cosf(tilt),-cosf(yaw)*sinf(tilt)},
         {sinf(yaw)*cosf(tilt),sinf(tilt),cosf(yaw)*cosf(tilt)}};
+    return view;
+}
+static Vec inclinedOrbit(float t,int sign,float radius,Vec mode){
+    OrbitView view=orbitView(t);
+    float oblique=ramp(t,10,16),lift=ramp(t,0,4);
     float turn=sign>0?0:M_PI_2*ramp(t,4,9);
     Vec axis={cosf(turn),0,sinf(turn)};
-    Vec origin={-sign*(420+104*oblique),0,0};
+    Vec origin={-sign*(420+104*oblique)*(1-ramp(t,34,39)),0,0};
     Vec c=orbitScreen(view,origin);
     Vec p=orbitPoint(view,origin,axis,radius*mode.x,radius*mode.y);
     unsigned color=sign>0?amber:ice;
     // Translucent disks and diameters expose the planes during the tilt.
-    opacity(.115f*lift);
+    opacity(.115f*lift*(1-.65f*ramp(t,34,39)));
     ink(color);
     CGContextBeginPath(dial);
     for(int k=0;k<=120;k++){
@@ -39,7 +44,7 @@ static Vec inclinedOrbit(float t,int sign,float radius,Vec mode){
         opacity(.64f+.28f*(q.z-c.z)/radius);
         rod(q.x,q.y,r.x,r.y,2+lift,color);
     }
-    opacity(.64f);
+    opacity(.64f*(1-ramp(t,34,38)));
     rod(c.x,c.y,p.x,p.y,2,color);
     disk(c.x,c.y,4,color);
     float phase=atan2f(mode.y,mode.x);
@@ -51,7 +56,7 @@ static Vec inclinedOrbit(float t,int sign,float radius,Vec mode){
         rod(q.x,q.y,r.x,r.y,5,color);
     }
     Vec mark=orbitPoint(view,origin,axis,radius,0);
-    opacity(ramp(t,14,16)*.8f);
+    opacity(ramp(t,14,16)*.8f*(1-ramp(t,32,34)));
     ring(mark.x,mark.y,29,1.6f,color);
     return (Vec){p.x,p.y,1+.14f*(p.z-c.z)/radius};
 }

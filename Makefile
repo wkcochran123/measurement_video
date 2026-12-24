@@ -14,12 +14,12 @@ surface: renders/opening
 track: renders/opening
 	./renders/opening --track
 
-master: renders/Measurement-field.mp4
+master: renders/Measurement-linked.mp4
 
-renders/film-field.mp4: renders/opening
+renders/film-linked.mp4: renders/opening
 	./renders/opening
 
-renders/Measurement-field.mp4: renders/film-field.mp4 master.py
+renders/Measurement-linked.mp4: renders/film-linked.mp4 master.py
 	python3 master.py
 
 frinka: renders/opening

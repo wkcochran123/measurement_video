@@ -1,6 +1,3 @@
-// The two tangent circles start with cylindrical coordinates
-// rho = sin²(u), height = sin(u)cos(u). Open their common point into
-// two poles, sweep copies around the axis, then resolve a spherical shell.
 static void filament(Vec a,Vec b,Vec color,float gain){
     float dx=b.x-a.x,dy=b.y-a.y;
     float length=hypotf(dx,dy);
@@ -16,60 +13,81 @@ static void filament(Vec a,Vec b,Vec color,float gain){
         }
     }
 }
-static void fieldLines(float t){
-    float emerge=ramp(t,0,3);
-    if(t<3)frinka(265);
-    float shell=ramp(t,13,22),solid=ramp(t,21,26);
-    float pull=ramp(t,13,25);
-    float size=lerpPos(159.3f,458,ramp(t,3,11))*(1-pull)+R*pull;
-    float cx=640+39.825f*(1-ramp(t,2,6));
-    float tilt=.47f*windowed(t,9,24,6);
-    float sweep=ramp(t,8,19),spin=2*M_PI*ramp(t,10,27);
-    float warm=ramp(t,12,21);
-    for(int y=0;y<H;y++)for(int x=0;x<W;x++){
-        float d=hypotf((x-640)*.52f,y-360);
-        Vec bg=times((Vec){9,32,52},(1-.82f*ramp(d,50,585))*(1-ramp(t,9,25)));
-        pixels[y][x]=mix3(pixels[y][x],bg,emerge);
-    }
-    for(int layer=0;layer<5;layer++)for(int k=0;k<14;k++){
-        float reveal=layer==0&&k==0?emerge:ramp(t,4+layer*.65f+k*.39f,6+layer*.65f+k*.39f);
-        if(reveal<=0)continue;
-        float extent=size*(1-.153f*layer);
-        float azimuth=k*M_PI/14*sweep+spin;
-        for(int side=0;side<2;side++){
-            Vec last={0};
-            Vec color=mix3(side?honey:sea,(Vec){255,136+layer*12,52},warm);
-            float pulse=fmodf(.5f+(t-3)*.24f-.067f*k-.14f*layer+5,1);
-            for(int j=0;j<=240;j++){
-                float u=M_PI*j/240,s=sinf(u),c=cosf(u);
-                float rho=extent*s*lerpPos(s,1,shell)-39.825f*(1-emerge);
-                float height=extent*c*lerpPos(s,1,shell);
-                float a=azimuth+side*M_PI+1.05f*c*windowed(t,10,26,5);
-                float z=rho*sinf(a);
-                Vec p={cx+rho*cosf(a),360-height*cosf(tilt)+z*sinf(tilt),height*sinf(tilt)+z*cosf(tilt)};
-                float d=j/240.f-pulse;
-                float lit=expf(-d*d*570);
-                float front=.68f+.32f*p.z/extent;
-                float gain=reveal*(1-solid)*front*(1+2.6f*lit);
-                gain*=lerpPos(.89f,.58f,ramp(t,5,13))*(1-.15f*layer);
-                gain/=1+4*windowed(t,4,11,2)*ramp(t,4,8);
-                gain*=1+lit*ramp(t,8,12);
-                gain*=lerpPos(1,.22f+.78f*s,ramp(t,4,10));
-                if(j)filament(last,p,color,gain);
-                if(layer==0 && k%2==0 && j==lroundf(240*pulse)){
-                    // Glints follow the field, feathering as they pass a pole.
-                    float power=reveal*(1-solid)*front*s*ramp(t,6,12);
-                    for(int y=p.y-10;y<p.y+10;y++)for(int x=p.x-10;x<p.x+10;x++){
-                        if(x<0||y<0||x>=W||y>=H)continue;
-                        float q=(x-p.x)*(x-p.x)+(y-p.y)*(y-p.y);
-                        add(&pixels[y][x],color,power*(2*expf(-q/8)+.29f*expf(-q/36)));
-                    }
+// The projected endpoints use exactly the same unit vectors as the
+// two pearls. A rotating control point keeps the arc continuous even
+// where the endpoints are antipodal and a shortest arc is ambiguous.
+static void orbitArc(OrbitView view,float radius,float angle,float length,
+                     float gain,float warmth,float time,bool live){
+    float c=cosf(angle),s=sinf(angle);
+    Vec gold={c,s,0},blue={0,-s,c};
+    Vec guide={(c+s)*M_SQRT1_2,0,(c-s)*M_SQRT1_2};
+    Vec last={0};
+    for(int i=0;i<=144;i++){
+        float u=length*i/144.f,v=1-u;
+        Vec q=plus(times(gold,v*v),times(blue,u*u));
+        Vec point=unit3(plus(q,times(guide,2*u*v)));
+        Vec screen=orbitScreen(view,times(point,radius));
+        float pulse=u-fmodf(time*.52f,1);
+        float power=gain*(.74f+.26f*screen.z/radius);
+        Vec col=mix3(mix3(honey,sea,ramp(u,.15f,.85f)),(Vec){255,144,50},warmth);
+        if(live){
+            col=mix3(col,silver,.62f*sinf(M_PI*u));
+            power*=1+2*expf(-pulse*pulse*500);
+        }
+        if(i){
+            filament(last,screen,col,power);
+            if(live){
+                Vec diff=minus(screen,last);
+                Vec normal=unit3((Vec){-diff.y,diff.x,0});
+                for(int side=-1;side<=1;side+=2){
+                    Vec off=times(normal,side*1.35f);
+                    filament(plus(last,off),plus(screen,off),col,power*.55f);
                 }
-                last=p;
             }
         }
+        last=screen;
     }
-    if(solid>0)orbAt(640,360,size,solid);
+}
+static void fieldLines(float t){
+    float dissolve=ramp(t,0,2),pull=ramp(t,18,25),solid=ramp(t,21,26);
+    float radius=lerpPos(159.3f,283,ramp(t,3,8))*(1-pull)+R*pull;
+    float angle=M_PI/3*fmaxf(0,t-3)*ramp(t,2,5);
+    OrbitView view=orbitView(32+t);
+    float tracks=1-ramp(t,15,21);
+    for(int y=0;y<H;y++)for(int x=0;x<W;x++){
+        float d=hypotf((x-640)*.52f,y-360);
+        pixels[y][x]=times((Vec){9,32,52},(1-.82f*ramp(d,50,585))*(1-ramp(t,12,24)));
+    }
+    Vec gold={0},blue={0};
+    if(tracks>0){
+        clearOverlay();
+        gold=inclinedOrbit(32+t,1,radius,(Vec){cosf(angle),sinf(angle),0});
+        blue=inclinedOrbit(32+t,-1,radius,(Vec){cosf(angle),-sinf(angle),0});
+        paintOverlay();
+        if(tracks<1)for(int y=0;y<H;y++)for(int x=0;x<W;x++)
+            pixels[y][x]=times(pixels[y][x],tracks);
+    }
+    float warm=ramp(t,16,22);
+    // Hold one moving connection for a full cycle before leaving traces.
+    for(int k=1;k<=76;k++){
+        float lag=k*6.f/77;
+        float gain=ramp(t,15+lag,15.6f+lag)*(1-solid);
+        if(gain>0)orbitArc(view,radius,angle-lag*M_PI/3,1,.44f*gain,warm,t-lag,false);
+    }
+    if(t>7)orbitArc(view,radius,angle,ramp(t,7,9),1.7f*(1-solid),warm,t,true);
+    if(tracks>0){
+        bead((Vertex){gold,{0},22*gold.z*tracks},honey,1,1.25f);
+        bead((Vertex){blue,{0},22*blue.z*tracks},sea,1,1.25f);
+    }
+    if(t<2){
+        static Vec orbits[H][W];
+        memcpy(orbits,pixels,sizeof pixels);
+        memset(pixels,0,sizeof pixels);
+        frinka(265);
+        for(int y=0;y<H;y++)for(int x=0;x<W;x++)
+            pixels[y][x]=mix3(pixels[y][x],orbits[y][x],dissolve);
+    }
+    if(solid>0)orbAt(640,360,radius,solid);
 }
 static void returnToCounting(float t){
     if(t<26)fieldLines(t);
