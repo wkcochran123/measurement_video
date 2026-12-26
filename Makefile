@@ -79,10 +79,17 @@ storyboard-check:
 	python3 -B storyboard/build.py "$(LEAN_DIR)"
 
 .PHONY: storyboard-review
-storyboard-review:
+renders/check-board: storyboard/check.m
+	mkdir -p renders
+	clang -O2 -fobjc-arc -framework AVFoundation -framework CoreMedia -framework AppKit storyboard/check.m -o $@
+
+storyboard-review: renders/check-board
 	python3 storyboard/verify.py
-	clang -O2 -fobjc-arc -framework AVFoundation -framework CoreMedia -framework AppKit storyboard/check.m -o renders/check-board
 	./renders/check-board
+
+.PHONY: transitions-review
+transitions-review: renders/check-board
+	./renders/check-board --pilot
 
 .PHONY: transitions
 transitions: renders/opening

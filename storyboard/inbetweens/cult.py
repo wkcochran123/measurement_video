@@ -1,5 +1,5 @@
 """Episode04.lean 300–315, 324–355 and 371–390. Test the detour with two pulses."""
-from math import hypot
+from math import ceil, hypot
 
 
 def frames(poses):
@@ -35,17 +35,18 @@ def frames(poses):
     # One sample per displayed frame keeps equal arc-length increments
     # on both paths. The blue pulse waits at C while gold finishes.
     length = 2 * hypot(x, x)
+    stride = length / 68
     for i in range(69):
-        at(150 + i, route(x, length * i / 68, 35, 24))
+        at(150 + i, route(x, stride * i, 35, 24))
     at(227, route(x, length, 35, 24))
     at(233, route(x, length))
     # Relocate only invisible pulses. Bring the apex home for ACOLYTE.
     at(234, route(x))
     at(240, route(x))
     at(255, route(0))
-    # Repeat the experiment on the chord at almost the same pace (within
-    # 0.2%). Both rings stay concentric all the way through the midpoint.
-    for i in range(49):
-        at(260 + i, route(0, 2 * x * i / 48, 35, 24))
+    # Science inherits a repeatable experiment. Keep exactly the first
+    # trial's speed and truncate only the last step at the fixed station.
+    for i in range(ceil(2 * x / stride) + 1):
+        at(259 + i, route(0, stride * i, 35, 24))
     at(311, route(0, 2 * x))
     return result

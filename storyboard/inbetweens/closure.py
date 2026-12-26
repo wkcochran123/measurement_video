@@ -23,29 +23,31 @@ def frames(poses):
         return (p[0], p[1], 0, p[3])
 
     # The citation pearl stays put while the three references retract.
-    # Move it into slot 1 by overlapping exactly before retiring slot 33.
+    # Slots 1 and 33 trade places on adjacent 30 fps frames. Both frames
+    # display exactly one full seed. Overdrawing a shrinking duplicate
+    # would put an extra highlight inside its silhouette.
     blank = hide(question)
     quiet = [hide(seed)] * len(spokes)
     cue(3.90, blank, hide(seed), blank, quiet + [seed])
-    cue(4.00, blank, seed, blank, quiet + [seed])
+    cue(3.90 + 1/30, blank, seed, blank, quiet + [hide(seed)])
     cue(4.10, blank, seed, blank, quiet + [hide(seed)])
 
     # A hollow projection rises first. Preserve the size of the actual
     # observation while its color changes to that of the measured result.
     center = (0, 0, *measured[2:])
     target = (0, 0, -predicted[2] - 5, predicted[3])
-    cue(4.75, target, (*seed[:3], measured[3]), blank, quiet + [hide(seed)])
-    cue(5.45, target, center, blank, quiet + [hide(seed)])
-    cue(5.90, target, center, blank, quiet + [hide(seed)])
+    # The outline uses the vacant conclusion slot. This leaves the left
+    # pearl free to grow inside its own silhouette without a slot exchange.
+    cue(4.75, blank, (*seed[:3], measured[3]), target, quiet + [hide(seed)])
+    cue(5.45, hide(center), center, target, quiet + [hide(seed)])
+    cue(5.90, hide(center), center, target, quiet + [hide(seed)])
 
-    # The exact fit gives way to .different. Use the retired citation slot
-    # to fill the outline before exchanging it for the permanent left pearl.
+    # The exact fit gives way to .different. The ring separates from the
+    # reading, fills at left, then travels invisibly back to the old source.
     outline = (*predicted[:2], *target[2:])
-    cue(6.90, outline, measured, blank, quiet + [hide(predicted)])
-    cue(7.25, outline, measured, blank, quiet + [predicted])
-    cue(7.35, hide(predicted), measured, blank, quiet + [predicted])
-    cue(7.45, predicted, measured, blank, quiet + [predicted])
-    cue(7.55, predicted, measured, blank, quiet + [hide(predicted)])
+    cue(6.90, hide(predicted), measured, outline, quiet + [hide(predicted)])
+    cue(7.25, predicted, measured, outline, quiet + [hide(predicted)])
+    cue(7.55, predicted, measured, hide(outline), quiet + [hide(predicted)])
 
     # The old spokes now run in reverse. Each result contributes a half
     # circle, peeling away from its inside edge to meet at the old source.

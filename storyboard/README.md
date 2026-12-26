@@ -23,3 +23,9 @@ A chapter belongs to the episode that introduces its inductive. Spline resolves 
 The opening holds for four seconds including the emergence of FACT. The 12-second cadence is a first editing pass. The renderer holds the preceding pose while the new title appears. Blue labels identify structures and gold labels identify classes. Review captions can be removed when the shot itself conveys the idea.
 
 The MP4 has a front index and 38 Nero chapter markers. Chapter display depends on the player. Use the sheet for seeking by time in players that ignore those markers.
+
+## Three-pass experiments
+
+Run `make transitions` to render `renders/Transitions.mp4`. This 36-second reel isolates Natural, Cult and Closure with their bottom titles and no explanatory captions. Run `make transitions-review` to decode samples for inspection.
+
+The same transitions play in the full board. [The process notes](../agents/processes/transitions.md) describe how to author intermediate frames using successively wider code context. The remaining 34 chapters use the original pose interpolation.
