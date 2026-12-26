@@ -9,7 +9,12 @@ SOURCE = Path('renders/film-shell.mp4')
 DEST = Path('renders/Measurement-shell.mp4')
 
 
-if '--storyboard' in sys.argv:
+if '--later' in sys.argv:
+    SOURCE = Path('renders/later.mp4')
+    DEST = Path('renders/Storyboard-07-13.mp4')
+    plan = [s for s in json.loads(Path('renders/board.json').read_text()) if s['episode'] >= 7]
+    CHAPTERS = [(s['start']-plan[0]['start'], s['title']) for s in plan]
+elif '--storyboard' in sys.argv:
     SOURCE = Path('renders/animatic.mp4')
     DEST = Path('renders/Storyboard.mp4')
     plan = json.loads(Path('renders/board.json').read_text())

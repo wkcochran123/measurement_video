@@ -1,6 +1,6 @@
 # Film inventory
 
-These are **seconds in the 998-second study**, measured from black. The 448-second animatic has its own [time sheet](../../storyboard/chapters.md). The middle column suggests places to reuse footage. It is an editorial crosswalk and does not assign final chapter lengths.
+These are **seconds in the 998-second study**, measured from black. The 1,276-second animatic has its own [time sheet](../../storyboard/chapters.md). The middle column suggests places to reuse footage. It is an editorial crosswalk and does not assign final chapter lengths.
 
 | Film seconds | Material and candidate stanza | Files and quick build |
 | --- | --- | --- |

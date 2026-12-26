@@ -1,11 +1,17 @@
 """Check each chapter marker and the cues that produced it."""
 import json
+import sys
 from pathlib import Path
 import struct
 
 plan = json.loads(Path('renders/board.json').read_text())
 expected = [(0, 'FACT')] + [(s['start'], s['title']) for s in plan]
-with open('renders/Storyboard.mp4','rb') as f:
+path = 'renders/Storyboard.mp4'
+if '--later' in sys.argv:
+    path = 'renders/Storyboard-07-13.mp4'
+    plan = [s for s in plan if s['episode'] >= 7]
+    expected = [(s['start']-plan[0]['start'],s['title']) for s in plan]
+with open(path,'rb') as f:
     f.seek(int.from_bytes(f.read(4), 'big'))
     size, tag = struct.unpack('>I4s', f.read(8))
     assert tag == b'moov'

@@ -4,9 +4,9 @@ The film follows John Henry's telling. Episode 1, Counting, opens with a single 
 
 ## Storyboard branch
 
-[Browse the five-episode storyboard](storyboard/chapters.md) · [Edit and render](storyboard/README.md) · [Session handoffs](agents/README.md)
+[Browse Episodes 1–5 and 7–13](storyboard/chapters.md) · [Edit and render](storyboard/README.md) · [Session handoffs](agents/README.md)
 
-Run `make storyboard` for the 7:28 chapter animatic. The original film and its build targets below remain separate.
+Run `make storyboard` for the 21:16 chapter animatic or `make storyboard-later` for the 13:48 continuation from Episode 7. Episode 6 is intentionally omitted. The original film and its build targets below remain separate.
 
 ## Opening study
 

@@ -8,7 +8,8 @@ The renderer is Objective-C on macOS. It uses Clang, Core Graphics, Core Text, A
 | --- | --- |
 | `python3 -B storyboard/build.py` | Regenerate the checked-in chapter sheet and ignored renders/board.json |
 | `make storyboard-check` | Compare the source index with the neighboring Lean files and rebuild cues |
-| `make storyboard` | Build renders/Storyboard.mp4 with 38 markers |
+| `make storyboard` | Build renders/Storyboard.mp4 with 107 markers including FACT |
+| `make storyboard-later` | Build renders/Storyboard-07-13.mp4 with 69 markers |
 | `make storyboard-review` | Check markers and pose bounds, then decode samples from the existing movie |
 | `make complete` | Render and join the longer film into renders/Measurement.mp4 |
 | `make master` | Package Episodes 1–3 as renders/Measurement-shell.mp4 |

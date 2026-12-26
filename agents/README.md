@@ -17,8 +17,8 @@ Read the note covering your task or the affected scene. Check for overlap in the
 
 | Question | Page |
 | --- | --- |
-| What is the current cut and what was checked? | [Storyboard handoff](tasks/storyboard-e01-e05.md) and [three-pass pilot](tasks/three-pass-pilot.md) |
-| How do the five episodes map to code? | [Source map](notes/source-map.md) and [chapter sheet](../storyboard/chapters.md) |
+| What is the current cut and what was checked? | [Continuation](tasks/storyboard-e07-e13.md), [Storyboard handoff](tasks/storyboard-e01-e05.md) and [three-pass pilot](tasks/three-pass-pilot.md) |
+| How do the episodes map to code? | [Source map](notes/source-map.md) and [chapter sheet](../storyboard/chapters.md) |
 | Which creative decisions should survive a rewrite? | [Direction](notes/direction.md) |
 | Which existing shots can I use? | [Film inventory](notes/film.md) |
 | Which ideas are analogies? | [Math and physics](notes/math.md) |

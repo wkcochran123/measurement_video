@@ -20,3 +20,19 @@ There are 37 inductives, 37 structures, 37 closing classes and the opening FACT.
 4. Refresh using `python3 -B storyboard/build.py ../measurement/CARD_2/Measurement --refresh`. Update the pinned source revision in build.py and these notes. Align shots and poses, regenerate and inspect the sheet. Include the index and sheet in the same change.
 
 The separate geometric reference is Card 1 of measurement/INSTRUCTIONS.pdf, especially definition 2.1 and proposition 2.2 on PDF pages 41–42. Consult it for the filled hexagon product, its boundary and their shared torus.
+
+## Episodes 7–13
+
+Episode 6 is intentionally absent. Keep Closure’s open ring at the start of Episode 7. See [episode timings and editing](../../storyboard/README.md) and the [continuation handoff](../tasks/storyboard-e07-e13.md).
+
+The earlier triples give way to other forms. The chapter boundaries in the later modules are editorial. Each stanza gives a hold, mechanism and result, identified by three increasing line numbers. The generator checks these against nonblank lines in the pinned source files and compares whole-file SHA-256 fingerprints in storyboard/later/source.json. When changing revisions, inspect each changed passage and rerun the checks before replacing the fingerprints. The generator uses Python and the checked-in cues without invoking Lean.
+
+| Episode | Material to preserve |
+| --- | --- |
+| 7 | Follow the named questions upward through the instances, then back from the yarn model to a click. |
+| 8 | Track the length of each tape. The last reciprocal crosses the threshold by a tiny amount. The inset magnifies it. |
+| 9 | The 31 assembly steps become nine groups. Retain their order from the first ledger mark through the lit display. |
+| 10 | The reviewer traverses 36 addresses in reverse. Keep the page rail stable. |
+| 11 | Replay the same mark forward. Page one contributes zero lifts. The verdict carries 35. |
+| 12 | The ant uses the torus update at lines 5923–5927. Show sampled states as time accelerates. Its blank grid, position and direction return at step 4592. |
+| 13 | The two counts lead to the bent card. Follow the tape through several readings. The ending compresses the selected reading back to the original pearl as a visual bookend. |

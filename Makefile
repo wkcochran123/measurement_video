@@ -95,3 +95,10 @@ transitions-review: renders/check-board
 transitions: renders/opening
 	python3 -B storyboard/build.py
 	./renders/opening --pilot
+
+.PHONY: storyboard-later
+storyboard-later: renders/opening
+	python3 -B storyboard/build.py
+	./renders/opening --later
+	python3 master.py --later
+	python3 storyboard/verify.py --later
