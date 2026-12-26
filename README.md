@@ -166,3 +166,9 @@ Run `make foucault` for a 74-second clip with two seconds of lead-in, or `make e
 B moves to the north pole. The two equatorial corners are right angles and the angle at B is 120°. The arrow is parallel transported around A → B → C → A by rotating it about the normal to each great-circle leg. The dial compares its initial and final directions in the same tangent plane at A. The 120° clockwise change equals the spherical excess in magnitude.
 
 The dial then becomes a view of the local floor. Each trial compresses one sidereal day into ten seconds. The small-angle Foucault model gives a clockwise precession of 360° × sin(latitude) relative to that floor in one day. The north pole, 30° N and the equator give 360°, 180° and 0°. The gold dot tracks one end of the swing line. The bob oscillates on a separate illustrative timescale. The moves between latitudes reset the experiment and are excluded from the day count.
+
+## Rendering on another Mac
+
+Install the Xcode Command Line Tools with `xcode-select --install` if needed. Check that `python3 --version` works. From the project directory, run `time make complete` to build the whole movie. Generated movies stay in the ignored `renders/` directory. Copy `renders/Measurement.mp4` separately if you want to watch it offline without rendering.
+
+For a quick timing check, run `make renders/opening` once, then `time make foucault`. This renders a 74-second excerpt. Multiply its elapsed time by about 13.5 for a rough full-film estimate. Scene complexity varies, so time a full build when you need an accurate number.
