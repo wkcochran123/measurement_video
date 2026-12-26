@@ -2,13 +2,22 @@
 static NSArray *board;
 static NSArray *firstPearl;
 static int boardDuration;
+static BOOL boardPilot;
 static BOOL loadBoard(void){
     NSData *data=[NSData dataWithContentsOfFile:@"renders/board.json"];
     if(!data)return NO;
     board=[NSJSONSerialization JSONObjectWithData:data options:0 error:NULL];
     if(!board.count)return NO;
     firstPearl=@[@[@0,@0,@83,@1]];
-    boardDuration=[board.lastObject[@"start"] intValue]+12;
+    if(boardPilot){
+        NSMutableArray *selected=[NSMutableArray array];
+        for(NSDictionary *shot in board)
+            if([@[@"Natural",@"Cult",@"Closure"] containsObject:shot[@"title"]])
+                [selected addObject:shot];
+        if(selected.count!=3)return NO;
+        board=selected;
+    }
+    boardDuration=(boardPilot?0:4)+12*(int)board.count;
     return YES;
 }
 static void boardPose(NSArray *a,NSArray *b,float u){
@@ -29,28 +38,32 @@ static void boardPose(NSArray *a,NSArray *b,float u){
     paintOverlay();
 }
 static void boardFrame(float t){
-    float light=ramp(t,.5,2);
+    float light=boardPilot?1:ramp(t,.5,2);
     for(int j=0;j<H;j++)for(int i=0;i<W;i++){
         float x=(i-640)/740.f,y=(j-305)/510.f;
         pixels[j][i]=times((Vec){10,34,51},light*(1-.9f*ramp(x*x+y*y,0,1)));
     }
-    if(t<4){
+    if(!boardPilot && t<4){
         boardPose(@[@[@0,@0,@0,@1]],firstPearl,ramp(t,.7,2.2));
         clearOverlay();
         words(@"FACT",640,630,32,amber,windowed(t,1.2,4,.75));
         paintOverlay();
         return;
     }
-    int k=(int)(t-4)/12;
+    float time=t-(boardPilot?0:4);
+    int k=(int)time/12;
     NSDictionary *s=board[k];
-    float f=t-[s[@"start"] floatValue];
-    NSArray *prior=k?board[k-1][@"result"]:firstPearl;
-    if(f<8)boardPose(prior,s[@"motion"],ramp(f,3,6.6));
-    else boardPose(s[@"motion"],s[@"result"],ramp(f,8,10.4));
+    float f=time-12*k;
+    NSArray *keys=s[@"keys"];
+    NSUInteger next=1;
+    while(next+1<keys.count && [keys[next][0] floatValue]<f)next++;
+    NSArray *a=keys[next-1],*b=keys[next];
+    float u=ramp(f,[a[0] floatValue],[b[0] floatValue]);
+    boardPose(a[1],b[1],u);
     clearOverlay();
-    float cue=f<8?windowed(f,3,8,.42):windowed(f,8,12,.42);
+    float cue=boardPilot?0:f<8?windowed(f,3,8,.42):windowed(f,8,12,.42);
     float title=windowed(f,0,3,.68);
-    words([NSString stringWithFormat:@"EPISODE %02d     /     %02d",[s[@"episode"] intValue],k+1],640,564,17,quiet,title);
+    words([NSString stringWithFormat:@"EPISODE %02d     /     %02d",[s[@"episode"] intValue],[s[@"number"] intValue]],640,564,17,quiet,title);
     words(s[@"title"],640,622,40,ivory,title);
     words(f<8?s[@"process"]:s[@"click"],640,565,23,f<8?ice:amber,cue);
     words(f<8?s[@"action"]:s[@"payoff"],640,624,26,ivory,cue);

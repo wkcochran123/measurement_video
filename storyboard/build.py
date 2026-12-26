@@ -1,5 +1,7 @@
 """Build the chapter sheet and the renderer's key poses from the same cues."""
 import json
+import importlib
+import math
 import re
 import sys
 from pathlib import Path
@@ -34,6 +36,23 @@ def clock(t):
     return f'{t // 60}:{t % 60:02}'
 
 
+def timeline(title, prior, motion, result):
+    module = here / 'inbetweens' / (title.lower() + '.py')
+    if module.exists():
+        frames = importlib.import_module('inbetweens.' + module.stem).frames(poses)
+    else:
+        frames = [(6.6, motion), (8, motion)]
+    keys = [(3, prior), *frames, (10.4, result)]
+    assert all(a[0] < b[0] for a, b in zip(keys, keys[1:])), title
+    assert any(t == 8 for t, _ in keys), title
+    for t, points in keys:
+        assert points, (title, t)
+        for x, y, radius, warmth in points:
+            assert all(map(math.isfinite, (x, y, radius, warmth))), (title, t)
+            assert abs(x)+abs(radius)<636 and abs(y)+abs(radius)<227 and 0<=warmth<=1, (title, t)
+    return keys
+
+
 def build():
     declarations = json.loads(index.read_text())
     fact, *rest = declarations
@@ -54,7 +73,9 @@ def build():
                       f'- **Hold** {source(a)} · Keep {plan[-1]["click"] if plan else "FACT"} in view.',
                       f'- **Move** {source(b)} · {action}',
                       f'- **Click** {source(c)} · {payoff}', ''])
-        plan.append(dict(episode=ep, start=t, title=title, process=b[1], click=c[1],
+        prior = plan[-1]['result'] if plan else [(0, 0, 83, 1)]
+        keys = timeline(title, prior, poses[motion], poses[result])
+        plan.append(dict(episode=ep, number=j+1, keys=keys, start=t, title=title, process=b[1], click=c[1],
                          action=action, payoff=payoff, motion=poses[motion], result=poses[result]))
     used = [s[k] for s in shots for k in (1,3)]
     assert len(set(used)) == len(used) and set(used) == set(poses)

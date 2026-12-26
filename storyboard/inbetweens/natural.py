@@ -16,42 +16,55 @@ def offer(source, target, arch, radius, phase):
     grains = []
     for i in range(8):
         u = ease((phase - .034*i)/.76)
-        lift = sin(pi*u)
+        lift = sin(pi*u) if 0 < u < 1 else 0
         grains.append((source + (target-source)*u, arch*lift,
                        radius*(.185-.009*i)*lift, 1))
     return grains
 
 
+def empty(pearl):
+    x, y, _, gold = pearl
+    return x, y, 0, gold
+
+
 def frames(poses):
     pair, row = poses['pair'], poses['row']
-    radius, span = pair[1][2], pair[1][0]
-    keys = []
-    # Sample on the film's 30 Hz grid so short arcs stay smooth under easing.
-    for f in range(1, 127):
-        attempt = min(2, (f-1)//42)
+    left, right = pair
+    radius = right[2]
+    # Reserve the middle slot before the demonstration. Transfer the right
+    # pearl in place, then move only its empty slot. The visible pearls now
+    # keep their indices all the way into Rational's subdivision of the row.
+    keys = [
+        (3 + 1/30, [left, right, empty(right)]),
+        (3 + 2/30, [left, right, right]),
+        (3 + 3/30, [left, empty(right), right]),
+    ]
+    # A single source retraces its route after a brief hold. When both
+    # contribute, their opposing paths anticipate the last-pair rule below.
+    for f in range(4, 127):
+        attempt, tick = divmod(f-1, 42)
         if attempt < 2:
-            phase = 1 - abs((f-1)%42 - 21)/16
+            phase = min(1, (tick-3)/17, (40-tick)/14)
         else:
-            phase = (f-85)/31
+            phase = tick/31
         phase = max(0, min(1, phase))
-        left, right = attempt != 1, attempt != 0
-        pearls = list(pair) + [(0, 0, radius*ease((phase-.48)/.52), 1)]
-        for active, x in [(left, -span), (right, span)]:
-            pearls.extend(offer(x, 0, -104, radius, phase if active else 0))
+        pearls = [left, (0, 0, radius*ease((phase-.48)/.52), 1), right]
+        pearls.extend(offer(left[0], 0, -104, radius, phase if attempt != 1 else 0))
+        pearls.extend(offer(right[0], 0, 104, radius, phase if attempt != 0 else 0))
         keys.append((3+f/30, pearls))
 
-    # Reindex the three identical pearls during a still beat. Pull back
-    # together, leaving room on the right for each new admissible position.
-    keys.append((7 + 7/30, [pair[0], (0,0,radius,1), pair[1]]))
+    # Pull back all three together. Their positions now define the fixed
+    # spacing used both for counting and for Rational's future midpoints.
     keys.append((8.0, row[:3]))
     for f in range(1, 72):
         n, tick = divmod(f, 12)
         end = 3+n
-        u = tick/12
+        u = tick/11
         x, _, r, _ = row[end]
         pearls = list(row[:end]) + [(x, 0, r*ease((u-.42)/.58), 1)]
-        # Keep the grain indices fixed as the row grows.
-        pearls.extend((a,b,0,w) for a,b,_,w in row[end+1:])
+        # Keep the grain indices fixed. Both ribbons vanish a frame before
+        # the next step so only invisible grains move back to the sources.
+        pearls.extend(empty(p) for p in row[end+1:])
         pearls.extend(offer(row[end-2][0], x, -89, r, u))
         pearls.extend(offer(row[end-1][0], x, 61, r, u))
         keys.append((8+f/30, pearls))

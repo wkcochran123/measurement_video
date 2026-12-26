@@ -227,7 +227,8 @@ static void frame(float t,CVPixelBufferRef buf,BOOL loop){
     CVPixelBufferUnlockBaseAddress(buf,0);
 }
 int main(int argc,char **argv){ @autoreleasepool {
-    if(argc==2 && strcmp(argv[1],"--storyboard")==0 && !loadBoard()){
+    boardPilot=argc==2 && strcmp(argv[1],"--pilot")==0;
+    if((boardPilot || (argc==2 && strcmp(argv[1],"--storyboard")==0)) && !loadBoard()){
         NSLog(@"Run make storyboard to generate the cue sheet.");return 1;
     }
     BOOL loop=argc==2 && strcmp(argv[1],"--loop")==0;
@@ -251,7 +252,7 @@ int main(int argc,char **argv){ @autoreleasepool {
     BOOL gauss=argc==2 && strcmp(argv[1],"--gauss")==0;
     BOOL ep4=argc==2 && strcmp(argv[1],"--episode4")==0;
     BOOL sphereOnly=argc==2 && strcmp(argv[1],"--sphere-rite")==0;
-    NSURL *url=[NSURL fileURLWithPath:board?@"renders/animatic.mp4":loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/two-pairs.mp4":pendOnly?@"renders/foucault.mp4":gauss?@"renders/gauss.mp4":ep4?@"renders/episode4.mp4":sphereOnly?@"renders/sphere-rite.mp4":riteOnly?@"renders/rite-both.mp4":boundaryOnly?@"renders/boundary.mp4":tubeOnly?@"renders/corner-shell.mp4":fieldOnly?@"renders/linked.mp4":circlesOnly?@"renders/planes.mp4":wavesOnly?@"renders/waves-tube.mp4":last?@"renders/frinkahedron-shell.mp4":@"renders/film-shell.mp4"];
+    NSURL *url=[NSURL fileURLWithPath:boardPilot?@"renders/Transitions.mp4":board?@"renders/animatic.mp4":loop?@"renders/dive-loop.mp4":study?@"renders/surface.mp4":track?@"renders/two-pairs.mp4":pendOnly?@"renders/foucault.mp4":gauss?@"renders/gauss.mp4":ep4?@"renders/episode4.mp4":sphereOnly?@"renders/sphere-rite.mp4":riteOnly?@"renders/rite-both.mp4":boundaryOnly?@"renders/boundary.mp4":tubeOnly?@"renders/corner-shell.mp4":fieldOnly?@"renders/linked.mp4":circlesOnly?@"renders/planes.mp4":wavesOnly?@"renders/waves-tube.mp4":last?@"renders/frinkahedron-shell.mp4":@"renders/film-shell.mp4"];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     NSError *error=nil;
     AVAssetWriter *writer=[[AVAssetWriter alloc] initWithURL:url fileType:AVFileTypeMPEG4 error:&error];

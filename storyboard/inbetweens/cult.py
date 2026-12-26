@@ -1,49 +1,51 @@
-"""Episode04.lean 300–315, 324–355 and 371–390. Test the detour by racing two pulses."""
+"""Episode04.lean 300–315, 324–355 and 371–390. Test the detour with two pulses."""
 from math import hypot
 
 
 def frames(poses):
     flat = poses['straight']
-    # Transfer the incoming gate to the middle station. Its 25 samples
-    # become the straight route. Index 25 is the incoming gate ring.
-    base = flat[26:51]
-    result = [
-        (3.65, base + [(0, 80, -29, 1)]),
-        (3.85, base + [(0, 80, 0, 1)]),
-    ]
+    chord = flat[26:51]
+    stations = flat[51:54]
+    x, y = chord[-1][:2]
+    result = []
 
-    def route(height, distance=0, blue=0, gold=0):
-        # Both legs have the same length. Raising the apex by 255
-        # makes a right triangle with the straight path as hypotenuse.
-        path = [(x, y - height * (1 - abs(x) / 255), r, shade)
-                if i < 26 or i == 53 else (x, y, r, shade)
-                for i, (x, y, r, shade) in enumerate(flat)]
-        leg = hypot(255, height)
-        fraction = min(2, distance / leg)
-        direct = (min(255, distance - 255), 80, -blue, 0)
-        via = (255 * (fraction - 1), 80 - height * (1 - abs(1 - fraction)), -gold, 1)
+    def at(frame, pieces):
+        result.append((frame / 30, pieces))
+
+    def route(height, distance=0, blue=0, gold=0, size=7):
+        # Match rite.h: the lifted middle station makes an isosceles
+        # right triangle when its height equals half the fixed chord.
+        path = [(a, b - height * (1 - abs(a) / x), size if i < 26 else r, shade)
+                if i < 26 or i == 53 else (a, b, r, shade)
+                for i, (a, b, r, shade) in enumerate(flat)]
+        fraction = min(2, distance / hypot(x, height))
+        direct = (min(x, distance - x), y, -blue, 0)
+        via = (x * (fraction - 1), y - height * (1 - abs(1 - fraction)), -gold, 1)
         return path + [direct, via]
 
-    # Reindex while the two paths coincide. No new points travel in
-    # from outside the triangle when the gold route lifts.
-    result.extend([
-        (3.9, route(0)),
-        (4.8, route(255)),
-        (5.0, route(255, 0, 32, 23)),
-    ])
-    # Sample at the renderer's frame rate to preserve equal arc-length
-    # increments despite easing between keyframes. Blue waits at C.
-    length = 2 * hypot(255, 255)
-    for i in range(1, 81):
-        result.append((5 + i / 30, route(255, length * i / 80, 32, 23)))
-    result.extend([
-        (8.0, route(255, length, 38, 23)),
-        (8.2, route(255, length)),
-        (9.0, route(0)),
-        (9.15, route(0, 0, 32, 23)),
-    ])
-    # On the flat route the blue and gold rings now stay concentric.
-    for i in range(1, 31):
-        result.append((9.15 + i / 30, route(0, 510 * i / 30, 32, 23)))
-    result.append((10.34, route(0, 510)))
+    # Diatribe's gate closes around the winning curve's middle pearl.
+    # Its 25 samples flatten into the chord. Grow stations in place.
+    at(105, chord + [(0, y, -36, 1)] + [(a, b, 0, g) for a, b, r, g in stations])
+    at(114, chord + [(0, y, 0, 1)] + stations)
+    # Two consecutive frames have exactly the same visible marks. The
+    # second assigns the indices used by Science before raising the apex.
+    at(115, route(0, size=0))
+    at(140, route(x))
+
+    # One sample per displayed frame keeps equal arc-length increments
+    # on both paths. The blue pulse waits at C while gold finishes.
+    length = 2 * hypot(x, x)
+    for i in range(69):
+        at(150 + i, route(x, length * i / 68, 35, 24))
+    at(227, route(x, length, 35, 24))
+    at(233, route(x, length))
+    # Relocate only invisible pulses. Bring the apex home for ACOLYTE.
+    at(234, route(x))
+    at(240, route(x))
+    at(255, route(0))
+    # Repeat the experiment on the chord at almost the same pace (within
+    # 0.2%). Both rings stay concentric all the way through the midpoint.
+    for i in range(49):
+        at(260 + i, route(0, 2 * x * i / 48, 35, 24))
+    at(311, route(0, 2 * x))
     return result

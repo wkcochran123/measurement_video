@@ -83,3 +83,8 @@ storyboard-review:
 	python3 storyboard/verify.py
 	clang -O2 -fobjc-arc -framework AVFoundation -framework CoreMedia -framework AppKit storyboard/check.m -o renders/check-board
 	./renders/check-board
+
+.PHONY: transitions
+transitions: renders/opening
+	python3 -B storyboard/build.py
+	./renders/opening --pilot

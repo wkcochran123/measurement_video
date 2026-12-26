@@ -1,7 +1,8 @@
-"""Episode05.lean 1032–1043, 1197–1205, 1227–1234.
+"""Episode05.lean 995–1043, 1197–1205, 1227–1234.
 
-A prediction leaves the cited observation as an empty target. A measurement
-fits it exactly, then slips. The two boundaries trace an open third place.
+Three citations share one observation. A prediction leaves that observation
+as an empty target. The measured pearl fits, then slips. Its old place is
+reserved for the viewer's judgment as the two traces draw an empty ring.
 """
 from math import cos, pi, sin
 
@@ -10,7 +11,9 @@ def frames(poses):
     source = poses['citation']
     predicted, measured = poses['compare']
     left, right, question = poses['conclusion']
-    assert len(source) == 34  # three rings, three ten-point spokes, one pearl
+    seed = source[-1]
+    spokes = source[3:-1]
+    assert len(spokes) == 30 and seed[:2] == question[:2]
     keyframes = []
 
     def cue(t, a, b, c, dots):
@@ -19,46 +22,54 @@ def frames(poses):
     def hide(p):
         return (p[0], p[1], 0, p[3])
 
-    # Trace the citations back down their spokes into the original pearl.
-    seed = source[-1]
-    for t, scale in [(3.50, .55), (4.00, 0)]:
-        layer = [(x*scale, 90+(y-90)*scale, r*scale, w)
-                 for x, y, r, w in source[:-1]]
-        keyframes.append((t, layer + [seed]))
-
-    # The gold outline sets the expectation before the blue result arrives.
-    hidden = [hide(p) for p in source[3:-1]]
-    center = (0, 0, 53, 0)
-    target = (0, 0, -58, 1)
+    # The citation pearl stays put while the three references retract.
+    # Move it into slot 1 by overlapping exactly before retiring slot 33.
     blank = hide(question)
-    cue(4.50, target, hide(seed), blank, hidden + [seed])
-    cue(4.85, target, (0, 90, 32, 0), blank, hidden + [hide(seed)])
-    cue(5.55, target, center, blank, hidden + [hide(seed)])
-    cue(5.90, target, center, blank, hidden + [hide(seed)])
+    quiet = [hide(seed)] * len(spokes)
+    cue(3.90, blank, hide(seed), blank, quiet + [seed])
+    cue(4.00, blank, seed, blank, quiet + [seed])
+    cue(4.10, blank, seed, blank, quiet + [hide(seed)])
 
-    # A slip opens a bracket. The two gold and blue bounds settle side by side.
-    cue(6.48, (-68, 0, -58, 1), (68, 0, 53, 0), blank, hidden + [hide(seed)])
-    cue(6.95, (-147, 0, -58, 1), measured, blank, hidden + [hide(seed)])
-    # Exchange the outline for a pearl at the same point, preserving its size.
-    cue(7.25, (-147, 0, -58, 1), measured, blank, hidden + [predicted])
-    cue(7.30, hide(predicted), measured, blank, hidden + [predicted])
-    cue(7.42, predicted, measured, blank, hidden + [predicted])
-    cue(7.55, predicted, measured, blank, hidden + [hide(predicted)])
+    # A hollow projection rises first. Preserve the size of the actual
+    # observation while its color changes to that of the measured result.
+    center = (0, 0, *measured[2:])
+    target = (0, 0, -predicted[2] - 5, predicted[3])
+    cue(4.75, target, (*seed[:3], measured[3]), blank, quiet + [hide(seed)])
+    cue(5.45, target, center, blank, quiet + [hide(seed)])
+    cue(5.90, target, center, blank, quiet + [hide(seed)])
 
-    # Two disjoint half-circles, with bead order following the two sources.
-    def arcs(progress, radius=6):
+    # The exact fit gives way to .different. Use the retired citation slot
+    # to fill the outline before exchanging it for the permanent left pearl.
+    outline = (*predicted[:2], *target[2:])
+    cue(6.90, outline, measured, blank, quiet + [hide(predicted)])
+    cue(7.25, outline, measured, blank, quiet + [predicted])
+    cue(7.35, hide(predicted), measured, blank, quiet + [predicted])
+    cue(7.45, predicted, measured, blank, quiet + [predicted])
+    cue(7.55, predicted, measured, blank, quiet + [hide(predicted)])
+
+    # The old spokes now run in reverse. Each result contributes a half
+    # circle, peeling away from its inside edge to meet at the old source.
+    def traces(stage):
         dots = []
-        for side in (-1, 1):
+        for parent, side in ((left, -1), (right, 1)):
+            x, y, _, color = parent
             for i in range(15):
-                angle = pi*(i+.5)/15
-                x = side * (147*(1-progress) + 55*progress*sin(angle))
-                y = -65*(1-progress) + progress*(90-55*cos(angle))
-                dots.append((x, y, radius, int(side < 0)))
+                angle = pi * (i + .5) / 15
+                dx = -question[2] * side * sin(angle)
+                dy = question[2] * cos(angle)
+                if stage == 'park':
+                    dots.append(hide(parent))
+                elif stage == 'depart':
+                    dots.append((x - side * 28 + dx * .3, y + 56 + dy, 5, color))
+                else:
+                    radius = {'meet': 6, 'outline': 4, 'hold': 0}[stage]
+                    dots.append((question[0] + dx, question[1] + dy, radius, color))
         return dots + [hide(predicted)]
 
-    cue(8.00, predicted, measured, blank, arcs(0, 0))
-    cue(8.48, left, right, blank, arcs(0))
-    cue(9.50, left, right, blank, arcs(1))
-    cue(9.86, left, right, question, arcs(1, 4))
-    cue(10.26, left, right, question, arcs(1, 0))
+    cue(8.00, predicted, measured, blank, traces('park'))
+    cue(8.46, left, right, blank, traces('park'))
+    cue(8.97, left, right, blank, traces('depart'))
+    cue(9.56, left, right, blank, traces('meet'))
+    cue(9.93, left, right, question, traces('outline'))
+    cue(10.26, left, right, question, traces('hold'))
     return keyframes
