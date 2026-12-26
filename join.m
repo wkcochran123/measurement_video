@@ -1,12 +1,23 @@
 #import <AVFoundation/AVFoundation.h>
-int main(void){ @autoreleasepool {
+int main(int argc,char **argv){ @autoreleasepool {
     AVMutableComposition *film=[AVMutableComposition composition];
     AVMutableCompositionTrack *video=[film addMutableTrackWithMediaType:AVMediaTypeVideo preferredTrackID:kCMPersistentTrackID_Invalid];
     NSArray *lengths=@[@782,@156,@60];
+    NSArray *parts=@[@"renders/film-shell.mp4",@"renders/episode4.mp4",@"renders/gauss.mp4"];
+    NSString *output=@"renders/combined.mp4";
+    if(argc==3){
+        NSData *data=[NSData dataWithContentsOfFile:@(argv[1])];
+        if(!data)return 2;
+        NSArray *clips=[NSJSONSerialization JSONObjectWithData:data options:0 error:NULL];
+        if(!clips.count)return 2;
+        parts=[clips valueForKey:@"file"];
+        lengths=[clips valueForKey:@"seconds"];
+        output=@(argv[2]);
+    }else if(argc!=1)return 2;
     int index=0;
     NSError *error=nil;
-    for(NSString *part in @[@"film-shell",@"episode4",@"gauss"]){
-        NSURL *source=[NSURL fileURLWithPath:[NSString stringWithFormat:@"renders/%@.mp4",part]];
+    for(NSString *part in parts){
+        NSURL *source=[NSURL fileURLWithPath:part];
         AVURLAsset *clip=[AVURLAsset URLAssetWithURL:source options:@{AVURLAssetPreferPreciseDurationAndTimingKey:@YES}];
         AVAssetTrack *track=[clip tracksWithMediaType:AVMediaTypeVideo].firstObject;
         CMTime length=CMTimeMake([lengths[index++] intValue],1);
@@ -15,7 +26,7 @@ int main(void){ @autoreleasepool {
         }
     }
     AVAssetExportSession *session=[[AVAssetExportSession alloc] initWithAsset:film presetName:AVAssetExportPresetPassthrough];
-    NSURL *url=[NSURL fileURLWithPath:@"renders/combined.mp4"];
+    NSURL *url=[NSURL fileURLWithPath:output];
     [[NSFileManager defaultManager] removeItemAtURL:url error:NULL];
     session.outputURL=url;
     session.outputFileType=AVFileTypeMPEG4;

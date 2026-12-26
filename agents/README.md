@@ -24,6 +24,7 @@ Read the note covering your task or the affected scene. Check for overlap in the
 | Which ideas are analogies? | [Math and physics](notes/math.md) |
 | Where is the next useful work? | [Review queue](notes/queue.md) |
 | How do I avoid colliding with other sessions? | [Parallel work](processes/parallel.md) |
+| How do I regenerate one piece? | [MacBook workflow](../storyboard/iteration.md) and [cache handoff](tasks/stanza-cache.md) |
 | How do I build, inspect or move the project? | [Render and travel](processes/render.md) |
 | How do we split a shot between sessions? | [Keyframe process](processes/transitions.md) and [assignment](templates/transition.md) |
 | What goes in a review? | [Review template](templates/review.md) |

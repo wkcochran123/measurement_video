@@ -1,14 +1,20 @@
 // Each incoming title holds the preceding class pose exactly.
 static NSArray *board;
 static NSArray *firstPearl;
-static int boardDuration;
+static int boardDuration, boardLead;
 static BOOL boardPilot,boardLater;
-static BOOL loadBoard(void){
-    NSData *data=[NSData dataWithContentsOfFile:@"renders/board.json"];
+static BOOL loadBoard(NSString *clip){
+    NSData *data=[NSData dataWithContentsOfFile:clip ?: @"renders/board.json"];
     if(!data)return NO;
     board=[NSJSONSerialization JSONObjectWithData:data options:0 error:NULL];
-    if(!board.count)return NO;
+    if(![board isKindOfClass:NSArray.class] || !board.count)return NO;
     firstPearl=@[@[@0,@0,@83,@1]];
+    if(clip){
+        if(board.count!=1)return NO;
+        boardLead=[board[0][@"number"] intValue]==0 ? 4 : 0;
+        boardDuration=boardLead ?: 12;
+        return YES;
+    }
     if(boardLater){
         NSMutableArray *selected=[NSMutableArray array];
         for(NSDictionary *shot in board)
@@ -24,7 +30,8 @@ static BOOL loadBoard(void){
         if(selected.count!=3)return NO;
         board=selected;
     }
-    boardDuration=((boardPilot||boardLater)?0:4)+12*(int)board.count;
+    boardLead=(boardPilot||boardLater)?0:4;
+    boardDuration=boardLead+12*(int)board.count;
     return YES;
 }
 static void boardPose(NSArray *a,NSArray *b,float u){
@@ -45,19 +52,19 @@ static void boardPose(NSArray *a,NSArray *b,float u){
     paintOverlay();
 }
 static void boardFrame(float t){
-    float light=(boardPilot||boardLater)?1:ramp(t,.5,2);
+    float light=boardLead?ramp(t,.5,2):1;
     for(int j=0;j<H;j++)for(int i=0;i<W;i++){
         float x=(i-640)/740.f,y=(j-305)/510.f;
         pixels[j][i]=times((Vec){10,34,51},light*(1-.9f*ramp(x*x+y*y,0,1)));
     }
-    if(!boardPilot && !boardLater && t<4){
+    if(t<boardLead){
         boardPose(@[@[@0,@0,@0,@1]],firstPearl,ramp(t,.7,2.2));
         clearOverlay();
         words(@"FACT",640,630,32,amber,windowed(t,1.2,4,.75));
         paintOverlay();
         return;
     }
-    float time=t-((boardPilot||boardLater)?0:4);
+    float time=t-boardLead;
     int k=(int)time/12;
     NSDictionary *s=board[k];
     float f=time-12*k;

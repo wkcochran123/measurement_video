@@ -68,11 +68,14 @@ complete: renders/film-shell.mp4 renders/episode4.mp4 renders/gauss.mp4 renders/
 	./renders/join
 	python3 master.py --complete
 
-.PHONY: storyboard storyboard-check
-storyboard: renders/opening
-	python3 -B storyboard/build.py
-	./renders/opening --storyboard
-	python3 master.py --storyboard
+.PHONY: storyboard storyboard-later storyboard-check stanza stanzas episode range
+export NAME EPISODE FROM TO CONTEXT FORCE
+
+stanzas:
+	python3 -B storyboard/render.py stanzas
+
+storyboard storyboard-later stanza episode range: renders/opening renders/join
+	python3 -B storyboard/render.py $@
 
 LEAN_DIR ?= ../measurement/CARD_2/Measurement
 storyboard-check:
@@ -95,10 +98,3 @@ transitions-review: renders/check-board
 transitions: renders/opening
 	python3 -B storyboard/build.py
 	./renders/opening --pilot
-
-.PHONY: storyboard-later
-storyboard-later: renders/opening
-	python3 -B storyboard/build.py
-	./renders/opening --later
-	python3 master.py --later
-	python3 storyboard/verify.py --later

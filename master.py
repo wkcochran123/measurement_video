@@ -52,14 +52,14 @@ def relocate(data, delta):
     return bytes(out)
 
 
-def main():
-    chapters = struct.pack('>IIB', 1 << 24, 0, len(CHAPTERS))
-    for seconds, name in CHAPTERS:
+def package(source, dest, markers):
+    chapters = struct.pack('>IIB', 1 << 24, 0, len(markers))
+    for seconds, name in markers:
         text = name.encode()
         chapters += struct.pack('>QB', seconds * 10000000, len(text)) + text
     extra = atom(b'udta', atom(b'chpl', chapters))
-    temp = DEST.with_suffix('.tmp')
-    with SOURCE.open('rb') as src:
+    temp = dest.with_suffix('.tmp')
+    with source.open('rb') as src:
         head, kind = struct.unpack('>I4s', src.read(8))
         assert kind == b'ftyp'
         src.seek(head)
@@ -69,7 +69,7 @@ def main():
         assert kind == b'mdat' and length >= 8
         src.seek(head + length)
         size, kind = struct.unpack('>I4s', src.read(8))
-        assert kind == b'moov' and src.tell() + size - 8 == SOURCE.stat().st_size
+        assert kind == b'moov' and src.tell() + size - 8 == source.stat().st_size
         index = atom(b'moov', relocate(src.read(size - 8), size + len(extra)) + extra)
         src.seek(0)
         with temp.open('wb') as dst:
@@ -82,8 +82,8 @@ def main():
                     raise EOFError('Incomplete media data')
                 dst.write(buf)
                 remaining -= len(buf)
-    temp.replace(DEST)
+    temp.replace(dest)
 
 
 if __name__ == '__main__':
-    main()
+    package(SOURCE, DEST, CHAPTERS)

@@ -1,5 +1,11 @@
 # Render and travel
 
+## Incremental builds
+
+See [the iteration guide](../../storyboard/iteration.md). Use `make stanza NAME=Natural CONTEXT=1` before attempting a full board. Use `make stanzas` to get the exact title or number. Previews build the cue list in memory and leave the tracked chapter sheet untouched. The full board and continuation refresh the sheet and board.json. Keep simultaneous writers in their own worktrees.
+
+The render cache is local to each checkout. storyboard/render.py selects cues, fingerprints the executable and serialized cue, and stages each miss. opening.m --clip renders one cue. join.m accepts a list of paths and durations for passthrough assembly. master.py adds relative chapter markers. The original film still uses the no-argument join. Run `python3 -B storyboard/test_render.py` after changing selection or key generation.
+
 ## Environment
 
 The renderer is Objective-C on macOS. It uses Clang, Core Graphics, Core Text, AVFoundation, Core Media and Core Video. The review checker also uses AppKit. Python 3 uses the standard library. The build needs no Blender project, downloaded assets or audio services. All movies are silent H.264 at 1280 × 720 and 30 frames per second.
@@ -32,7 +38,7 @@ xcode-select -p
 python3 --version
 make renders/opening
 time make foucault
-time make storyboard
+time make stanza NAME=Natural CONTEXT=1
 ```
 
 Install the Command Line Tools if absent. Copy finished MP4s separately for offline viewing. The ignored renders directory does not travel with Git. The M2 has not been benchmarked. Time a clean full build for a reliable comparison. The 74-second Foucault clip is a quick test with lighter geometry than the tube scenes.

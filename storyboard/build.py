@@ -58,7 +58,7 @@ def validate(title, keys):
             assert abs(x)+abs(radius)<636 and abs(y)+abs(radius)<227 and 0<=warmth<=1, (title, t)
 
 
-def build(folder=None):
+def build(folder=None, write=True):
     declarations = json.loads(index.read_text())
     fact, *rest = declarations
     shots = [s.split('|') for s in (here/'shots.txt').read_text().splitlines() if s and not s.startswith('#')]
@@ -92,10 +92,13 @@ def build(folder=None):
                 if shot['episode'] == ep:
                     for n in shot['refs']:
                         assert text[n-1].strip(), (ep,shot['title'],n)
+    if not write:
+        return plan
     (here/'chapters.md').write_text('\n'.join(lines))
     (here.parent/'renders').mkdir(exist_ok=True)
     (here.parent/'renders/board.json').write_text(json.dumps(plan))
     print(f'{len(plan)} chapters, {clock(plan[-1]["start"]+12)}')
+    return plan
 
 
 if __name__ == '__main__':

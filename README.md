@@ -4,6 +4,18 @@ The film follows John Henry's telling. Episode 1, Counting, opens with a single 
 
 ## Storyboard branch
 
+[MacBook setup and cached previews](storyboard/iteration.md)
+
+```sh
+make stanzas
+make stanza NAME=Natural CONTEXT=1
+make episode EPISODE=4
+make range FROM=Variation TO=Closure
+make storyboard
+```
+
+Start with a single stanza. The full storyboard reuses matching clips from earlier previews.
+
 [Browse Episodes 1–5 and 7–13](storyboard/chapters.md) · [Edit and render](storyboard/README.md) · [Session handoffs](agents/README.md)
 
 Run `make storyboard` for the 21:16 chapter animatic or `make storyboard-later` for the 13:48 continuation from Episode 7. Episode 6 is intentionally omitted. The original film and its build targets below remain separate.

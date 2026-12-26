@@ -1,5 +1,7 @@
 # Stanza storyboard
 
+[Edit and regenerate a stanza, episode or range](iteration.md)
+
 [Read the 106 chapters](chapters.md) or run `make storyboard` at the repository root to render `renders/Storyboard.mp4`. It is a silent 21:16 animatic. The pearl sketches and captions describe the intended actions. The 16:38 film remains available through `make complete`.
 
 | Review time | Source | Chapters |
