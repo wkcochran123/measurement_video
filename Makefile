@@ -1,7 +1,9 @@
 preview: renders/opening
 	./renders/opening
 
-renders/opening: opening.m curves.h spectrum.h clock.h comparison.h study.h groups.h surface.h passage.h frinka.h waves.h rotation.h planes.h field.h rounding.h tube.h enclosure.h rite.h sphereRite.h foucault.h shells.h storyboard/animatic.h
+RENDER_SOURCES = opening.m curves.h spectrum.h clock.h comparison.h study.h groups.h surface.h passage.h frinka.h waves.h rotation.h planes.h field.h rounding.h tube.h enclosure.h rite.h sphereRite.h foucault.h shells.h storyboard/animatic.h
+
+renders/opening: $(RENDER_SOURCES)
 	mkdir -p renders
 	clang -O3 -fobjc-arc -framework CoreText -framework CoreGraphics -framework Foundation -framework AVFoundation -framework CoreVideo -framework CoreMedia opening.m -o $@
 
@@ -98,3 +100,11 @@ transitions-review: renders/check-board
 transitions: renders/opening
 	python3 -B storyboard/build.py
 	./renders/opening --pilot
+
+.PHONY: keyframes
+keyframes: renders/keyframes
+	python3 -B storyboard/keyframes.py
+
+renders/keyframes: storyboard/keyframes.m $(RENDER_SOURCES)
+	mkdir -p renders
+	clang -O3 -fobjc-arc -framework AppKit -framework CoreText -framework CoreGraphics -framework Foundation -framework AVFoundation -framework CoreVideo -framework CoreMedia storyboard/keyframes.m -o $@

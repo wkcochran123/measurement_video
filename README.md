@@ -4,7 +4,7 @@ The film follows John Henry's telling. Episode 1, Counting, opens with a single 
 
 ## Storyboard branch
 
-[MacBook setup and cached previews](storyboard/iteration.md)
+[Browse the numbered keyframes](keyframes/README.md) · [MacBook setup and cached previews](storyboard/iteration.md)
 
 ```sh
 make stanzas

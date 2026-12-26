@@ -12,6 +12,12 @@ open renders/002-Natural-context-1.mp4
 
 If you already have the project, use `git status -sb` and confirm your work is saved. On a clean checkout run `git switch storyboard` and `git pull --ff-only`. Try the first preview before leaving Wi-Fi. The normal edit and render loop works offline without the sibling Lean checkout.
 
+## Browse the keyframes
+
+Open [the numbered index](../keyframes/README.md) or use Finder in `keyframes/`. The main images show the resolved click at second 11. Matching filenames in `hold/` and `move/` show seconds 1 and 7. The four-second prologue has one frame, `000_FACT.png`, at second 3.
+
+After editing the cue or pose source, run `make keyframes` to refresh all 319 stills directly from the renderer. This needs no movie or Lean checkout. Review the Git diff before committing. Renaming a title creates a new filename and reports the old one for review. The PNGs are reference images. Edits to them do not drive the animation.
+
 ## Find, edit, watch
 
 1. Run `make stanzas` for numbers, episode IDs and titles. You can also search the [chapter sheet](chapters.md) by Lean declaration or line.
