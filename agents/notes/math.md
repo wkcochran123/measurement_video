@@ -1,0 +1,12 @@
+# Mathematical checks for future shots
+
+These notes separate mathematical relationships from choices made for the film. The storyboard illustrates readings of the text. It does not certify the Lean development.
+
+- The opening uses finite surface samples. Keep it an analogy for Banach–Tarski. The three possible source subsets are a staging choice. Sixteen equal parts of a segment need seventeen endpoints.
+- The clock comparison distinguishes release spacing from swing width. Both clocks release one pearl per second. Gold alternates R L, blue repeats R R L L. Eight recorded samples give seven intervals. The Lorentz question is speculative.
+- The Frinkahedron is the boundary of the filled product of two regular hexagons. Its graph has 36 vertices and 72 edges. The two families of six prism facets meet along the torus. The solid cube rebound depends on the chosen pivot. A smaller cube can still rotate about its center.
+- P and S displacements are prescribed linear waves. The Fourier scene uses 120 samples and the harmonics of x + iy. The quarter-cycle phase difference is imposed. Opposite phases give relative phase 2φ. Orthogonal drawings alone do not derive a spinor. The field lines illustrate the moving connection without a specified force law.
+- With endpoints two units apart, a midpoint displacement h gives excess 2(√(1+h²) − 1). Quartering is the small-h limit when h is halved. Chords and shortest spherical arcs each satisfy their own triangle inequality. Compare only within the same metric.
+- For the 120° equatorial separation and polar apex, the triangle has two right angles and spherical excess 120°. The transported arrow returns rotated clockwise for the chosen orientation. One sidereal day occupies ten seconds. The marked end of the swing line rotates clockwise by 360° sin(latitude) in the northern trials. Expect 360°, 180° and 0°. The bob has its own display timescale.
+- If h = Δr/r, the last layer contributes ΔV/Δr = A(r)(1 − h + h²/3). Show the limit at zero thickness. For concentric balls V(r) = ∫₀ʳ A(s) ds gives V′(r) = A(r). For the divergence theorem, opposite outward normals give opposite fluxes on shared interfaces. Only external flux survives. Keep integration, the chain rule and the divergence theorem mathematically distinct.
+- An unfinished program at a finite cutoff can still halt later. A zero observed in a recorded slot differs from a missing observation. The three outcomes at Closure include an inference made by the viewer.
