@@ -2,6 +2,12 @@
 
 The film follows John Henry's telling. Episode 1, Counting, opens with a single fact and the possibility that two bits are masquerading as one. See `measurement/CARD_2/Measurement/Episode01.lean`, lines 93–126.
 
+## Storyboard branch
+
+[Browse the five-episode storyboard](storyboard/chapters.md) · [Edit and render](storyboard/README.md) · [Session handoffs](agents/README.md)
+
+Run `make storyboard` for the 7:28 chapter animatic. The original film and its build targets below remain separate.
+
 ## Opening study
 
 Hold black for one second. A single pearl appears. Its surface resolves into six interleaved point sets that turn and separate. Two indistinguishable pearls settle in the frame. Only their positions tell them apart.

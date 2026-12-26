@@ -1,7 +1,7 @@
 preview: renders/opening
 	./renders/opening
 
-renders/opening: opening.m curves.h spectrum.h clock.h comparison.h study.h groups.h surface.h passage.h frinka.h waves.h rotation.h planes.h field.h rounding.h tube.h enclosure.h rite.h sphereRite.h foucault.h shells.h
+renders/opening: opening.m curves.h spectrum.h clock.h comparison.h study.h groups.h surface.h passage.h frinka.h waves.h rotation.h planes.h field.h rounding.h tube.h enclosure.h rite.h sphereRite.h foucault.h shells.h storyboard/animatic.h
 	mkdir -p renders
 	clang -O3 -fobjc-arc -framework CoreText -framework CoreGraphics -framework Foundation -framework AVFoundation -framework CoreVideo -framework CoreMedia opening.m -o $@
 
@@ -67,3 +67,19 @@ renders/episode4.mp4: renders/opening
 complete: renders/film-shell.mp4 renders/episode4.mp4 renders/gauss.mp4 renders/join
 	./renders/join
 	python3 master.py --complete
+
+.PHONY: storyboard storyboard-check
+storyboard: renders/opening
+	python3 -B storyboard/build.py
+	./renders/opening --storyboard
+	python3 master.py --storyboard
+
+LEAN_DIR ?= ../measurement/CARD_2/Measurement
+storyboard-check:
+	python3 -B storyboard/build.py "$(LEAN_DIR)"
+
+.PHONY: storyboard-review
+storyboard-review:
+	python3 storyboard/verify.py
+	clang -O2 -fobjc-arc -framework AVFoundation -framework CoreMedia -framework AppKit storyboard/check.m -o renders/check-board
+	./renders/check-board

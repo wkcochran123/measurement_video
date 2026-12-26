@@ -1,0 +1,74 @@
+"""Build the chapter sheet and the renderer's key poses from the same cues."""
+import json
+import re
+import sys
+from pathlib import Path
+
+from poses import poses
+
+here = Path(__file__).resolve().parent
+index = here / 'declarations.json'
+
+
+def scan(folder):
+    def declarations(stem):
+        for line, text in enumerate((folder / (stem + '.lean')).read_text().splitlines(), 1):
+            m = re.match(r'^(inductive|structure|class) (\w+)', text)
+            if m:
+                yield [*m.groups(), stem, line]
+    result = []
+    for ep in range(1, 6):
+        for decl in declarations(f'Episode{ep:02}'):
+            if decl[1] == 'ElaborationProcess':
+                result.extend(declarations('ComputerProgram'))
+            result.append(decl)
+    return result
+
+
+def source(d):
+    kind, name, file, line = d
+    return f'[`{name}`](https://github.com/wkcochran123/measurement/blob/c607f3801883140a799d6379a8a97cf2db91355e/CARD_2/Measurement/{file}.lean#L{line})'
+
+
+def clock(t):
+    return f'{t // 60}:{t % 60:02}'
+
+
+def build():
+    declarations = json.loads(index.read_text())
+    fact, *rest = declarations
+    shots = [s.split('|') for s in (here/'shots.txt').read_text().splitlines() if s and not s.startswith('#')]
+    assert fact[:2] == ['class','FACT'] and len(rest) == 3 * len(shots)
+    lines = ['# Measurement · Episodes 1–5', '',
+             'The opening ' + source(fact) + ' takes four seconds. One pearl emerges from black.',
+             '', 'Every chapter starts on the previous result. Hold for three seconds while the title fades in and out. Give the mechanism five seconds and the class interaction four. These are review timings. Select a declaration to open its source.', '']
+    plan = []
+    for j, (title, motion, action, result, payoff) in enumerate(shots):
+        a,b,c = rest[3*j:3*j+3]
+        assert [a[0],b[0],c[0]] == ['inductive','structure','class'] and a[1] == title, title
+        ep = int(b[2][-2:]) if title == 'ComputerProgram' else int(a[2][-2:])
+        if not plan or plan[-1]['episode'] != ep:
+            lines.extend([f'## Episode {ep}', ''])
+        t = 4 + 12*j
+        lines.extend([f'### {clock(t)} · {title}', '',
+                      f'- **Hold** {source(a)} · Keep {plan[-1]["click"] if plan else "FACT"} in view.',
+                      f'- **Move** {source(b)} · {action}',
+                      f'- **Click** {source(c)} · {payoff}', ''])
+        plan.append(dict(episode=ep, start=t, title=title, process=b[1], click=c[1],
+                         action=action, payoff=payoff, motion=poses[motion], result=poses[result]))
+    used = [s[k] for s in shots for k in (1,3)]
+    assert len(set(used)) == len(used) and set(used) == set(poses)
+    (here/'chapters.md').write_text('\n'.join(lines))
+    (here.parent/'renders').mkdir(exist_ok=True)
+    (here.parent/'renders/board.json').write_text(json.dumps(plan))
+    print(f'{len(plan)} chapters, {len(declarations)} declarations, {clock(t+12)}')
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1:
+        found = scan(Path(sys.argv[1]))
+        if '--refresh' in sys.argv:
+            index.write_text('[\n' + ',\n'.join(json.dumps(d) for d in found) + '\n]\n')
+        elif found != json.loads(index.read_text()):
+            sys.exit('Lean declarations changed. Review before refreshing the index.')
+    build()

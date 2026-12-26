@@ -2,13 +2,19 @@
 from pathlib import Path
 import struct
 import sys
+import json
 
 CHAPTERS = [(0, 'Counting'), (140, 'Time'), (266, 'From nested groups to the torus'), (415, 'The Frinkahedron'), (736, 'Return to counting')]
 SOURCE = Path('renders/film-shell.mp4')
 DEST = Path('renders/Measurement-shell.mp4')
 
 
-if '--complete' in sys.argv:
+if '--storyboard' in sys.argv:
+    SOURCE = Path('renders/animatic.mp4')
+    DEST = Path('renders/Storyboard.mp4')
+    plan = json.loads(Path('renders/board.json').read_text())
+    CHAPTERS = [(0, 'FACT')] + [(s['start'], s['title']) for s in plan]
+elif '--complete' in sys.argv:
     SOURCE = Path('renders/combined.mp4')
     DEST = Path('renders/Measurement.mp4')
     CHAPTERS.extend([

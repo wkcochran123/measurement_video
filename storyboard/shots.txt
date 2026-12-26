@@ -1,0 +1,43 @@
+# Inductive | structure pose | structure direction | class pose | class direction
+# Episode 1
+Number|split|Turn the surface of the pearl into two winding bands.|pair|Two identical pearls settle in different places.
+Natural|third|Let the left, the right, then both offer the same third pearl.|row|The last two carry the count to the right.
+Rational|divide|Pin the ends and split every interval in two.|ticks|Each new address fits between two old ones.
+Sequence|curve|Lift the indexed pearls into a curve, keeping their order.|sequence|One gold thread records the order of the samples.
+Limit|approach|Halve the remaining distance with every step.|gap|Magnify the last gap. Even this close, a residue remains.
+Sample|bands|Open that gap into a top and a bottom. Send a pulse across.|binary|One crossing changes the reading from zero to one.
+Trial|zig|Send the same stimulus through successive pairs.|bracket|The responses line up. The bracket appears between them.
+# Episode 2
+Study|ledger|Turn the rows into a record of repeated trials.|tally|A single tally gathers the matching responses.
+Computation|tape|Slide the record under a reader, one slot at a time.|copy|A second row reproduces the marks.
+ChaitinsNumberSequence|paths|Start several runs. Some stop while others continue.|timeout|The clock reaches its limit. An unfinished run stays open.
+Metavariable|sizes|Enlarge two records against the same reference.|scale|Their sizes change. Their order survives.
+Sophism|stress|Load the upper row until the contact slips.|shift|A displaced pearl records that something happened.
+Area|slices|Sweep the gap into strips, one tick at a time.|patch|The strips together mark the area sensed so far.
+PigeonHole|clocks|Let two pendulums feed paired slots at different rates.|measure|Match the arrivals and read the horizontal separation.
+# Episode 3
+Jar|slots|Mark every clock tick, even when no pearl arrives.|empty|A ring marks the instant a click could have happened.
+Equivalation|bits|Give the silent slot a mark of its own.|word|A recorded zero takes up as much space as a one.
+Encoding|reader|Pass the word through the reader in order.|run|The pattern becomes a sequence of actions.
+Abstraction|groups|Wrap each pair of actions in a translucent pearl.|nested|A whole group can now travel as one value.
+Sum|add|Slide two groups end to end, keeping every pearl.|total|The joined span measures their sum.
+Product|grid|Copy that span in a direction at right angles to it.|rectangle|The two counts determine the whole array.
+Basis|axes|Pick an origin and two independent steps through the fabric.|address|Both steps land on one address.
+Polynomial|bend|Bend the row by changing one coefficient at a time.|quartic|A finite set of weights shapes the entire curve.
+Spline|knots|Keep the gold knots fixed and draw a guess between them.|fit|The curve meets every observation. The gaps still allow choices.
+# Episode 4
+Diatribe|fork|Send two competing paths toward the same gate.|gate|One gets through. The gate has selected what we see.
+Cult|triangle|Lift the middle pearl. Compare the detour with the direct path.|straight|The lengths agree only when the middle pearl lies between the ends.
+Science|trials|Try the detour at three different heights.|predict|The direct path wins each time. Predict the next result.
+Knowledge|small|Halve the height again and watch the excess shrink.|closer|The excess almost quarters when the displacement halves.
+Gospel|race|Release two equal-speed pearls along the two paths.|finish|The order of arrival witnesses the inequality.
+Truth|globe|Wrap the route around a sphere. Keep the chord visible.|arcs|The chord and the surface arc each obey their own comparison.
+Variation|tangent|Move a small arrow along a great circle without twisting it.|local|At each pearl the allowed directions lie in a tangent plane.
+SpaceTimePath|loop|Carry the arrow around the triangle, then swing a pendulum.|shell|Return to the start. A changed direction reveals the whole journey.
+# Episode 5
+YarnTheory|fibers|Pull the surface into threads. Weave crossings on the beat.|weave|The local order of crossings determines the fabric.
+ComputerProgram|program|Read the weave as instructions. Spend one beat per step.|stop|This run reaches a stop. Its last state stays on the screen.
+Measurement|beats|Trace a path while the clock lays down equal time marks.|distance|At a fixed speed, the elapsed beats give the distance.
+ThePreprint|paper|Arrange the question, method and result on one page.|print|The compiled page makes the reported result inspectable.
+Bullshit|books|Follow the same quoted number from page to page.|citation|Many copies point back to just one observation.
+Closure|compare|Bring the predicted and measured results beside each other.|conclusion|A third pearl belongs to the viewer. What do you infer?
