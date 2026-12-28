@@ -6,6 +6,12 @@ Follow John Henry’s order. A viewer should be able to recognize the previous r
 
 These are cinematic conventions for this film. Lean declarations do not specify animation. The short blue and gold captions in the review cut explain the intended action while the mechanisms are being developed. The 3/5/4 second split, captions and sketches are editorial choices. Preserve the user's preference for seeing a mechanism act. Test whether the class still reads with the caption covered.
 
+## FACT
+
+Whether there is one ball or two is up to the viewer. This is the **knower’s bit**. A fact is *obviously* true. We assume only that the viewer can tell two things apart *reasonably well*. Everyone sees the same BT transform. Leave it to the viewer to decide what they have seen.
+
+The opening anticipates Episode 13. In the film the viewer can count before the transformation or transform first and then count. This is a visual analogy for the choice of order in `the_knowers_bit_is_which_comes_first`. Keep both readings available.
+
 ## Visual continuity
 
 - Begin with a blank field, one pearl and a Banach–Tarski-like split. Demonstrate left, right and both ways of supplying a third pearl. Then only the last pair supplies the next one.

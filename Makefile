@@ -108,3 +108,15 @@ keyframes: renders/keyframes
 renders/keyframes: storyboard/keyframes.m $(RENDER_SOURCES)
 	mkdir -p renders
 	clang -O3 -fobjc-arc -framework AppKit -framework CoreText -framework CoreGraphics -framework Foundation -framework AVFoundation -framework CoreVideo -framework CoreMedia storyboard/keyframes.m -o $@
+
+# Blue and gold review cut, independent of the study and chapter storyboard.
+.PHONY: pearls
+pearls: renders/pearls renders/pearls-join renders/pearls-check
+	python3 -B storyboard/pearls/build.py $(SCENE)
+
+renders/pearls: storyboard/pearls/render.m $(wildcard storyboard/pearls/*.h) $(RENDER_SOURCES)
+renders/pearls-join: storyboard/pearls/join-frames.m
+renders/pearls-check: storyboard/pearls/validate-frames.m
+renders/pearls renders/pearls-join renders/pearls-check:
+	mkdir -p renders
+	clang -I. -O3 -Wno-deprecated-declarations -fobjc-arc -framework CoreText -framework CoreGraphics -framework Foundation -framework AVFoundation -framework CoreVideo -framework CoreMedia $< -o $@
