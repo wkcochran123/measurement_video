@@ -1,6 +1,21 @@
 #pragma once
 #import <AppKit/AppKit.h>
 #include "fact-cards.h"
+static void returnShot(float t);
+static void openingShot(float t){
+    if(t>=14 && t<21){
+        // The first second is black. Hold the fully visible title alone for one second.
+        if(t<15)return;
+        clearOverlay();
+        words(@"Measurement",640,310,68,amber,windowed(t,15,21,.6f));
+        opacity(windowed(t,16.6f,21,.6f));
+        cardLine(@"Episode 1: Counting",418,42);
+        paintOverlay();
+        return;
+    }
+    if(t>=21)t-=7;
+    returnShot(t);
+}
 static void returnShot(float t){
     if(t<64){factShot(t);return;}
     if(t<69.5f){
@@ -8,16 +23,6 @@ static void returnShot(float t){
         int frameIndex=87*FPS-lroundf(t*FPS);
         float s=(float)frameIndex/FPS-14;
         openingTransform(3.4f+(s-3.5f)*4.8f/5.5f);
-        return;
-    }
-    if(t>=72.5f){
-        static NSBitmapImageRep *key;
-        if(!key)key=[[NSBitmapImageRep alloc] initWithData:[NSData dataWithContentsOfFile:@"keyframes/000_FACT.png"]];
-        if(key.pixelsWide!=W || key.pixelsHigh!=H || (key.bitsPerPixel!=24 && key.bitsPerPixel!=32))exit(3);
-        for(int j=0;j<H;j++){
-            const unsigned char *p=key.bitmapData+j*key.bytesPerRow;
-            for(int i=0;i<W;i++,p+=key.bitsPerPixel/8)pixels[j][i]=(Vec){p[0],p[1],p[2]};
-        }
         return;
     }
     float u=ease((t-69.5f)/3);
@@ -28,6 +33,6 @@ static void returnShot(float t){
     memset(depth,0,sizeof depth);
     bead((Vertex){{640,360-44*u,1},{0},158-75*u},honey,1,1.35f*u);
     clearOverlay();
-    words(@"FACT",640,630,32,amber,ease((t-71.25f)/1.25f));
+    pearlTitle(@"FACT",ease((t-71.25f)/1.25f));
     paintOverlay();
 }

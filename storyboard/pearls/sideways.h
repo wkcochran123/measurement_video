@@ -9,9 +9,9 @@ static void sidewaysPair(int n,float f,BOOL toRight){
     float u=ease((f-.10f)/.78f),arc=sinf(M_PI*u);
     float grain=windowed(f,0,1,.17f);
     float arrival=ease((f-.59f)/.32f);
-    Vec numbered=toRight?mix3(sea,honey,ease((f-.54f)/.38f)):mix3(honey,sea,arrival);
+    Vec numbered=toRight?mix3(derivedPearl,honey,ease((f-.54f)/.38f)):mix3(honey,derivedPearl,arrival);
     goldMark(left,316,r,numbered,1-grain*(toRight?1:arrival));
-    goldMark(right,316,r,sea,1-grain*(toRight?arrival:1));
+    goldMark(right,316,r,derivedPearl,1-grain*(toRight?arrival:1));
     if(grain>0){
         float cx[6],cy[6],c[6],s[6];
         for(int g=0;g<6;g++){
@@ -24,7 +24,7 @@ static void sidewaysPair(int n,float f,BOOL toRight){
             int g=group[k];Vec p=points[k];
             float a=p.x*c[g]-p.z*s[g],z=p.x*s[g]+p.z*c[g];
             float xx=cx[g]+r*a,yy=cy[g]+r*p.y;
-            Vec dye=toRight && !(g%2)?numbered:sea;
+            Vec dye=toRight && !(g%2)?numbered:derivedPearl;
             Vec col=mix3(pearl(a,p.y,fabsf(z)),dye,.78f);
             float power=grain*r*r/13800.f*(z<0?.16f:1.55f)*(.25f+.75f*fabsf(z));
             for(int j=yy;j<=(int)yy+1;j++)for(int i=xx;i<=(int)xx+1;i++)
@@ -40,12 +40,13 @@ static void sidewaysShot(float t){
     }
     clearOverlay();
     goldMark(60,316,24,sea,1);
+    pearlCount(0,60,316,24,1);
     BOOL right=t>=6.7f && t<12.4f;
     float start=t<6.7f?1: right?6.7f:12.4f;
     for(int n=1;n<=10;n++)
         sidewaysPair(n,(t-start-.285f*(right?n-1:10-n))/1.92f,right);
-    words(@"ENCODED",640,542,27,amber,1);
-    cardLine(@"A numbered list of true rational deductions",604,35);
-    cardLine(@"about facts about the world.",651,35);
+    pearlTitle(@"ENCODED",1);
+    subtitle(@"A numbered list of true rational deductions",1);
+    subtitle(@"about facts about the world.",0);
     paintOverlay();
 }

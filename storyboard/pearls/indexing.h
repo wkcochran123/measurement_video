@@ -12,15 +12,21 @@ static void ballInView(float x,float y,float r,Vec dye,float alpha){
     }
 }
 
-// One gold above the gap, one blue to the left. The travelling halves
+// Preserve both original facts. Each new combination is green.
+static const Vec derivedPearl={42,205,113};
+static Vec factColor(int j){return j==0?sea:derivedPearl;}
+static Vec indexColor(int j){return j==0?honey:derivedPearl;}
+
+// The travelling halves
 // of the three winding bands complete each other at the right vertex.
 static void transfer(float gx,float gy,float by,float pitch,float r,float phase){
     float u=ease((phase-.09f)/.72f),arc=sinf(M_PI*u);
     float grain=windowed(phase,0,1,.155f);
     float tx=gx+pitch/2;
-    ballInView(gx,gy,r,honey,1-grain);
-    ballInView(gx-pitch/2,by,r,sea,1-grain);
-    if(phase>.5f)ballInView(tx,by,r,sea,1-grain);
+    int column=lroundf((gx-172)/pitch);
+    ballInView(gx,gy,r,indexColor(column),1-grain);
+    ballInView(gx-pitch/2,by,r,factColor(column),1-grain);
+    if(phase>.5f)ballInView(tx,by,r,derivedPearl,1-grain);
     if(grain<=0)return;
     float c[6],s[6];
     for(int g=0;g<6;g++){
@@ -37,7 +43,7 @@ static void transfer(float gx,float gy,float by,float pitch,float r,float phase)
             float X=p.x*c[g]-p.z*s[g],Z=p.x*s[g]+p.z*c[g];
             float h=x+(moving?(tx-x)*u:0)+r*X;
             float v=y+(moving?(by-y)*u:0)+r*(p.y+arc*(moving?side*1.03f+(g/2-1)*.39f:(g/2-1)*.23f));
-            Vec dye=gold?honey:sea;
+            Vec dye=gold?indexColor(column):factColor(column);
             Vec color=mix3(pearl(X,p.y,fabsf(Z)),dye,moving?.89f:.65f);
             float power=grain*r*r/(moving?10100.f:15700.f)*(Z<0?.16f:1.55f)*(.25f+.75f*fabsf(Z));
             for(int j=(int)v;j<=(int)v+1;j++)for(int i=(int)h;i<=(int)h+1;i++){
@@ -49,7 +55,7 @@ static void transfer(float gx,float gy,float by,float pitch,float r,float phase)
 static void rationalShot(float t){
     // Run the two counts at 1.10x and preserve the caption holds.
     if(t>32)t+=.1f*fminf(t-32,38.4f/1.1f);
-    if(t<1.25f){naturalShot(72+.9f*ease((1.25f-t)/.95f));return;}
+    if(t<1.25f){naturalShot(73.2f+.9f*ease((1.25f-t)/.95f));return;}
     for(int j=0;j<H;j++)for(int i=0;i<W;i++){
         float x=(i-640)/740.f,y=(j-305)/510.f;
         pixels[j][i]=times((Vec){10,34,51},1-.9f*ramp(x*x+y*y,0,1));
@@ -61,34 +67,36 @@ static void rationalShot(float t){
     }else if(t<13){
         tens(12.3f-10.3f*(t-4.5f)/8.5f,0);
     }else if(t<32){
-        float place=ease((t-20.9f)/2.1f),rise=ease((t-29.6f)/2.4f);
-        float gx=640+173*place-641*rise,gy=316-110*rise,r=83-44*rise;
+        float place=ease((t-20.9f)/2.1f);
+        float gx=640+173*place,gy=316,r=83;
         goldMark(gx,gy,r,honey,1);
-        goldMark(467-347*rise,316+110*rise,r,sea,ease((t-21.6f)/1.65f));
-        pearlCount(1,gx,gy,r,ease((t-31.2f)/.65f));
-        opacity(windowed(t,13.35f,23.7f,.75f));
-        cardLine(@"We obviously live in a universe of multiple facts,",106,39);
+        goldMark(467,316,r,sea,ease((t-21.6f)/1.65f));
+        pearlTitle(@"We obviously live in a universe of multiple facts,",windowed(t,13.35f,23.7f,.75f));
         opacity(windowed(t,16.95f,23.7f,.75f));
-        cardLine(@"that must be unrelated to the fact you are watching this.",642,36);
+        subtitle(@"that must be unrelated to the fact you are watching this.",0);
         opacity(windowed(t,23.9f,30,.65f));
-        cardLine(@"we can probably combine these facts",600,37);
-        cardLine(@"to make a new fact about the universe.",652,37);
-    }else if(t<43){
-        goldMark(120,426,39,sea,1);
-        float step=fmaxf(0,(t-32.3f)/1.03f);
-        int i=MIN(8,(int)step);
-        float phase=(step-i)/.84f;
-        for(int j=0;j<i;j++){
-            goldMark(172+104*j,206,39,honey,1);
-            pearlCount(j+1,172+104*j,206,39,1);
-        }
-        float x=172+104*i;
-        smallBT(x,206,x,206,x+104,206,39,phase,honey);
-        pearlCount(i+1,x,206,39,1-windowed(phase,0,1,.16f));
-        pearlCount(i+2,x+104,206,39,ease((phase-.84f)/.16f));
+        subtitle(@"we can probably combine these facts",1);
+        subtitle(@"to make a new fact about the universe.",0);
     }else{
+        pearlTitle(@"Rational",windowed(t,43,70.4f,.65f));
+        opacity(windowed(t,43.35f,70.4f,.65f));
+        subtitle(@"just a numbered list of FACTS about the world",0);
+        opacity(1);
+        // Hold the complete line for a second, then separate the two rows.
+        if(t<44.595f){
+            float lift=ease((t-43.275f)/1.32f);
+            goldMark(120,316+110*lift,39,sea,1);
+            pearlCount(0,120,316+110*lift,39,1);
+            for(int j=0;j<10;j++){
+                float x=224+104*j-52*lift,y=316-110*lift;
+                goldMark(x,y,39,indexColor(j),1);
+                pearlCount(j+1,x,y,39,1);
+            }
+            paintOverlay();
+            return;
+        }
         // Rehearse the first exchange in both directions before proceeding.
-        float phase=t<47.5f?(t-43)/3.9f:t<50.25f?(49.9f-t)/2.4f:(t-50.25f)/2.8f;
+        float phase=t<47.5f?(t-44.595f)/2.305f:t<50.25f?(49.9f-t)/2.4f:(t-50.25f)/2.8f;
         int i=0;
         if(t>=53.5f){
             const float beats[]={53.5,56.2,58.5,60.55,62.45,64.2,65.85,67.4,68.9,70.4};
@@ -98,17 +106,15 @@ static void rationalShot(float t){
         }
         for(int j=0;j<10;j++){
             float x=172+104*j;
-            if(i!=j)goldMark(x,206,39,honey,1);
+            if(i!=j)goldMark(x,206,39,indexColor(j),1);
             pearlCount(j+1,x,206,39,i==j?1-windowed(phase,0,1,.16f):1);
         }
-        for(int j=0;j<i;j++)goldMark(120+104*j,426,39,sea,1);
+        for(int j=0;j<i;j++)goldMark(120+104*j,426,39,factColor(j),1);
         transfer(172+104*i,206,426,104,39,phase);
-        words(@"Rational",640,555,40,amber,windowed(t,43,70.4f,.65f));
-        opacity(windowed(t,43.35f,70.4f,.65f));
-        cardLine(@"just a numbered list of FACTS about the world",640,36);
+        pearlCount(0,120,426,39,1);
         opacity(windowed(t,70.7f,76.5f,.65f));
-        cardLine(@"Each gold number marks a step in the blue sequence.",600,36);
-        cardLine(@"We call this *indexing*.",652,37);
+        subtitle(@"Each number marks a step in the sequence.",1);
+        subtitle(@"We call this *indexing*.",0);
     }
     paintOverlay();
 }

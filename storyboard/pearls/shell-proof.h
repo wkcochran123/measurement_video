@@ -14,8 +14,8 @@ static void openProof(float t){
     memcpy(pixels,openNest,sizeof pixels);
     clearOverlay();
     opacity(windowed(t,30.1f,41.9f,.65f));
-    cardLine(@"This is all true simply because you are watching this.",630,32);
+    subtitle(@"This is all true simply because you are watching this.",1);
     opacity(windowed(t,33.7f,41.9f,.65f));
-    cardLine(@"And the extensive computer checked proof this is describing.",672,32);
+    subtitle(@"And the extensive computer checked proof this is describing.",0);
     paintOverlay();
 }

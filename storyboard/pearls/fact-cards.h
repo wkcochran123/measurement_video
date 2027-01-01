@@ -21,6 +21,13 @@ static void cardLine(NSString *text, float baseline, float size){
     CTLineDraw(line,dial);
     CGContextRestoreGState(dial); CFRelease(line);
 }
+// Shared typography for the animated scenes. Full-screen cards have their own layout.
+static void pearlTitle(NSString *title,float alpha){
+    words(title,640,65,40,amber,alpha);
+}
+static void subtitle(NSString *text,int linesAboveBottom){
+    cardLine(text,650-48*linesAboveBottom,35);
+}
 static void factShot(float t){
     if(t>=14 && t<26){
         float s=t-14;
@@ -45,12 +52,12 @@ static void factShot(float t){
         for(int side=-1;side<=1;side+=2)sphere(W/2+side*266,ease((t-46)/1.55));
         if(t<54){
             opacity(windowed(t,47.85,53.9,.65));
-            cardLine(@"Whether you see one pearl or two",599,37);
-            cardLine(@"is *your choice*.",648,37);
+            subtitle(@"Whether you see one pearl or two",1);
+            subtitle(@"is *your choice*.",0);
         }else{
             opacity(windowed(t,54.15,63.15,.75));
-            cardLine(@"This film explores what happens if you believe that",599,35);
-            cardLine(@"two pearls have been mathematically created from one.",648,35);
+            subtitle(@"This film explores what happens if you believe that",1);
+            subtitle(@"two pearls have been mathematically created from one.",0);
         }
     }
     paintOverlay();

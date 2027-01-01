@@ -191,12 +191,13 @@ static void openingTransform(float t){
 #include "storyboard/animatic.h"
 #include "shell-proof.h"
 #include "fast-blue.h"
+#include "trial.h"
 #include "observe-bt.h"
 
 typedef void (*Shot)(float);
 static const struct { const char *name; Shot draw; } shots[] = {
-    {"fact", returnShot}, {"number", numberShot}, {"natural", naturalShot},
-    {"rational", fasterBlue}, {"sequence", encodedShot}, {"sideways", sidewaysShot},
+    {"fact", openingShot}, {"number", numberShot}, {"natural", naturalShot},
+    {"trial", trialShot}, {"rewind", lineToStationary}, {"fold", stationaryCount}, {"pairs", samplePairs}, {"resume", resumeCount}, {"follow", followCount}, {"row", gradedRow}, {"rational", fasterBlue}, {"sequence", encodedShot}, {"sideways", sidewaysShot},
     {"limit", cauchyShot}, {"sample", openProof}, {"observation", observeBT}
 };
 static unsigned char channel(float x){return fminf(255,x);}

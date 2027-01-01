@@ -17,30 +17,30 @@ static void countableShot(float t){
     float grain=windowed(phase,0,1,.16f),gold=1-ease((t-109.5f)/1.65f);
     for(int j=0;j<10;j++){
         float x=172+104*j;
-        if(i!=j || t>=109.5f)goldMark(x,206,39,honey,gold);
+        if(i!=j || t>=109.5f)goldMark(x,206,39,indexColor(j),gold);
         pearlCount(j+1,x,206,39,gold*(i==j?1-grain:1));
     }
     if(t<109.5f){
-        for(int j=0;j<i;j++)goldMark(120+104*j,426,39,sea,1);
+        for(int j=0;j<i;j++)goldMark(120+104*j,426,39,factColor(j),1);
         transfer(172+104*i,206,426,104,39,phase);
+        pearlCount(0,120,426,39,1);
         if(replay){
-            // The origin at column zero never receives a numeral.
             for(int j=1;j<=i;j++)pearlCount(j,120+104*j,426,39,j==i?1-grain:1);
             pearlCount(i+1,120+104*(i+1),426,39,ease((phase-.82f)/.18f));
         }
     }else{
         float y=426-110*ease((t-110.35f)/2.15f);
         for(int j=0;j<=10;j++){
-            goldMark(120+104*j,y,39,sea,1);
-            if(j>0)pearlCount(j,120+104*j,y,39,1);
+            goldMark(120+104*j,y,39,factColor(j),1);
+            pearlCount(j,120+104*j,y,39,1);
         }
     }
     opacity(windowed(t,73.5f,111.6f,.65f));
-    cardLine(@"FACTS are obviously COUNTABLE.",642,37);
+    subtitle(@"FACTS are obviously COUNTABLE.",0);
     float finish=ease((t-111.95f)/.85f);
-    words(@"COUNTABLE",640,542,27,amber,finish);
+    pearlTitle(@"COUNTABLE",finish);
     opacity(finish);
-    cardLine(@"Given a fact, we can count how many times",604,35);
-    cardLine(@"we see that fact *after the fact*.",651,35);
+    subtitle(@"Given a fact, we can count how many times",1);
+    subtitle(@"we see that fact *after the fact*.",0);
     paintOverlay();
 }
